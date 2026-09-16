@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/hallieren/research-rewritten/actions/workflows/ci.yml/badge.svg)](https://github.com/hallieren/research-rewritten/actions/workflows/ci.yml) [![docs](https://github.com/hallieren/research-rewritten/actions/workflows/docs.yml/badge.svg)](https://github.com/hallieren/research-rewritten/actions/workflows/docs.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22543684.svg)](https://doi.org/10.5281/zenodo.22543684)
 
-> **Deep research gives you plausible. This book gives you reliable.**
+> **When Is an AI Answer Good Enough to Put Your Name On?**
 
 Written for software and AI engineers who have to do research at work. You are asked to sign off on a technical judgment (can a small model replace the large one, should the retrieval layer be swapped, can this AI report be trusted), and the evidence is an experiment anyone can rerun. The signature is yours. Academic researchers, analysts, and people doing due diligence use the same process, with the shape of the case converted as Chapter 3, section 3.6 shows. If "sounds right" is good enough, you need a good search tool, not this book. It wires general-purpose AI and agents into every step of truth-seeking work, from reading the literature to red-teaming, and at every step it says plainly where you can hand it to AI, where you must gate it yourself, and where nobody knows yet. Sixteen chapters plus Start Here, prompts and templates for every chapter, and two rerunnable experiments. Start Here runs a real experiment in two hours; the reading paths and the spine case are in [docs/index.md](docs/index.md).
 
