@@ -1,5 +1,7 @@
 # Research, Rewritten
 
+<img src="assets/cover.png" alt="Research, Rewritten book cover" width="220" align="right">
+
 > **When Is an AI Answer Good Enough to Put Your Name On?**
 
 This is a hands-on book, written for software and AI engineers who have to do research at work. You are asked to sign off on a technical judgment (can a small model replace the large one, should the retrieval layer be swapped, can this AI report be trusted), and the evidence is an experiment anyone can rerun. The signature is yours. Academic researchers, analysts, and people doing due diligence can use the same process, with the shape of the case converted as Chapter 3, section 3.6 shows. What they share: if your answer is wrong, someone, some money, or some decision really gets hurt.
