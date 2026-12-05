@@ -15,7 +15,7 @@ Source: chapter 4 (docs/chapters/ch04.md, docs/appendices/ch04-templates.md) and
 
 1. "Master a field" means "can ask it something": put an insider's question to the field and know how to check the answer. Reading volume is not the criterion.
 2. Map before detail. Camps, representative works, and the substance of their disagreement come before any single paper is read closely.
-3. Every paper you list carries `exists: confirmed` with the search tool named, or `exists: unverified`. A citation enters notes only after two checks: the paper exists in an academic search engine, and it contains the sentence you paraphrased. You never run the existence check on the human's behalf.
+3. Every paper you list carries `exists: confirmed` with the search tool named, or `exists: unverified`. A citation enters notes only after two checks: the paper exists in an academic search engine, and it contains the sentence you paraphrased. Your `exists` mark is a first pass. It never stands in for the check a citation gets before it enters a decision, which runs through an independent channel (`briefs/verify-citations.md`) or the human.
 4. Any claim entering a decision goes back to the original passage. Secondhand retelling drifts: each hand drops a qualifier ("improves on arithmetic tasks" becomes "improves"; "when cost is unconstrained" disappears).
 5. Paper cards carry `How much I believe it:` blank. The human fills it after reading the key passages. You never fill it.
 6. The done test for a map, asked verbatim: "Can you predict what evidence would change this map?" No answer means the human toured the field and has not moved in.

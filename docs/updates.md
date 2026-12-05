@@ -51,6 +51,11 @@ This page is the change log that Chapter 16, section 16.4 promises. Each review 
 - Chapter 7 said the pilot spends 3-5% of the total budget. The denominator is the budget cap, $1.23 against $35.
 - Chapter 8 gave the army's code score as 94% in one table and 93.7% elsewhere. It is 93.7%.
 
+### Clarifications
+
+- Chapter 12, section 12.3 now orders the three verification channels (fresh session, another model family, a person) and says how subagents count. Chapter 10, section 10.5 points to it.
+- The agent block in Chapter 11, section 11.7 no longer has the generating agent run the self-check prompts on its own output.
+
 ### How the new sources were checked
 
 Every source above was opened twice, by two separate channels. The first channel searched and reported. The second was given only the addresses and a list of questions, without the numbers the first had reported, and read the figures off the pages again. Where the two disagreed the page's wording won, and two claims were corrected that way before they reached the text. Three limits remain. The METR 2026-11-20 page and the GPT-6.2 system card are long, and about four fifths of each was read word for word. For the ACL paper only the abstract page was read, not the body. And the OpenAI and Anthropic reports are the labs' accounts of themselves, which this book counts as triggers for investigation and not as evidence that sets a status.
