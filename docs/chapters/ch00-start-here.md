@@ -65,7 +65,7 @@ Done. This is the number I really got, and the raw results sit in the repository
 
 Pause a second and look at what this number says.
 
-GPT-5.6-terra is one of the strongest models money can buy right now, and priced per token it costs tens of times what the small model does. gpt-oss-20b is a 20B model with open weights that anyone can download. Twenty problems, one point apart.
+GPT-5.6-terra was one of the strongest models money could buy on the day I ran this (2026-07-25, and newer generations have shipped since), and priced per token it cost tens of times what the small model did. gpt-oss-20b is a 20B model with open weights that anyone can download. Twenty problems, one point apart.
 
 If you are the person your manager asked "can we bring inference cost down," this number looks like the answer. **The small model looks like it can tie.** Make one slide, put this 19 to 20 on it, and Wednesday's review will go very well.
 

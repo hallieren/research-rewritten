@@ -36,7 +36,7 @@
 
 **E The pilot (the only test for a seam)**
 
-- [ ] Is a pilot planned at 3-5% of the total budget, and before the full run?
+- [ ] Is a pilot planned at 3-5% of the budget cap, and before the full run?
 - [ ] Have the pilot numbers been read by a human arm by arm and configuration by configuration, with the original answer text spot-checked behind every 0 and every perfect score?
 - [ ] Have you asked the dedicated question, "**Does the strongest arm or configuration's performance make sense?**" (the theme sentence of Chapter 7, bugs zero out the strongest arm first. When the harness has bugs, the most likely bias in the readings is systematically wronging the strongest contestant)
 

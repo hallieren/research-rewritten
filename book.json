@@ -9,5 +9,5 @@
   "epub_lang": "en",
   "author": "Hallie Ren",
   "llms_labels": ["Site", "Whole book in one file"],
-  "llms_sections": [["Chapters", "chapters/*.md"], ["Templates", "appendices/*.md"], ["Experiment ledger", "experiments.md"]]
+  "llms_sections": [["Chapters", "chapters/*.md"], ["Templates", "appendices/*.md"], ["Experiment ledger", "experiments.md"], ["Update log", "updates.md"]]
 }

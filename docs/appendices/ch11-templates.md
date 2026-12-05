@@ -19,7 +19,7 @@
 | Data leakage and contamination | Corpus prior | Execution | The score is too good to be true; it collapses on fresh questions from the same distribution |
 | Sycophancy drift | Sycophancy | Interpretation, red team | Ask the same question twice with opposite leans and the conclusion flips |
 
-One more cross-cutting error does not pick a step, **motivated collusion**, where the conclusion you are most excited about = the conclusion you checked least. It is not in the matrix. It gets a column of its own below the matrix, and AI self-check cannot catch it (see the warning in Template 2).
+One more cross-cutting error does not pick a step, **motivated collusion**, where the conclusion you are most excited about = the conclusion you checked least. It is not in the matrix. It gets a column of its own below the matrix, and AI self-check cannot catch it (see the warning in Template 2). For any step an agent ran with tools, add one line under that step. Could the agent reach the scorer, the labels, or the test files, yes or no. A yes puts that step's cost of being wrong at high until you have looked at what it touched.
 
 ### The census matrix (fillable)
 

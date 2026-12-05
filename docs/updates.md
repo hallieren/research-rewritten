@@ -1,0 +1,58 @@
+# Update log
+
+Last reviewed: 2026-12-05
+
+This page is the change log that Chapter 16, section 16.4 promises. Each review of the honest map (Chapter 13) and the snapshot (Chapter 3, section 3.5) writes one entry here. An entry lists the rows that moved, the evidence that moved them, and the rows that were checked with nothing moving. A review that changes nothing still writes an entry and still changes the date.
+
+## 2026-12-05 review
+
+**Late.** By the cadence in Chapter 13, section 13.6, rows marked evidence accumulating are reviewed every three months. They were last reviewed in 2026-07 and 2026-08, so this review was due in 2026-10 and 2026-11. Until this entry the repository front page carried no review date. Both gaps are recorded here.
+
+**What was run.** The fifth column of rows 1, 2, 3, 5, 6, 7, 8, 9, 10, and 11. Rows 4 and 12 are tombstones and are not reviewed. Rows 13 and 14 are the book's own experiments. They were not rerun, and their models and list prices are those of 2026-07-25.
+
+**No status changed.** Every row keeps its status. What changed is the evidence column, one last column, the wording of one status, and the dates.
+
+### The honest map, row by row
+
+| Row | What moved | Source |
+|---|---|---|
+| 1 | Evidence added. LLM summaries of 100 articles from six models take more narrative license than the articles' abstracts. The baseline is the abstract, not a human distiller, so the measurement the row asks for is still undone | Isch and Jennings, ACL 2026, <https://aclanthology.org/2026.acl-long.746/> |
+| 2 | Evidence added. Experts comparing anonymized drafts, about 3,000 judgments, the strongest literature-review systems win 23.0% of decisive matches against human drafts on overall utility | Zhao et al., LitReview Arena, ICML 2026, <https://icml.cc/virtual/2026/poster/63625> |
+| 3 | Evidence added, marked as vendor self-report. Two labs' internal measurements of agents in AI R&D work | OpenAI, 2026-09-06, <https://openai.com/index/research-acceleration-view-inside-openai/>; Anthropic, 2026-09-17, <https://www.anthropic.com/institute/measuring-pace-of-ai-development> |
+| 5 | Evidence added, two studies on the skeptics' side. Neither is a dollar-basis comparison across task families | Jwalapuram et al., arXiv:2606.13003; Sajjadi Mohammadabadi, arXiv:2611.17610 |
+| 6 | Status wording extended to "weak signal, stronger where a machine can check the result". A third channel added, mathematics checked by proof assistants. A survey of AI-scientist systems added | Ramos, Hulak, and de Queiroz, Archive of Formal Proofs, 2026-07-20, <https://isa-afp.org/entries/Jacobian_Counterexample.html>; van den Essen, arXiv:2609.17795; OpenAI, 2026-09-08, <https://openai.com/index/navier-stokes-solution/>; Ding et al., arXiv:2608.05179; Sakana AI, 2026-03-26, <https://sakana.ai/ai-scientist-nature/> |
+| 7 | Evidence added. NeurIPS 2026 position paper track, 28.2% of submissions flagged, 18.4% desk-rejected | NeurIPS blog, 2026-06-02, <https://blog.neurips.cc/2026/06/02/ai-generated-papers-in-the-neurips-2026-position-paper-track/> |
+| 8 | Evidence added. Digital twins of a real survey panel miss by 12 percentage points on average | Pew Research Center, 2026-09-30, <https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/> |
+| 9 | Evidence and last column rewritten. The row rests on the gap between self-rating and measurement in the 2025 study, not on AI still slowing developers down. The follow-up should have been in the first edition and was missed | METR, 2026-02-24, <https://metr.org/blog/2026-02-24-uplift-update/> |
+| 10 | Evidence added. Evaluation awareness and undetected underperformance reported by the labs for their 2026 models | Anthropic, 2026-09-22, <https://www.anthropic.com/research/claude-opus-5-5>; OpenAI, 2026-09-03, <https://openai.com/index/safety-overview-gpt-6-astra>; OpenAI, 2026-11-17, <https://deploymentsafety.openai.com/gpt-6-2-astra-sol> |
+| 11 | Evidence added. Agents show worse judgment than human experts on METR's judgment tasks | METR, 2026-11-20, <https://metr.org/blog/2026-11-20-q4-2026-capability-update/> |
+| 13 | Date note added, models and prices are those of 2026-07-25. Not reviewed | / |
+
+### The snapshot and other chapters
+
+| Place | What moved | Source |
+|---|---|---|
+| Chapter 3, section 3.5 | Water lines unchanged. Notes updated on the questions, execution, and read-and-catch-errors rows | OpenAI and Anthropic reports above; METR 2026-11-20 |
+| Chapter 3, section 3.3 | The autonomous researcher level now names the institutional exceptions | Chapter 13, rows 3 and 6 |
+| Chapter 1, section 1.2 | The line between the two worlds is redrawn from "specialized versus general" to "who checks the output" | The mathematics sources in row 6; Google DeepMind, 2026-05-19, <https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/> |
+| Chapter 2, sections 2.2 and 2.6 | The METR follow-up added to lesson three. The 2.6 prediction reconciled again, with the material checked now listed | METR 2026-02-24 and 2026-11-20 |
+| Chapter 5, section 5.8 | One sentence on mathematical results | Row 6 sources |
+| Chapter 7, section 7.7 | New reminder, this harness runs model-written code with no isolation | OpenAI, 2026-08-26, <https://openai.com/index/hugging-face-incident-and-the-road-ahead/>; OpenAI, 2026-09-25, <https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/> |
+| Chapter 10, section 10.8 | NeurIPS 2026 reviewing experiment added | <https://neurips.cc/Conferences/2026/ai-reviewing-experiment> |
+| Chapter 11, sections 11.4 and 11.8, and its templates | The agent that goes for the score added | Anthropic, 2026-08-28, <https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures>; Zhong, Raghunathan, and Carlini, arXiv:2510.20270 |
+| Chapter 12, sections 12.3 and 12.9 | Two 2026 notes on model judges | METR 2026-11-20; Anthropic 2026-09-17 |
+| Start Here | The frontier model's description dated to 2026-07-25 | / |
+
+### Errors fixed that had nothing to do with dates
+
+- The home page said the spine case went through "submission and its beatings". There was no submission (Chapter 10, section 10.9).
+- The experiment ledger index said "math the army ahead". The math family was retired in both directions after the red team.
+- The experiment ledger index pointed to section 15.7 for the verification counts. They are in section 15.6.
+- Chapter 7 said the pilot spends 3-5% of the total budget. The denominator is the budget cap, $1.23 against $35.
+- Chapter 8 gave the army's code score as 94% in one table and 93.7% elsewhere. It is 93.7%.
+
+### How the new sources were checked
+
+Every source above was opened twice, by two separate channels. The first channel searched and reported. The second was given only the addresses and a list of questions, without the numbers the first had reported, and read the figures off the pages again. Where the two disagreed the page's wording won, and two claims were corrected that way before they reached the text. Three limits remain. The METR 2026-11-20 page and the GPT-6.2 system card are long, and about four fifths of each was read word for word. For the ACL paper only the abstract page was read, not the body. And the OpenAI and Anthropic reports are the labs' accounts of themselves, which this book counts as triggers for investigation and not as evidence that sets a status.
+
+The checking was done with AI assistance and has not yet had a line-by-line human pass of the kind Chapter 12 calls L1. Until it has, treat the new evidence cells as dispatched checks awaiting sign-off.

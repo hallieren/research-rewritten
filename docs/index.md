@@ -44,11 +44,11 @@ All templates are indexed in the [Template index](appendices/template-index.md).
 
 ## The spine case that runs through the book
 
-**Can a team of small open-source models tie a single frontier model?** Two camps of papers fight it out in the literature. Nobody knew the answer in advance. The author ran it by hand from doubt to conclusion, through the literature, hypotheses, preregistration, experiments, delivery, red team, and submission and its beatings, and every pit is written down as it happened. Every number points to raw results in the repository. You do not need to believe it. You can rerun it.
+**Can a team of small open-source models tie a single frontier model?** Two camps of papers fight it out in the literature. Nobody knew the answer in advance. The author ran it by hand from doubt to conclusion, through the literature, hypotheses, preregistration, experiments, delivery, and a red team's beatings, and every pit is written down as it happened. Every number points to raw results in the repository. You do not need to believe it. You can rerun it.
 
 ## This book was verified by its own method
 
-Preregistrations, red-team records, cost ledgers, raw results. The entry point is the [Experiment ledger index](experiments.md).
+Preregistrations, red-team records, cost ledgers, raw results. The entry point is the [Experiment ledger index](experiments.md). Last reviewed 2026-12-05, and what changed at each review is in the [update log](updates.md).
 
 ## Companion code in 30 seconds
 

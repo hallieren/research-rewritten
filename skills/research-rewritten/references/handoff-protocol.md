@@ -8,7 +8,7 @@ Source: chapter 3 (docs/chapters/ch03.md, docs/appendices/ch03-templates.md), ch
 - Procedure: rate a project (ladder self-rating)
 - Procedure: x-ray an "AI did research" claim
 - Decision and vocabulary
-- The dated snapshot (snapshot, 2026-08)
+- The dated snapshot (snapshot, 2026-12)
 - Agent conduct rules
 - Self-check
 - Templates and briefs
@@ -89,17 +89,17 @@ The three process questions, asked at the door of every step (opening a conversa
 
 A checklist on the wall is decoration. Ask the three questions on the path: first line of the conversation, first column of the brief, head of the document.
 
-## The dated snapshot (snapshot, 2026-08)
+## The dated snapshot (snapshot, 2026-12)
 
 Water lines as of the rechecking date. To count as stable, many everyday users must reproduce it; demos do not count. Read the first two columns to set the level; the note column is evidence for looking back.
 
-| Step | Stable water line | Half-open door | Note (snapshot, 2026-08) |
+| Step | Stable water line | Half-open door | Note (snapshot, 2026-12) |
 |---|---|---|---|
 | Master the field | Assistant | Collaborator: having AI find what the literature is arguing about is feasible | "Which argument is worth entering" stays human; the output of fully automatic review tools works as a first draft, not yet as a map |
-| Questions and hypotheses | Assistant (batch-generating candidate questions and hypotheses) | None | "Which question is worth answering" has no reliable automated path, still exploring. The closest current systems come to autonomous questioning is picking up ideas already public and abandoned, combining them, and landing them, which is an extension of execution; "autonomous" claims here are mostly marketing |
+| Questions and hypotheses | Assistant (batch-generating candidate questions and hypotheses) | None | "Which question is worth answering" has no reliable automated path, still exploring. The closest current systems come to autonomous questioning is picking up ideas already public and abandoned, combining them, and landing them, which is an extension of execution; "autonomous" claims here are mostly marketing. METR's 2026-11 update measured agents as having worse judgment than human experts on its judgment tasks |
 | Test plan | Assistant | Collaborator, still exploring | AI drafts a plan fast, but the most expensive flaws in a plan (unfair baseline, basis drift, a criteria backdoor) are the kind it does not flag itself. Inferred from adjacent evidence (models are insensitive to flaws in their own output; AI-as-judge fails silently); no direct measurement yet of the "drafting a test plan" setting |
-| Execution | Collaborator | Local autonomy: feasible on closed subtasks with tests and criteria guardrails in place | Highest of the seven, the most direct dividend from coding transfer. "Local" is load-bearing: leave the guardrails and it downgrades. Unattended runs of days to weeks on closed tasks have public cases; feasible does not mean faster |
-| Read and catch errors | Assistant (nominally) | None | Demands the strongest human presence. Models tend to say what you expect; sycophancy is measured across frontier assistants and many task types, and human preference data rewards it. How to make AI disagree reliably is still exploring |
+| Execution | Collaborator | Local autonomy: feasible on closed subtasks with tests and criteria guardrails in place | Highest of the seven, the most direct dividend from coding transfer. "Local" is load-bearing: leave the guardrails and it downgrades. Unattended runs of days to weeks on closed tasks have public cases, and by 2026-09 two frontier labs self-reported large shares of their own AI R&D work run by agents, with over half of successful 4-8 hour tasks at one lab still needing a human intervention and none of the measured work at the other fully autonomous; feasible does not mean faster |
+| Read and catch errors | Assistant (nominally) | None | Demands the strongest human presence. Models tend to say what you expect; sycophancy is measured across frontier assistants and many task types, and human preference data rewards it. Model judges score material from an equally strong or stronger model too high (METR, 2026-11). How to make AI disagree reliably is still exploring |
 | Deliver | Assistant | None | Drafting, rewriting, figure captions can be handed off; responsibility for claim strength and wording cannot |
 | Red team | Assistant, widely underrated | Collaborator, systematic search for counterevidence, still exploring | Having AI attack a draft costs almost nothing and pays at once; it finds holes in reasoning, not the "everyone in the field knows this, only it doesn't" kind |
 
