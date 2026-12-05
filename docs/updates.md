@@ -55,9 +55,10 @@ This page is the change log that Chapter 16, section 16.4 promises. Each review 
 
 - Chapter 12, section 12.3 now orders the three verification channels (fresh session, another model family, a person) and says how subagents count. Chapter 10, section 10.5 points to it.
 - The agent block in Chapter 11, section 11.7 no longer has the generating agent run the self-check prompts on its own output.
+- Chapter 1, section 1.4 adds the Stack Overflow 2026 survey next to the 2025 figures (<https://survey.stackoverflow.co/2026/ai>). The OSS-Fuzz figure in Chapter 10 and the DORA 2025 citation in Chapter 15 were checked and are still the latest official editions.
+- Chapter 2 now names the 2024 demo and the 1998 paper. Chapter 5 points to the competition case named in Chapter 13.
+- Start Here says how to swap either contestant's endpoint and where the frontier model id lives. Chapter 9 points to the skill's interlock script, and its templates warn that part one predates the red team.
 
 ### How the new sources were checked
 
 Every source above was opened twice, by two separate channels. The first channel searched and reported. The second was given only the addresses and a list of questions, without the numbers the first had reported, and read the figures off the pages again. Where the two disagreed the page's wording won, and two claims were corrected that way before they reached the text. Three limits remain. The METR 2026-11-20 page and the GPT-6.2 system card are long, and about four fifths of each was read word for word. For the ACL paper only the abstract page was read, not the body. And the OpenAI and Anthropic reports are the labs' accounts of themselves, which this book counts as triggers for investigation and not as evidence that sets a status.
-
-The checking was done with AI assistance and has not yet had a line-by-line human pass of the kind Chapter 12 calls L1. Until it has, treat the new evidence cells as dispatched checks awaiting sign-off.
