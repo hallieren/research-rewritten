@@ -16,7 +16,7 @@ This page is the change log that Chapter 16, section 16.4 promises. Each review 
 
 | Row | What moved | Source |
 |---|---|---|
-| 1 | Evidence added. LLM summaries of 100 articles from six models take more narrative license than the articles' abstracts. The baseline is the abstract, not a human distiller, so the measurement the row asks for is still undone | Isch and Jennings, ACL 2026, <https://aclanthology.org/2026.acl-long.746/> |
+| 1 | Evidence added. LLM summaries from six models, written from the titles and abstracts of 100 articles, take more narrative license than those abstracts under basic prompts. The baseline is the abstract, not a human distiller, so the measurement the row asks for is still undone | Isch and Jennings, ACL 2026, <https://aclanthology.org/2026.acl-long.746/> |
 | 2 | Evidence added. Experts comparing anonymized drafts, about 3,000 judgments, the strongest literature-review systems win 23.0% of decisive matches against human drafts on overall utility | Zhao et al., LitReview Arena, ICML 2026, <https://icml.cc/virtual/2026/poster/63625> |
 | 3 | Evidence added, marked as vendor self-report. Two labs' internal measurements of agents in AI R&D work | OpenAI, 2026-09-06, <https://openai.com/index/research-acceleration-view-inside-openai/>; Anthropic, 2026-09-17, <https://www.anthropic.com/institute/measuring-pace-of-ai-development> |
 | 5 | Evidence added, two studies on the skeptics' side. Neither is a dollar-basis comparison across task families | Jwalapuram et al., arXiv:2606.13003; Sajjadi Mohammadabadi, arXiv:2611.17610 |
@@ -50,15 +50,16 @@ This page is the change log that Chapter 16, section 16.4 promises. Each review 
 - The experiment ledger index pointed to section 15.7 for the verification counts. They are in section 15.6.
 - Chapter 7 said the pilot spends 3-5% of the total budget. The denominator is the budget cap, $1.23 against $35.
 - Chapter 8 gave the army's code score as 94% in one table and 93.7% elsewhere. It is 93.7%.
+- Chapter 15 said the DORA 2025 report found organizational delivery metrics flat. The report says AI adoption now raises delivery throughput and still raises delivery instability. Found in the source check before v1.1, along with narrower wording for the ACL, METR, Pew, Navier-Stokes, and Hugging Face items.
 
 ### Clarifications
 
 - Chapter 12, section 12.3 now orders the three verification channels (fresh session, another model family, a person) and says how subagents count. Chapter 10, section 10.5 points to it.
 - The agent block in Chapter 11, section 11.7 no longer has the generating agent run the self-check prompts on its own output.
-- Chapter 1, section 1.4 adds the Stack Overflow 2026 survey next to the 2025 figures (<https://survey.stackoverflow.co/2026/ai>). The OSS-Fuzz figure in Chapter 10 and the DORA 2025 citation in Chapter 15 were checked and are still the latest official editions.
+- Chapter 1, section 1.4 adds the Stack Overflow 2026 survey next to the 2025 figures (<https://survey.stackoverflow.co/2026/ai>). The OSS-Fuzz figure in Chapter 10 and the DORA 2025 report cited in Chapter 15 are still the latest official editions.
 - Chapter 2 now names the 2024 demo and the 1998 paper. Chapter 5 points to the competition case named in Chapter 13.
 - Start Here says how to swap either contestant's endpoint and where the frontier model id lives. Chapter 9 points to the skill's interlock script, and its templates warn that part one predates the red team.
 
 ### How the new sources were checked
 
-Every source above was opened twice, by two separate channels. The first channel searched and reported. The second was given only the addresses and a list of questions, without the numbers the first had reported, and read the figures off the pages again. Where the two disagreed the page's wording won, and two claims were corrected that way before they reached the text. Three limits remain. The METR 2026-11-20 page and the GPT-6.2 system card are long, and about four fifths of each was read word for word. For the ACL paper only the abstract page was read, not the body. And the OpenAI and Anthropic reports are the labs' accounts of themselves, which this book counts as triggers for investigation and not as evidence that sets a status.
+Every source above was opened twice, by two separate channels. The first channel searched and reported. The second was given only the addresses and a list of questions, without the numbers the first had reported, and read the figures off the pages again. Where the two disagreed the page's wording won, and two claims were corrected that way before they reached the text. Two limits remain. The METR 2026-11-20 page and the GPT-6.2 system card are long. At a second pass their full text was searched and the cited passages were read in context, and the body of the ACL paper was read, which narrowed the row 1 wording. And the OpenAI and Anthropic reports are the labs' accounts of themselves, which this book counts as triggers for investigation and not as evidence that sets a status.
