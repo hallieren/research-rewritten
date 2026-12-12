@@ -6,33 +6,37 @@
 
 ## Template 1 · Process Self-Check Sheet (fillable)
 
-**How to use.** List the process steps you actually did last week (list them against your calendar, not from impression), label each one with the two sorting questions, work out the time distribution, and circle the first step you will dispatch this week. Refill it once a quarter.
+**How to use.** List the process steps you actually did last week (list them against your calendar, not from impression), label each one with the two sorting questions, work out the time distribution, and circle the first step you will dispatch this week. Refill it once a quarter. When the two sorting questions disagree, cheap ground truth decides, so a step without it is judgment. Meetings and communication time stay out of the denominator.
 
-| # | Process step (verb first, down to the object) | Cheap ground truth? (yes / no) | How fast do errors show up (on the spot / at delivery / only downstream) | Transcription / judgment | Depreciating / appreciating | Share of last week | Action (dispatch / keep / drill) |
-|---|---|---|---|---|---|---|---|
-| Example 1 | Format 42 citations | Yes | On the spot | Transcription | Depreciating | 10% | Dispatch |
-| Example 2 | Decide which baseline to compare against | No | Only downstream | Judgment | Appreciating | 5% | Keep + drill |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
-| 6 | | | | | | | |
-| 7 | | | | | | | |
-| 8 | | | | | | | |
-| 9 | | | | | | | |
-| 10 | | | | | | | |
-| 11 | | | | | | | |
-| 12 | | | | | | | |
-| 13 | | | | | | | |
-| 14 | | | | | | | |
-| 15 | | | | | | | |
+Examples 1 and 2 are a fictional example, the same scenario as the example in Chapter 13, template A, switching the JSON serialization library.
+
+| # | Process step (verb first, down to the object) | Cheap ground truth? (yes / no) | How fast do errors show up (on the spot / at delivery / only downstream) | Transcription (depreciating) / judgment (appreciating) | Share of last week | Action (dispatch / keep / drill) |
+|---|---|---|---|---|---|---|
+| Example 1 | Write the adapter layer and unit tests for library B | Yes | On the spot | Transcription | 17% | Dispatch |
+| Example 2 | Decide which kinds of payload the benchmark uses | No | Only downstream | Judgment | 3% | Keep + drill |
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| 4 | | | | | | |
+| 5 | | | | | | |
+| 6 | | | | | | |
+| 7 | | | | | | |
+| 8 | | | | | | |
+| 9 | | | | | | |
+| 10 | | | | | | |
+| 11 | | | | | | |
+| 12 | | | | | | |
+| 13 | | | | | | |
+| 14 | | | | | | |
+| 15 | | | | | | |
 
 **Three summary lines once it is filled in:**
 
-- Total share of time on the depreciating side: ______% (most people land at six to eight tenths on the first pass)
+- Total share of time on the depreciating side: ______%
 - This week's first dispatch (the most time-consuming step on the depreciating side, go write Template 2): ____________
 - Weakest item on the appreciating side (pick one of taste in questions / criteria design / dispatch craft / verification discipline / honest calibration): ____________
+
+Once all three lines are filled in and the first dispatch has gone out, the sheet is done.
 
 **Self-check**:
 
@@ -79,37 +83,47 @@ Rework conditions (any one of the following sends it back):
 
 ### Bad brief and good brief, side by side
 
-(The examples are built for teaching, not facts from this book's case.)
+(Fictional example, the same scenario as Examples 1 and 2 in Template 1.)
 
 **Bad brief.**
 
 ```text
-Look into whether multi-agent beats a single model, focus on the latest progress,
-and write me a solid summary, not too long.
+Try switching our JSON library to B and see whether it is really faster,
+make it solid, and don't break production.
 ```
 
-Item by item, what is wrong. "Look into" defines no deliverable. "Latest" has no time basis. "Solid" and "not too long" cannot be accepted against. Zero context, the executor does not know why the survey exists or what conclusions you already hold. Zero boundaries, citations can be invented and no list will catch them. Whatever comes back, good or bad, you have no acceptance standard, and the rework rate is left to chance.
+Item by item, what is wrong. "Try switching" defines no deliverable, a change to production code or only a switchable adapter layer. "Faster" has no basis. "Solid" and "don't break production" cannot be accepted against. Zero context, the executor does not know this is an evaluation, which interface wins, or what known problems B has. Zero boundaries, it can touch business code or edit the test samples until the comparison passes, and nobody will catch it. Whatever comes back, good or bad, you have no acceptance standard, and the rework rate is left to chance.
 
 **Good brief.**
 
 ```text
-[TASK] Produce an evidence summary on "multi-agent vs single model," a markdown table,
-one paper per row: claim / evidence / limits of application / relevance to our question.
-10-15 rows, by 22:00 tonight.
+[TASK] Add a serialization adapter layer for library B to the service and deliver one PR, adapter/json_b.py
+and its unit tests, with an interface identical to adapter/json_a.py. By 18:00 today.
 
-[CONTEXT] Purpose. Give the decision meeting on "do we pilot multi-agent in the retrieval module" a base table of evidence.
-Required reading. The attached Controversy Map v3 (this one wins, do not use the version in your memory).
-Basis. "Stronger" means accuracy after cost alignment, not comparisons with unaligned cost.
+[CONTEXT] Purpose. Evaluate whether to switch the JSON library from A to B. This PR only builds a switchable adapter layer
+and does not switch production. Required reading. adapter/json_a.py (its interface wins), and the 10,000 production
+response samples under tests/golden/ (anonymized). Basis. "Identical" means byte-for-byte identical output, including
+field order, float format and null handling. Known risk. B's issue tracker has an open issue on Decimal precision,
+not yet confirmed to affect us.
+[ ] Confirmed before dispatch. The golden samples are this week's export.
 
-[BOUNDARIES] Include only papers you can give a real source for. Mark anything you are unsure exists "to verify."
-Draw no conclusion on "should we pilot," that is the meeting's business. If basis information is missing, come back with a list.
+[BOUNDARIES]
+Do not change any file outside adapter/. Check. The CI diff check allows changes only in adapter/ and
+tests/adapter/, run automatically by CI and visible on the PR page.
+Do not change the samples under tests/golden/ or the comparison script. Check. Same as above, and I read the diff list in review.
+Do not special-case individual samples in the adapter layer to make tests pass. Check. In review I search for
+sample IDs and hard-coded strings.
+If B does not support a type, do not write your own conversion around it. Come back with a list.
 
 [ACCEPTANCE CRITERIA]
-1. Every paper is findable in an academic search engine (attach the search link);
-2. Every row's "claim" uses the paper's own qualifier wording, with no qualifiers removed;
-3. No row has an empty "limits of application."
-Rework conditions. A claim with no source, or any citation that cannot be found.
+1. Everything in tests/adapter/ passes;
+2. The golden comparison script runs on all 10,000 samples, the count of byte-identical outputs from B and A = 10000,
+   and any mismatch is listed with its ID and diff;
+3. The CI diff check passes.
+Rework conditions. Any change outside adapter/, or a mismatch that is not listed.
 ```
+
+Every prohibition has a way to check it and a person who checks. Not unique here, the sample size and the deadline depend on your team.
 
 **Brief self-check**:
 

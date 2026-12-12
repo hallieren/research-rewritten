@@ -1,6 +1,6 @@
 # Technical report skeleton
 
-**How to use.** Audience: peers and the technical committee; their question is "how do you know". Generate it only from the signed templates/claims-list.md with briefs/audience-rewrite.md, strength locked. Method and statistics in full; limitations written for real, each item carrying numbers, no camouflage wording. Skeleton first: get the five parts standing, then expand into prose. After any polishing, rerun the strength reconciliation and the interlock.
+**How to use.** Audience: peers and the technical committee; their question is "how do you know". Write it only when someone asks that (submission, technical committee); in a work setting the memo is enough, and a report for peers can be the measurement section of a design doc or a PR description with only method, results, and limitations. Generate it only from the signed templates/claims-list.md with briefs/audience-rewrite.md, strength locked. Method and statistics in full; limitations written for real, each item carrying numbers, no camouflage wording. Skeleton first: get the five parts standing, then expand into prose. After any polishing, rerun the strength reconciliation and the interlock.
 
 ```text
 STATUS: DRAFT, not for the decision chain

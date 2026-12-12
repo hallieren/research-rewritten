@@ -1,6 +1,6 @@
 # Three process questions card
 
-**How to use.** Install it on the path, not on the wall: the first line of the conversation template, the first column of the dispatch brief, the head of the document template. The card has only three lines, each answered in one sentence. The fields in the optional area are not part of the three questions; when one question cannot be answered in a sentence, go down and fill in the fields under it. One card per process step; steps never share a card. Nouns and numbers count, adjectives do not. The trigger is an objective event, precise down to the action. Retirement cadence (rule): monthly retrospective; every line either shows a recent catch record or an explicit reason to stay, and a line with neither is deleted. The health metric is the catch record, not the length of the checklist.
+**How to use.** Install it on the path, not on the wall: the first line of the conversation template, the first column of the dispatch brief, the head of the document template. The card has only three lines, each answered in one sentence. The fields in the optional area are not part of the three questions; when one question cannot be answered in a sentence, go down and fill in the fields under it. One card per process step; steps never share a card. Nouns and numbers count, adjectives do not. The trigger is an objective event, precise down to the action. Caught means that after running the card you changed the output or changed your next action. Retirement cadence (rule): monthly retrospective; every line either shows a recent catch record or an explicit reason to stay, and a line with neither is deleted or rewritten. The health metric is the catch record, not the length of the checklist.
 
 ```text
 # Three process questions card   Process step: __________   Trigger (objective event): __________
@@ -36,7 +36,7 @@ Signature: ____________ (must be a human)
 - [ ] An adjective in an answer ("careful review")? Replace with a noun and a number.
 - [ ] Optional area filled on every card as if it were mandatory? The card is three lines. Fill the area only when a question cannot be answered in one sentence.
 - [ ] `answers when wrong:` has no name? Drop one level and ask the four questions again.
-- [ ] A line with no catch record and no reason to stay? Delete it this month.
+- [ ] A line with no catch record and no reason to stay? Delete or rewrite it this month.
 - [ ] Two steps sharing a card? Split them; the trigger and the layer differ.
 
 Filled in → goes to: templates/ladder-self-rating.md

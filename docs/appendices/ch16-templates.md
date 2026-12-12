@@ -45,7 +45,11 @@ The general rule is one sentence. **A piece of news is worth an hour of yours if
 |---|---|---|
 | 0–20 minutes | Run through the sources on the diet list, sorting into two piles only, hits the signal list / flows past | 0–3 candidate signals |
 | 20–50 minutes | For the signals that hit, run the fourth column of the matching map row. Has that kind of evidence actually appeared | Change the status / change the evidence / confirm nothing moved |
-| 50–60 minutes | Update the map, changing a status or only a date, and write one line of change log | Every review date refreshed |
+| 50–60 minutes | Update the map, changing a status or only a date, and write one line of change log | Review dates refreshed on the rows you checked |
+
+**Done when.** Every row you checked this month either has a changed status with the evidence written down, or has only a new date. The change log has one more line. In a month with no hits, still write a line saying there were no hits this month. Rows you did not check keep their old date.
+
+**A filled example (fictional example).** The scenario is the same as the example in Chapter 15, Template 2, switching the JSON serialization library. His ten-row map has a row reading "the speedup an agent-written benchmark script reports can go straight into a selection decision," status still exploring, and its fourth column reads "someone has compared agent-run benchmark results against a manual rerun." In this month's 20 minutes he runs through four sources and picks out two candidates. B's launch demo claiming "3 times faster" falls in the first class of the ignore list and flows past. A team retrospective on three months of agent-run benchmarks hits the production-grade signal, so the 30 minutes go to it. Reading it, he finds no comparison against a manual rerun. That is not the evidence the fourth column asks for, and the status stays. In the last 10 minutes he changes the row's review date to this month and writes one line, "row 3, checked a team's benchmark retrospective, no manual-rerun comparison, status unchanged." This month's output is one new date and one line of log.
 
 ## Part five, Self-check (failure modes condensed)
 

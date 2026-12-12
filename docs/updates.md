@@ -4,6 +4,30 @@ Last reviewed: 2026-12-12
 
 This page is the change log that Chapter 16, section 16.4 promises. Each review of the honest map (Chapter 13) and the snapshot (both on the living page ["The Honest Map in Full, and the Snapshot"](honest-map.md)) writes one entry here. An entry lists the rows that moved, the evidence that moved them, and the rows that were checked with nothing moving. A review that changes nothing still writes an entry and still changes the date.
 
+## 2026-12-12, the reader usability revision
+
+This entry is not a map review. The status and evidence columns of the fourteen rows were not rechecked.
+
+### How it was checked
+
+Each chapter's text, templates, and exercises were read as a busy reader who wants AI to help with real research and development work would read them, asking five things: can it be understood, is it too long, is it too complex, does doing it pay off, and does the reader know afterwards when to use which path. Six agents also did what the book says, without API keys. They ran the smol-army and talk-audit commands, executed the prompts each chapter gives to an agent, and worked the exercises through one shared made-up scenario (switching a JSON serialization library).
+
+### What changed
+
+- Most templates now have a filled-in example and a done-when line. The examples follow one made-up scenario and mark where other answers would also be right.
+- Chapter 3 states how the seven steps, the ladder, and the three triage paths fit together, and the panorama figure has a band showing which steps each path covers. Chapter 12 now sets the layer by the two triage questions, the same yardstick as Start Here.
+- Notes around the minimum check card now say that "what it says" includes scope and conditions, that a vendor's own benchmark confirms at most "they say so", and that for a selection claim the cheapest check is often to rerun it yourself. The card's wording is unchanged.
+- In-book contradictions were removed, among them the time budget in Chapter 4, who writes the falsifiable sentence in Chapter 5, the choice of format in Chapter 9, the shape of the census table in Chapter 11, the rule for "nobody knows" in Chapter 13, and the condition for dropping checklist items in Chapter 15.
+- Chapter 10's "1/25" now says what it measures, the average list price of one army call at about 1/25 of the frontier model. Chapter 2 now names the two figures reported side by side, 37% and 27%, and says that the quotes for Q4 were checked only for existence.
+- Code. `fetch_data.py` retries when rate-limited. `demo_naive.py` writes to `results/demo_naive_rerun.jsonl` and no longer overwrites the author's run. The README explains rerunning the mock and setting the budget cap. The chapter prompts now include the steps a reader actually has to take, such as fetching the data and clearing old results.
+- The "lead a team" reading path now includes section 11.7 of Chapter 11 and section 12.5 of Chapter 12, which Chapter 15 relies on.
+
+### What was not done, and known holes
+
+- There is still no feedback from human readers. The agents did the work, and the times are estimates.
+- The book did not get shorter overall. The repetition removed is roughly matched by the examples and done-when lines, and the text of Chapter 12 grew a little.
+- The "What survives" item 1 of the Chapter 10 red-team record calls 1/25 the price of a single small model. The record is not edited, so the book and the record differ at this point.
+
 ## 2026-12-12, the v2.0 revision
 
 This entry is not a map review. It is a structural revision. The status and evidence columns of the fourteen rows were not rechecked this time, and the last map review is still the one of 2026-12-05.

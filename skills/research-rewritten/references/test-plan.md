@@ -27,7 +27,7 @@ Source: chapter 6 (docs/chapters/ch06.md, docs/appendices/ch06-templates.md).
 
 ## Procedure: write the plan
 
-Budget one evening (illustrative). Input: the signed question-sharpening card. Output: a timestamped plan file.
+Budget one evening (illustrative). Input: the signed question-sharpening card. Output: a timestamped plan file. The steps below are the full path. The two-day path fills only items 2 and 5 of the plan (falsification condition, and what number counts as losing) and runs the falsification rehearsal of step 5. With no sharpening card, the human first writes one sentence: the claim to test and where it applies.
 
 1. Build the seven-item form from `templates/test-plan.md`. Copy the hypothesis as is from the card; do not restate it.
 2. Ask the human for the strongest opponent's sentence: "if the result comes out as you want, how would the person who least wants this conclusion call it an artifact?" You check one thing: does the arm design have an arm built to pin that sentence. No arm, no proceeding.

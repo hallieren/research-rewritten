@@ -40,7 +40,7 @@ Evidence levels:
 
 | Level | Form of evidence | What it can support |
 |---|---|---|
-| E1 | Controlled measurement against preregistered criteria; independent replication by several parties | Can set verified or falsified |
+| E1 | Controlled measurement against preregistered criteria (including one you ran yourself against criteria written in advance); independent replication by several parties | Can set verified or falsified |
 | E2 | A single peer-reviewed study or systematic evaluation | Can set a direction; alone not enough for verified |
 | E3 | Production practice reproducible by many users | Can support verified for workflow-type claims |
 | E4 | Demos, case write-ups, vendor material | Only triggers an investigation |
@@ -48,11 +48,11 @@ Evidence levels:
 
 The highest-level evidence in a row decides its status (rule). A row whose evidence column holds only E4 or E5 drops to still exploring at once.
 
-The most dangerous row is the one you want to be true. For any row where "this row holding is good for me", the required evidence level goes up one notch (rule).
+The most dangerous row is the one you want to be true. For any row where "this row holding is good for me", the required evidence level goes up one notch (rule): the row is marked verified only with at least one E1 item.
 
 Status changes pass through a human (rule). You run the fourth column's searches and propose date changes. You never change a status and never issue "verified". A map maintained automatically has every row fluent, complete, and confident, and never volunteers which block it missed.
 
-Copy structure, not status. A status is a reading of the evidence at one point in time through one pair of eyes. From anyone else's map, this one included, take the five columns and re-derive or spot-check the status yourself. The book's own fourteen rows live on a living page that moves at every review; the chapter keeps the method and three example rows, so read a row's status there with its review date, never from memory.
+Copy structure, not status. A status is a reading of the evidence at one point in time through one pair of eyes. From anyone else's map, this one included, take the five columns and re-derive or spot-check the status yourself; copy at least two or three rows into the user's own map and run their fourth column by hand. The monthly signal filter in `references/habits-and-dispatch.md` needs such rows about AI tools themselves to catch news. The book's own fourteen rows live on a living page that moves at every review; the chapter keeps the method and three example rows, so read a row's status there with its review date, never from memory.
 
 One illustrative row pair (illustrative):
 
@@ -68,8 +68,8 @@ Do not start from "what are the big claims in my field"; that yields a pile of s
 1. Take the user's most recent deliverable (report, paper, slide deck, review). Copy out the claims it cited or took as true by default, until there are 10 (illustrative).
 2. Force each into one sentence that can be judged true or false. Ones that will not go, keep as is and label "slogan". Discovering a cited slogan is a gain on its own.
 3. Build the empty five-column table from `templates/honest-map.md`. The human fills the gut status.
-4. The human fills the fourth column. Any row where it cannot be written drops to still exploring (nobody knows) without exception (rule). A claim whose death you cannot write down, you do not know what keeps it alive.
-5. Fill the evidence column, each item identifiable. If nothing harder than "everyone says so" can be written, send it back and return to step 4. Then mark today's date and set the cadence.
+4. The human fills the fourth column. Any row where it cannot be written cannot be verified and drops to still exploring without exception (rule); the grade follows the evidence from step 5, evidence accumulating if it shows a direction, nobody knows if it shows none. A claim whose death you cannot write down, you do not know what keeps it alive.
+5. Fill the evidence column, each item identifiable. If nothing harder than "everyone says so" can be written, send it back and return to step 4. Then mark today's date and set the cadence. Time (illustrative): ten rows about an hour and a half; the one row of the two-hour path about 15 minutes. A decision due within a week needs only the two-hour row; the ten-row map and its cadence are for claims bet on over the long run.
 
 Ten rows all verified is a placebo, not a map (rule). Go back to step 1 and add the claim the human least dares to touch.
 
@@ -79,7 +79,7 @@ Ten rows all verified is a placebo, not a map (rule). Go back to step 1 and add 
 2. Grade what remains E1 to E5. The highest level present decides.
 3. Apply the three definitions. Verified needs all three conditions; falsified needs one of two; everything else is still exploring with a grade.
 4. Run the self-consistency audit: "how did I treat this type of evidence elsewhere on this map?" The same type of evidence enjoying different treatment in two rows means one row has a preference mixed in. Find which row you wanted true; that is where it landed.
-5. Raise the bar one notch on every wanted-true row.
+5. Raise the bar one notch on every wanted-true row: it is marked verified only with at least one E1 item.
 6. Write the proposed status as a draft. The human enters it.
 
 ## Procedure: review
@@ -121,7 +121,7 @@ Every proposed status is a draft: `ruling: <tier> | signed by: UNSIGNED`. You ne
 ## Self-check
 
 - [ ] Did a demo, a case write-up, or a self-report land in the evidence column? Remove it; it triggers an investigation, nothing more.
-- [ ] Is any fourth column empty? Drop that row to still exploring (nobody knows).
+- [ ] Is any fourth column empty? Drop that row to still exploring, graded by its evidence (direction: evidence accumulating; none: nobody knows).
 - [ ] Is every row verified? Placebo. Add the claim the human least dares to touch.
 - [ ] Did the same type of evidence get different treatment in two rows? Find the wanted-true row and raise its bar.
 - [ ] Did you change a status yourself, or copy one from someone else's map? Revert it to a draft and hand it to the human.

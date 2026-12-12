@@ -6,7 +6,7 @@
 
 ## A. Honest map template (five columns, fillable)
 
-**How to use (one line).** Start from the claims you cited or took as true by default in your most recent deliverable, 10 rows at most. Fill in "claim" and your gut status first, then the fourth column. Rows where the fourth column cannot be filled drop to "still exploring (nobody knows)" automatically.
+**How to use (one line).** Start from the claims you cited or took as true by default in your most recent deliverable, until you have 10 rows (on the two-hour path, pick just 1). The five columns do not count the row number. Fill in "claim" and your gut status first, then the fourth column. Rows where the fourth column cannot be filled drop to "still exploring" automatically, evidence accumulating if there is a direction, nobody knows if there is none.
 
 ```text
 | # | Claim | Current status | Key evidence | What evidence would change its status | Last reviewed |
@@ -30,9 +30,19 @@
 - [ ] Every claim in every row can be hit by evidence (ones that cannot be written in falsifiable form, delete or rewrite)
 - [ ] No row has an empty fourth column
 - [ ] The map is not all "verified" (all green = placebo, not a map)
-- [ ] Rows where "this row holding is good for me," the required evidence level has gone up one notch
+- [ ] Rows where "this row holding is good for me," the required evidence level has gone up one notch (at least one piece of evidence at level E1 before marking "verified")
 - [ ] All review dates filled in, and scheduled into the cadence table
 - [ ] No status cell is copied (from other people's maps copy only the structure, re-derive or spot-check the status yourself)
+
+**A filled-in example (fictional example, continuing the JSON serialization library scenario of Chapter 4, Template 1).** He copies the claims out of his own switch proposal. Here are three of the rows, and all numbers are made up.
+
+| # | Claim | Current status | Key evidence | What evidence would change its status | Last reviewed |
+|---|---|---|---|---|---|
+| 1 | On our service's real requests, B's serialization time is at least 30% lower than A's | Still exploring (evidence accumulating) | B's official benchmark (level E4 on rules card B, only triggers an investigation); I replayed one hour of production traffic in staging, and serialization time dropped 41% (one controlled measurement) | Two more replays at a different peak hour, both drop ≥ 30% → verified; any one drops < 10% → falsified | 2026-12 |
+| 2 | B's output is identical to A's byte for byte, so nothing downstream has to change | **Falsified** (2026-12-10) | Output diff from the same replay, B changes the date format by default and two downstream consumers fail to parse, reproducible | None. Kept as a tombstone. The weak form, "with the compatibility option on, B's output matches A's", gets a row of its own | 2026-12 |
+| 3 | Switching to B noticeably lowers the endpoint's p99 latency | Still exploring (nobody knows) | None. The official page measures serialization alone; our flame graph looked only at CPU share (about 25%) and did not break down the p99 slow requests | A flame graph of the p99 slow requests shows serialization takes ≥ 15% of their time → "evidence accumulating"; < 5% → falsified | 2026-12 |
+
+The three rows split "3 times faster" into three questions. The compatibility claim is already dead, so a switch has to bring the compatibility option along, which is work the proposal never counted. The speed claim is two replays away. The p99 claim is in nobody knows, and it is the one the team cares about most, so the next step is half a day breaking down a flame graph of the p99 slow requests before deciding whether to schedule the switch. The statuses follow rules card B. Row 1 was measured once and not yet reproduced, so it cannot reach verified. Row 3 has not even a direction, so it is nobody knows. The thresholds (30%, 10%, 15%, 5%) are not the only right ones. The first two reuse the lines on the Chapter 5 question-sharpening card. The engineer set them all by the cost of a rollback, and yours follow your costs.
 
 ---
 
@@ -66,7 +76,7 @@
 
 | Level | Form of evidence | What it can support |
 |---|---|---|
-| E1 | Controlled measurement against preregistered criteria; independent replication by several parties | Can set "verified" or "falsified" |
+| E1 | Controlled measurement against preregistered criteria (including one you ran yourself against criteria written in advance); independent replication by several parties | Can set "verified" or "falsified" |
 | E2 | A single peer-reviewed study / systematic evaluation | Can set a direction; alone not enough for "verified" |
 | E3 | Production practice reproducible by many users | Can support "verified" for workflow-type claims |
 | E4 | Demos, case write-ups, vendor material | Only qualifies to trigger an investigation |

@@ -62,7 +62,7 @@ Three dispositions (rule). A held charge gets exactly one. There is no fourth. "
 
 Qualification order (rule): fixable, fix it; testable, test it; fatal, overturn or narrow; only when all three fail does the caveat get its turn. A caveat states the boundary of the evidence, so it goes on even when the conclusion feels solid, and even on a FAIL. Far more caveats than overturns plus narrowings means the caveat is being used as a trash can.
 
-The empty-report rule (rule). "No major problems found" means suspect the dispatch first: an expectation leaked, or the material was a summary and the originals never went in. Switch models, dispatch the surface again; it counts as empty only when both rounds come back empty. Then celebrate quietly.
+The empty-report rule (rule). "No major problems found" means suspect the dispatch first: an expectation leaked, or the material was a summary and the originals never went in. Switch models, dispatch the surface again; with only one model, open a fresh session and note "same model" in the disposition record. It counts as empty only when both rounds come back empty. Then celebrate quietly.
 
 The red team attacks the audit itself. An audit hunts down the first bug and issues a clean bill for the rest. The red team then lands exactly where the bill said clean: the audit's own rescoring (a parser fixed for one suffix let two other residues through), the sampling of a family the audit never opened, the basis of the ledger. A fixed bug class has siblings.
 
@@ -78,14 +78,14 @@ Ceiling. The four surfaces catch diseases of method. They do not catch "this mea
 
 ## Procedure
 
-Budget half a day (illustrative), plus the rerun.
+Budget half a day (illustrative), plus the rerun. This is the full path. The two-day path does only steps 1 to 5, and in step 3 hits only the surface the human feels shakiest about.
 
 1. Compress the deliverable into 5 to 10 (illustrative) neutral claims in `templates/red-team-dispatch-brief.md`: conclusion and qualifiers on separate lines, numbers at recomputable precision, materials as paths (results, criteria file with timestamp, scoring script, ledger, item text).
 2. Run `python scripts/leak_check.py brief briefs/redteam-scorer.md` and the same for the other three orders. Delete every expectation, worry, and adjective it flags. The human deletes again what you missed.
 3. Open four fresh sessions, one per surface, shakiest surface first; paste only the brief. Print the trailer per session: `verification channel: separate session, <model or person>, brief: briefs/redteam-<surface>.md, leak_check: clean`.
 4. Triage: run the executable check on every returned charge and record the result. You never rule holds or rejected.
 5. The human rules each charge and assigns a disposition to each held charge. Record it in `templates/disposition-record.md`, one line of reason per rejected charge.
-6. Apply each disposition at every place the conclusion appears, not only the abstract. Rerun a quick round on the revised deliverable.
+6. Apply each disposition at every place the conclusion appears, not only the abstract. Rerun a quick round on the revised deliverable: ask for the weakest point once, item 3 of the minimum check card (`briefs/reverse-question.md`).
 7. File the disposition record in the same repo as the deliverable and ship them together.
 
 Shape of a disposition record: a protocol header (four sessions, one surface each, briefed with a neutral claims list and file paths only, every charge carrying an executable check, checks run against committed files, key findings replicated by the human before disposition, dispositions from the three-value scheme); the line "the preregistered numbers stand as registered; everything below is post-hoc and labeled"; one entry per sustained charge with id, surface, one-sentence charge, disposition in capitals, the check and its result, what is retracted and how it is restated; a "minor sustained" list; an "attacked and held" list with one reason each; and a closing "what survives, restated with the narrowing applied".
@@ -109,7 +109,7 @@ Per charge: `ruling: holds / rejected; disposition: overturn / narrow / caveat |
 - [ ] Did you write holds, rejected, or a disposition? Those are rulings. Run the check, record the result, leave the slot.
 - [ ] Did every held charge come back caveat? Rerun the qualification order line by line.
 - [ ] Did the disposition change the abstract and leave the body paragraph as it was? The disposition lands as many times as the conclusion appears.
-- [ ] Did an empty report get celebrated after one round? Switch models, dispatch again.
+- [ ] Did an empty report get celebrated after one round? Switch models (only one model: fresh session, noted "same model"), dispatch again.
 
 ## Templates and briefs
 

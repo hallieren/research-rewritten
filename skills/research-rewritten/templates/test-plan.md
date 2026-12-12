@@ -8,7 +8,7 @@
 STATUS: DRAFT, not for the decision chain
 # Test plan
 Project: ____________   Drafted by: ____________   Draft date: ____________
-Sign-off date: ____________   Timestamp method (git commit / email / preregistration platform): ____________
+Sign-off date: ____________
 
 ## 1 Question
 The question this test has to answer (one sentence): ____________
@@ -34,7 +34,7 @@ Sensitivity basis (listed separately, never mixed with the primary): ___________
 Commitment (rule, effective on sign-off): if the two bases reach opposite conclusions, both are reported, no picking.
 
 ## 5 Criteria and falsification condition
-Win (the number that triggers it): ________   Lose: ________   Undecided (wording when neither is met): ________
+Win (the number that triggers it): ________   Lose (the item 2 falsification condition written as a number): ________   Undecided (wording when neither is met): ________
 Statistical test: ______   Level or interval: ______   Sample size or repeats per configuration: ______   Seed: ______
 Stopping rule (set first; guards against "run until significant"): ____________
 Falsification rehearsal record (invented numbers, and the criteria ruled against me): ____________
@@ -45,7 +45,7 @@ Every line of templates/confounder-checklist.md run. Lines that do not clear:
   Line: ______   Disposition (mitigation / written into limitations): ____________
 
 ## 7 Filing and change log
-Timestamp: ____________
+Timestamp (method and time: git commit / email / preregistration platform): ____________
 Change log (append only): Date: ______  What changed: ______  Reason: ______  After results seen: yes / no (yes → related conclusions are exploratory)
 Plan red-team round (briefs/plan-red-team.md), each line adopted or rejected with a reason: ____________
 

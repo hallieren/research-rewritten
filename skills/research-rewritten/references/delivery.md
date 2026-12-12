@@ -10,7 +10,7 @@ Source: chapter 9 (docs/chapters/ch09.md, docs/appendices/ch09-templates.md)
 
 ## Rules
 
-Write the claims list before any prose. No sentence of a deliverable exists until the list is signed. The list is the single source of truth; both vehicles are generated from it, and no downstream document edits it backward.
+Write the claims list before any prose. No sentence of a deliverable exists until the list is signed. The list is the single source of truth; every vehicle is generated from it, and no downstream document edits it backward. Output that stays on the user's own desk and enters no one else's decision needs only the claims list.
 
 Four fields per claim, plus one row (rule):
 
@@ -29,7 +29,7 @@ The strongest form the human dares sign. So weak that signing costs nothing is c
 - "A tie under these three premises"
 You propose the ladder. You never pick the rung.
 
-Two vehicles, and where the honesty layering lands in each (rule):
+Pick the vehicle by where it goes (rule). By default produce only the one-page memo, for the people asking "what should I do". Add the technical report skeleton only when someone asks "how do you know" (submission, peers, a technical committee); in a work setting it can be the measurement section of a design doc or a PR description, with only method, results, and limitations. Where the honesty layering lands in each:
 
 | Vehicle | Audience and their question | Fixed structure | Where the tier column lands |
 |---|---|---|---|
@@ -42,9 +42,9 @@ Strength drifts upward under polishing. The shortest path to fluency is confiden
 
 The rewrite prompt locks strength. Hard constraints in `briefs/audience-rewrite.md`: no claim changes strength ("undecided" never becomes "matched", "looks like" never becomes "shows", post-hoc labels never drop); no two claims merge into one stronger sentence; the evidence pointer stays after every number; nothing outside the list appears. The prompt carries the tier and signature columns; without them the model invents strength, always upward.
 
-No number by hand (rule). Every number in both vehicles is quoted from the results file, then interlocked against the other vehicle. Any disagreement among report, memo, and results file means at least one is lying. Run `scripts/interlock.py <report> <memo> --results <file>` first; it exits non-zero on any MISMATCH or NOT FOUND and lists every superlative with no number behind it. It does not judge importance: the human reads every MISMATCH and NOT FOUND line. Then `briefs/interlock-check.md` in a separate session handles what each number claims to mean in context. A "source not found" is never fixed by typing the number: compute it from the results file or delete the sentence.
+No number by hand (rule). Every number in every vehicle is quoted from the results file, then interlocked against the other vehicle if there is one. Any disagreement among the documents and the results file means at least one is lying. Run `scripts/interlock.py <memo> [<report>] --results <file>` first; it exits non-zero on any MISMATCH or NOT FOUND and lists every superlative with no number behind it. It takes one results file and compares values only: derived numbers and numbers written another way (ratios, rounding, "trails by 14.9pp") come back NOT FOUND, and a number that is not in that file comes back NOT FOUND or hits an unrelated number with the same value. It does not judge importance: the human reads every MISMATCH and NOT FOUND line and confirms that each MATCH is about the same fact. Then `briefs/interlock-check.md` in a separate session handles what each number claims to mean in context. A "source not found" is never fixed by typing the number: compute it from the results file or delete the sentence.
 
-The signature test (rule). Sentence by sentence through both vehicles: "pulled out on its own with my name on it, do I stand behind it?" A sentence the human does not dare sign has two roads, lower the strength or delete it. The title gets the strictest test; it is the sentence quoted alone most often. This step is never outsourced; you run the list, the human answers per sentence.
+The signature test (rule). Sentence by sentence through every vehicle: "pulled out on its own with my name on it, do I stand behind it?" A sentence the human does not dare sign has two roads, lower the strength or delete it. The title gets the strictest test; it is the sentence quoted alone most often. This step is never outsourced; you run the list, the human answers per sentence.
 
 Charts. Before any chart, answer "what judgment should the reader make?". You draw the chart and the caption. The human owns the error bars and the axes. A "large lead" drawn with the y axis starting near the top is the graphical cousin of wording drift: the numbers are right, the strength lies.
 
@@ -64,9 +64,9 @@ Budget half a day (illustrative).
 
 1. Build the claims-list skeleton from `templates/claims-list.md`: one row per claim with pointer, tier column blank for the human, signature column blank, outstanding row filled from every basis and arm signed off in the plan. Split preregistered and post-hoc rows. You write no claim text; you draft candidates and the human writes the strongest form dared.
 2. Stop until the list is signed. Any UNSIGNED row keeps the header `STATUS: DRAFT, not for the decision chain` on every downstream file.
-3. Generate both vehicles from the signed list only, with `briefs/audience-rewrite.md`, strength locked. Report from `templates/technical-report-skeleton.md`; memo from `templates/one-page-memo.md`.
+3. Pick the vehicle by where it goes: by default the memo only, from `templates/one-page-memo.md`; add the report from `templates/technical-report-skeleton.md` only when someone asks "how do you know". Generate from the signed list only, with `briefs/audience-rewrite.md`, strength locked.
 4. Reconcile strength: compare every sentence against the list and mark each wording stronger than its row. Hand the marked list back.
-5. Run `scripts/interlock.py`; then dispatch `briefs/interlock-check.md` in a separate session with only the two documents and the results file. List every disagreement among the three for the human to rule on.
+5. Run `scripts/interlock.py`; then dispatch `briefs/interlock-check.md` in a separate session with only the documents and the results file. List every disagreement among the three for the human to rule on.
 6. Run the signature test sentence by sentence with the human. Lower or delete whatever is not signed.
 7. After any later polish, rerun steps 4 and 5. Close the deliverable with the `verification level note:` line.
 
@@ -100,4 +100,4 @@ Trailer on the interlock result: `verification channel: separate session, <model
 - `templates/one-page-memo.md`: conclusion on top, three risk lines, table of at most five rows with a judgment column, one next step, one basis line.
 - `briefs/audience-rewrite.md`: generation payload with strength locked; carries tier and signature columns.
 - `briefs/interlock-check.md`: verification payload for number extraction and cross-document comparison, run after the script.
-- `scripts/interlock.py`: every number in two documents traced to the results file; unquantified superlatives listed; exit non-zero on MISMATCH or NOT FOUND.
+- `scripts/interlock.py`: every number in one or two documents traced to one results file, value only; unquantified superlatives listed; exit non-zero on MISMATCH or NOT FOUND.

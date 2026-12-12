@@ -1,6 +1,6 @@
 # One-page memo
 
-**How to use.** Audience: decision makers; their question is "what should I do". Three hard constraints (rule): one page; conclusion on top; risks right behind the conclusion, not at the foot, nobody reads the foot. Generate only from the signed templates/claims-list.md with briefs/audience-rewrite.md, strength locked. Every number shares its source with templates/technical-report-skeleton.md. Never invent a recipient or a submission.
+**How to use.** Audience: decision makers; their question is "what should I do". Three hard constraints (rule): one page; conclusion on top; risks right behind the conclusion, not at the foot, nobody reads the foot. Generate only from the signed templates/claims-list.md with briefs/audience-rewrite.md, strength locked. Every number shares its source with templates/claims-list.md, and with templates/technical-report-skeleton.md too if one was written. Fill the cost column only on rows where cost differs; delete the column if no row needs it. Never invent a recipient or a submission.
 
 ```text
 STATUS: DRAFT, not for the decision chain
@@ -28,7 +28,7 @@ verification level note: <layer, budget, steps done>; checked: <list>; not check
 Signature test run sentence by sentence: ____________ (must be a human)
 ```
 
-Machine check: `python scripts/interlock.py <this memo> <the report> --results <results file>` before it is sent; every MISMATCH and NOT FOUND line is read by a human.
+Machine check: `python scripts/interlock.py <this memo> [<the report>] --results <results file>` before it is sent; every MISMATCH and NOT FOUND line is read by a human, and each MATCH is confirmed to be the same fact.
 
 ### Self-check
 - [ ] "May" or "to some extent" in the one-sentence conclusion? Rewrite to a strength you dare sign, or admit the evidence is not enough and do not deliver.

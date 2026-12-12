@@ -15,6 +15,7 @@ Below is a document. Extract every checkable claim as a list, one per line, labe
 - Reasoning: a conclusion derived from the claims above
 Requirements:
 1 Rewrite each claim in neutral wording, stripping the rhetoric, emphasis, and concluding tone;
+  keep the qualifiers of basis (who measured it, under what conditions, which version), which are not rhetoric;
 2 Note where the claim sits in the original (section, paragraph);
 3 Do not judge whether a claim is true. Extract only.
 
@@ -28,7 +29,7 @@ name the document they came from, and I will not say which ones matter to the co
 For each claim output:
 1 Verdict, one of three: confirmed / falsified / undecidable;
 2 Basis: the source you actually found (it must open, or point to a specific location in a specific paper);
-3 For a citation claim, three questions: does the source exist? does it say what the claim says it says (read the original, watch for dropped qualifiers)? was it later overturned, corrected, or retracted (check forward citations)?
+3 For a citation claim, three questions: does the source exist? does it say what the claim says it says (read the original, watch for dropped qualifiers)? was it later overturned, corrected, or retracted (check forward citations)? If the only source is the claimant's own measurement or statement, write "self-reported" in the basis and say it confirms only "they say so", not that it holds under other conditions;
 4 For falsified or undecidable: where exactly the gap between claim and evidence lies.
 Forbidden: guessing a wanted answer from the wording or ordering of the claims;
 Forbidden: leaning phrasing on any undecidable item;

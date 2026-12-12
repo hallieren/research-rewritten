@@ -7,7 +7,7 @@
 
 ## Template 1 · Red-Team Dispatch Brief (fillable)
 
-**How to use.** The only purpose of the brief is to get the red team all the materials without letting it know what you expect. An independent session, zero history, and switching models is better still. Letting the model that paired with you to write the conclusion serve as its red team violates the generation/verification orthogonality principle. Run the leak check at the end of this section once, then dispatch.
+**How to use.** The only purpose of the brief is to get the red team all the materials without letting it know what you expect. An independent session, zero history, and switching models is better still. Letting the model that paired with you to write the conclusion serve as its red team violates the independent channel principle (Chapter 12, section 12.3), that the channel producing a conclusion cannot be its own judge. Run the leak check at the end of this section once, then dispatch.
 
 ```text
 # Red-team dispatch brief
@@ -126,7 +126,7 @@ Check first:
 
 - [ ] The charges are not ordered by lethality, or there are dozens at once? Ask for them merged and reordered. A long list is a dilution tactic, and a report whose top three do not hurt gets dispatched again in full.
 - [ ] A charge with no executable check? Send it back. No debate, send it back.
-- [ ] "Nothing found on this surface" shows up? Dispatch this surface once more with another model, and it counts only when both rounds come back empty.
+- [ ] "Nothing found on this surface" shows up? Dispatch this surface once more with another model, or with only one model open a fresh session and note "same model" in the disposition record. It counts only when both rounds come back empty.
 - [ ] Did you dispatch only the surfaces you feel safe about? Run all four, the one you feel shakiest about first.
 - [ ] Does the list of charges seem to be praising you ("the overall design is rigorous, only minor issues")? Expectations leaked. Go back to Template 1 and check the brief.
 
@@ -162,6 +162,31 @@ Rejected charges (one line of reason each, kept as ammunition at the defense):
 Does the revised deliverable get one more quick round: ______ (a patch can introduce a new handle)
 Where this record is filed (same repo as the deliverable): ____________
 ```
+
+**Filled-in example (fictional example, every number is made up)**: The JSON serialization library scenario, the same as the Chapter 9 example, but here it takes a side road. Suppose the engineer skipped the Chapter 6 plan, had an agent replay traffic directly, and handed in a memo saying "switch to B." The hurt is not small, so this takes the two-day path and hits only the shakiest surface. For the demonstration below, each of the four surfaces gets one line. On the real two-day path you would have a few lines from one surface only.
+
+```text
+# Red-team disposition record
+Deliverable: serialization library memo  Date: (fictional)
+Red-team channel: a fresh session on another model, given only the brief
+
+Claims list (excerpt)
+A1 On replayed traffic of 3 core endpoints, B's median serialization time is 40% lower than A's
+A2 B's output matches A's, and all existing contract tests pass
+A3 The engineering cost of the switch is about 3 person-days
+A4 Conclusion, switch to B
+
+| # | Attack surface | Charge (one sentence) | Check and result | Verdict | Tier | Disposition action |
+|---|---|---|---|---|---|---|
+| 1 | Data composition | The replay took one day only, with none of the large month-end export requests, so A1's 40% may hold only for small requests | Rerun bucketed by request size, B is only 5% faster in the bucket above 1MB | holds | narrow | A1 becomes "40% faster below 1MB, about 5% above 1MB"; A4 becomes "switch small-request endpoints first, keep the month-end export on A" |
+| 2 | The scorer | Contract tests compare parsed objects, so a change in how floats are written goes unseen | Byte-compare 200 sampled responses, 17 differ in how the last digit of a float is written | holds | narrow | A2 becomes "parsed output matches, 17/200 differ byte for byte in float formatting", and before the switch check whether any downstream job compares strings |
+| 3 | Independence assumptions | The 10 repeats ran back to back on one warm machine, so they are not 10 independent samples | Cold start on three machines, 3 runs each, gap 35% to 42% | rejected | | Reason, direction and size hold after the cold-start rerun on other machines |
+| 4 | Cost basis | The 3 person-days leave out a rollback rehearsal and changes to the downstream reconciliation job | The owner of the reconciliation job is on leave, no estimate possible this week | holds | caveat | Next to A3, "excludes reconciliation job changes, to be estimated when the owner is back" |
+
+Does the revised deliverable get one more quick round: yes, asked for the weakest point once with item 3 of the minimum check card
+```
+
+Where the answer is not unique. Line 2 could also be an overturn, withdrawing the original A2. What matters is that the new sentence is weaker than the old one and still checkable. If the reconciliation job could be estimated this week, line 4 should not carry a caveat, it should be tested (see the qualification check in the tier table above). The rejection on line 3 is not wasted work. When the memo gets challenged with "you only tested on one machine," that line is the defense.
 
 **Self-check**:
 

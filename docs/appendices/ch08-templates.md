@@ -63,10 +63,54 @@ Do factual organization only, and make no evaluation of "whether the result is c
 2 Summarize patterns in the wrong samples: numerical relation (such as always k times), format features,
   id distribution (whether concentrated in a continuous stretch);
 3 Cluster the problem text of all samples by template: after removing proper nouns and numbers, how many
-  literal templates remain, and how many problems in each;
+  literal templates remain, and how many problems in each; then go through the samples in id order and see whether
+  neighbors come from the same mold, and report both counts;
 4 Output a per-problem table of [arm A − arm B] differences, and mark the stretches of samples where the difference concentrates.
 
 Forbidden: any ruling that "the overall conclusion is reliable/unreliable"; that is not your job.
+```
+
+**Filled example** (for demonstration, not an independent review. The data come from Chapter 2's `code/talk-audit`, recomputed in 2026-12. The person filling it in had already read its red-team record, so this is not a blind review. The transcripts are not distributed with the repo, so "check against the raw records" could not be done.)
+
+```text
+# Result interrogation record
+Project: talk-audit   Date: 2026-12-12
+Source of the result: code/talk-audit/results/final_labels.jsonl, strong_labels.jsonl
+
+## 0 Announcement sentence
+"37% of talks at the AI engineering conference backed their conclusions with numbers and comparisons from their own results."
+Compared with my prior expectation: no odds were written down beforehand
+My stake: this book changed its advice on the strength of these talks, so it benefits the book if it holds -> every item mandatory
+
+## 1 Question one: can the scorer be trusted
+- Original text pulled: drawn at random with a fixed seed, 6 talks with yes on Q1+Q2, 8 with yes on Q4, quotes only
+- Pattern: every quote is in the source, but some do not support the answer. Of the 6 on Q1+Q2, 1 "comparison" is not
+  a comparison; of the 8 on Q4, 2 are not about a limit, 1 is unclear
+- Messy or tidy: tidy, always "the quote exists, the content is off the question"
+- Is "correct" ambiguous: "limit" on Q4 was read as "any constraint"
+- One sample walked through the scoring chain: Q4 of one talk, the substring match passes, the quote is "the runtime is about 10 MB", which is not a limit
+
+## 2 Question two: what does the data look like
+- Raw samples: quotes only, no full text
+- Molds: 100 talks across 56 upload dates, at most 10 on one day; 3 label sources
+  (reference labels from two model readers 40, one strong model 20, classifier only 40)
+- Effective sample size: n=100, independent by talk. Results inside a same-day group do not move together (5/10, 1/5, 0/5), no merge
+- Independence assumption: holds by talk; does not hold by label source, see question three
+- Sampling method: simple random, fixed seed, introduces no structure
+
+## 3 Question three: where is the win concentrated
+- Spread by label source (yes on Q1+Q2): reference labels 9/40, one strong model 8/20, classifier only 20/40
+- Concentrated in the 40 talks labeled by the classifier only
+- That block interrogated on its own: quote check as in question one
+- With it removed: 16/60 = 27% on the 60 talks a strong model read, down from 37%
+
+## Beyond the three questions, two more
+- Change one assumption: at the red team's quote-support rate of 4/6, 37% becomes about 25%, the conclusion moves
+- Checked against the raw records: could not, the transcripts are not distributed, recorded as a limit
+
+## 4 Ruling
+Fate of the announcement sentence: alive after narrowing
+New wording: "Of 100 talks drawn at random, about a quarter to two fifths stated a number about their own results with something to compare it to. This is an upper bound."
 ```
 
 **Self-check**:
@@ -107,11 +151,14 @@ Audit script (if any, with commit): ____________
 All post-hoc analyses this report involves are registered at: ____________ (date + entry)
 ```
 
-**Filled example** (the spine case's math family, excerpted from Chapter 8):
+**Filled example** (fictional example, continuing the JSON serialization library example of Chapter 7, Template 1. The criterion is the one locked in by the example of Chapter 6, Template 1, and the main verdict compares B with the "A with its speedup option on" arm. Both p50 and p99 more than 30% lower with all outputs identical is a win. A p99 drop under 10%, or any request whose output differs, is a loss. The sample is 500 request bodies sampled by size from 4 endpoints, 5 rounds per arm.)
 
 | Basis | Preregistered result (as is) | Post-hoc breakdown (labeled post-hoc) | Reason for breakdown |
 |---|---|---|---|
-| math army vote vs frontier | +18.2pp [+12.7, +24.2], army_ahead | After removing the ambiguous template −2.3pp [−4.0, −0.7], direction reversed | All 49 frontier wrong answers = 4×gold with %, a single ambiguous template (two readings, absolute percentage points vs relative multiple) |
+| Serialization time drop (B vs A with speedup on) | p50 −12% [−13%, −11%], p99 −7%, under 10%, triggers a loss (vs default A, p50 −38%); sensitivity basis, CPU per request about −3% | By endpoint p50 −35% / −30% / −15% / −2%; weighted by production CPU share, serialization CPU about −8%, CPU per request about −2% | Question three, the speedup is concentrated in small responses, and the CPU is spent in /report |
+| Byte-identical | 15/500 outputs differ, triggers a loss | All 15 are small floats written in scientific notation, 12 of them in /report | Question one, the differences are tidy, a formatting option |
+
+Criteria reconciliation, both losing conditions triggered, so by the rule written beforehand, no switch. Known statistical weaknesses, n=500 with 4 independent units (by endpoint, the drop moves together within an endpoint), so the interval is too narrow; the CPU share comes from one day of profiler data.
 
 **Self-check**:
 
@@ -130,11 +177,11 @@ All post-hoc analyses this report involves are registered at: ____________ (date
 | # | Red flag | What it usually means | First move |
 |---|---|---|---|
 | 1 | The effect beats the odds you set beforehand yourself | Either you are about to get rich, or the scorer/data is sick, and the latter is far cheaper | Into Template 1, every item, no sampling |
-| 2 | The control arm shows an anomaly in the same direction (the control also "won" where it should not) | The effect does not come from your treatment, it comes from shared data or a shared scoring chain | Check the links both arms share: problem set, parser, gold |
+| 2 | The control arm shows an anomaly in the same direction (the control also "won" where it should not) | The effect does not come from your treatment, it comes from shared data or a shared scoring chain | Check the links both arms share: problem set, parser, gold answers |
 | 3 | The strong player dies on an easy task (a frontier-grade model gets grade-school problems wrong) | "'select' Isn't Broken": suspect the gold answer first, the world second | Pull the original text of the wrong answers, look for a numerical/format pattern |
 | 4 | The wrong answers are highly regular (always k times, always off by a constant, always with a certain suffix) | Not a capability boundary, it is question ambiguity or a scorer parsing defect | Read the problem text word by word, look for two defensible readings |
 | 5 | Wrong answers concentrate in a continuous id stretch / a single source batch | A data structure problem: same-template variants, sampling not shuffled | Cluster the problem text by template, re-estimate the effective sample size |
-| 6 | The CI is abnormally narrow (relative to sample size and task noise) | Samples are correlated, the independence assumption is bankrupt, the CI is falsely confident | Count independent units; run a clustered robustness check by template/batch |
+| 6 | The CI is abnormally narrow (relative to sample size and task noise) | Samples are correlated, the independence assumption is bankrupt, the CI is falsely confident | Count independent units, and write n and the number of independent units side by side, as in step 3 of Chapter 8, section 8.7 |
 | 7 | Every metric improves at once, without exception | Real improvement rarely blooms everywhere; a shared-source error does | Find a pair of metrics that ought to trade off, and see whether it also "wins both" |
 | 8 | Remove a small handful of samples and the effect vanishes or flips sign | The conclusion hangs on that handful | That handful gets its own interrogation (Template 1, questions 1 and 2) |
 | 9 | The result confirms exactly the prediction you have already said in public | The desirability flag: the drive to check is at its lowest right now, prime ground for motivated collusion | Symmetry discipline, run the full set as for red flag 1 |

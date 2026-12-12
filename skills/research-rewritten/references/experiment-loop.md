@@ -57,10 +57,10 @@ The first-hand case, in one paragraph (code/talk-audit). One question, one hundr
 
 ## Procedure: set up the loop
 
-Do not start yet. First ask the human four things: what is being optimized, which command or which sample with answers is the check, which one file may be edited, and the maximum number of rounds.
+Do not start yet. First ask the human five things: what is being optimized, which command or which sample with answers is the check, which one file may be edited, the maximum number of rounds, and what share to hold back.
 
-1. Run the check as is twice. Show the two numbers and the difference between them. That difference is how far two measurements of the same thing differ.
-2. Split the sample into a dev part and a holdout part at the ratio the human gives; hold back a third or more (illustrative). Put the holdout part at a path you will not read again, and tell the human the path.
+1. Run the check as is twice. Show the two numbers and the difference between them. That difference is how far two measurements of the same thing differ; any later gain smaller than it does not count.
+2. Tell the human how to split the sample into a dev part and a holdout part at the ratio they give; hold back a third or more (illustrative). The human does the split and moves the holdout part out of any directory you can read; you get only the dev part. You do not place the holdout yourself: a path you promise not to read is only telling.
 3. The human fills `templates/loop-brief.md`: goal, check, is the check reliable, editable surface, what is frozen, the holdout set, prohibitions, budget, keep or revert, stop condition, the acceptance threshold, who reads the log. A cell that cannot be filled means this problem cannot go to the loop yet.
 4. For every prohibition, write how it is checked and who checks. The floor is "do not change the check itself", "do not change the sample's answers", "do not read the holdout part".
 5. The acceptance threshold is written down before any result is seen. Record `criteria timestamp:` on the brief.
@@ -69,7 +69,7 @@ Do not start yet. First ask the human four things: what is being optimized, whic
 
 1. Each round, edit only the one editable file. Run the check after the edit.
 2. Keep the edit if the number got better, revert it if not. Each round has only these two endings.
-3. Append one block to the run log (`templates/run-log.md`): what changed, the score, the path to the raw output. Never edit an old block.
+3. Append the first four lines of a block to the run log (`templates/run-log.md`): what changed, the score, the path to the raw output. Never edit an old block.
 4. Stop when you reach the round limit, the stop number, or two reverts in a row (illustrative default from the chapter's agent block).
 5. The human reads the raw output every round and writes the last line of the block. When the score jumps a lot, the first question is whether the loop found a loophole.
 6. After every round, the named checker runs the prohibition checks: in the chapter's case the fix was to diff the old file against the new one, send it back if a definition changed, and search the dev-set material for any newly added example.
@@ -77,7 +77,7 @@ Do not start yet. First ask the human four things: what is being optimized, whic
 
 ## Procedure: the final check and afterward
 
-1. Run the holdout part only when the human says start, and only once. Write down how far this number is from the number during development.
+1. Run the holdout part only when the human hands it to you and says start, and only once. Write down how far this number is from the number during development.
 2. Before a "win" is counted, repeat it and report how far the runs differ.
 3. If something does not line up afterward, audit before the number is used. The reason for the audit and its method go into the change log first, and then it runs. Everything it produces is labeled post-hoc and stands beside the preregistered reading (`references/reading-results.md`).
 4. Do not pool numbers from different sources (a cheap model's labels with a strong model's labels). Report each source on its own.
@@ -117,7 +117,7 @@ A loop report carries the dev-set number, the holdout number, and the gap betwee
 
 - [ ] Did you start the loop before the two preconditions were answered? Stop and ask them.
 - [ ] Did you set or change the check, the sample's answers, or the stop condition yourself? Those are the human's. Revert and hand back.
-- [ ] Is the holdout part somewhere you can read? Telling does not count. Move it and state the path.
+- [ ] Is the holdout part somewhere you can read? Telling does not count. Hand it back to the human to move out of your reach.
 - [ ] Does any prohibition lack a way to check it and a person who checks? It is only a sentence. Fill both.
 - [ ] Did you report the dev-set number as the result? Report the holdout number, run once, and the gap.
 - [ ] Did the human read the raw output, or your summary? The summary is a lead only. Point to the raw output path.

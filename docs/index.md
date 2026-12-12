@@ -16,7 +16,7 @@ It teaches you to wire general-purpose AI and agents into every step of truth-se
 - **You want AI to run experiments for you.** Read [Chapter 2](chapters/ch02.md), then Chapters [6](chapters/ch06.md), [7](chapters/ch07.md), and [8](chapters/ch08.md).
 - **You do research or analysis hands-on.** Read the main line, Chapters [4](chapters/ch04.md) to [10](chapters/ch10.md), one step per chapter.
 - **You mainly accept other people's AI output.** Read [Chapter 12](chapters/ch12.md), then [Chapter 11](chapters/ch11.md), and use the four attack surfaces of [Chapter 10](chapters/ch10.md) as an acceptance checklist.
-- **You lead a team.** Read [Chapter 3](chapters/ch03.md), then Chapters [14](chapters/ch14.md) and [15](chapters/ch15.md).
+- **You lead a team.** Read [Chapter 3](chapters/ch03.md), then [section 11.7](chapters/ch11.md) of Chapter 11 and [section 12.5](chapters/ch12.md) of Chapter 12, then Chapters [14](chapters/ch14.md) and [15](chapters/ch15.md).
 
 ## Chapter overview
 

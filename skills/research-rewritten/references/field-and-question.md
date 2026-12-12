@@ -49,7 +49,7 @@ The most expensive miss is the human's own: a "gap in the literature" they want 
 
 ## Procedure: five steps to sharpen a question
 
-Budget one hour (illustrative). Input: a direction plus the controversy map. Output: one hypothesis with a falsification condition, or an honest "it will not sharpen".
+Budget one hour (illustrative). Input: a direction plus the controversy map; with no map, the main claims and disagreements the human has heard, written down. Output: one hypothesis with a falsification condition, or an honest "it will not sharpen". If the human already holds a concrete yes-or-no question (switch or not, buy or not), skip steps 1 and 2 and start at step 3.
 
 1. Diverge. Run the diverge prompt (`briefs/diverge-candidates.md`): 20 candidates (illustrative) covering grain sizes from "worth a paper" to "worth an afternoon", at least 5 (illustrative) that the opposition would ask first, one refutation line each (no line, no listing), and an "already asked" mark with the clue. Mark each candidate `already asked` / `not seen` / `unsure` with a source for the mark. The novelty space sits near the unmarked lines.
 2. Score. The human scores each candidate 0, 1, or 2 on the three tests and writes a reason. You attack only (testability, action, cost) and never patch. A 0 on testable is out on the spot; if the human forgets the veto, remind them. Top three by total go on.

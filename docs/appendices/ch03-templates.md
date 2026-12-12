@@ -1,12 +1,12 @@
 # Chapter 3 templates · Ladder Self-Rating Sheet + Seven-Step Workflow Check Card
 
-> This appendix is the fillable version of the two maps in Chapter 3.
+> This appendix is the fillable version of the two maps in Chapter 3. The two-hour path needs no sheet. The two-day path fills Template 1 and Sheet 3, about twenty minutes. Template 2 is optional. On the full path, once you are in Part II, fill the card for whichever step you reach.
 
 ---
 
 ## Template 1 · Ladder Self-Rating Sheet (Step × Level Matrix)
 
-**How to use.** Score **one real project** you have in hand, not yourself and not your tools. Fill two cells per step, the current level (how it is actually done right now) and the target level (where you want to climb after reading the matching Part II chapter). Higher is not better for the target. For some steps the right target is to stop at assistant level (for where each step stands now, see [the living page "The Honest Map in Full, and the Snapshot"](../honest-map.md)). Refill it each time the project goes around the loop.
+**How to use.** Score **one real project** you have in hand, not yourself and not your tools. Fill two cells per step, the current level (how it is actually done right now) and the target level (where you want to climb after reading the matching Part II chapter, which you can leave blank the first time and fill in when you reach that chapter). Higher is not better for the target. For some steps the right target is to stop at assistant level (for where each step stands now, see [the living page "The Honest Map in Full, and the Snapshot"](../honest-map.md)). Refill it each time the project goes around the loop.
 
 ### Level quick reference (read this first, then fill the table)
 
@@ -23,7 +23,7 @@ Use the four criterion questions to rule on the level. When an answer changes, t
 
 Project name: ____________    Date filled: ____________    Fill-in round ____
 
-| Step | Current level (tool/assistant/collaborator/autonomous) | Target level | Upgrade precondition, what locked-in criterion or process this step needs first before you dare go up one level | Who (or what) found the last error at this step |
+| Step | Current level (tool/assistant/collaborator/autonomous/not done) | Target level | Upgrade precondition, what locked-in criterion or process this step needs first before you dare go up one level | Who (or what) found the last error at this step |
 |---|---|---|---|---|
 | 1 Master the field | | | | |
 | 2 Questions and hypotheses | | | | |
@@ -44,11 +44,29 @@ Circle two cells. The step I most want to climb: ____________. The step I should
 - [ ] A cell where you cannot answer "who answers when it's wrong"? Use that cell at tool level, without exception, until you can.
 - [ ] The "who found the error" column is all "I happened to notice"? You have no process-level verification yet, and no step should go above assistant level.
 
+**Done when.** Every one of the seven rows has a current level, with "not done" for a step you are not doing. Every cell marked collaborator has one already locked-in check in the "upgrade precondition" column. The two cells are circled, and every self-check item has been gone through.
+
+**A filled-in example (fictional example).** The scenario is the same as the example in Chapter 2, Template 1, switching the JSON serialization library, the team has to decide within a week, and a wrong switch means rolling back a release. The hurt is not small, so by the triage rule he takes the two-day path.
+
+| Step | Current level | Target level | Upgrade precondition | Who (or what) found the last error at this step |
+|---|---|---|---|---|
+| 1 Master the field | Assistant | Assistant | No upgrade | Me, reading B's issue tracker, which showed the official benchmark only tested small objects |
+| 2 Questions and hypotheses | Tool | Assistant | I review the AI-drafted question line by line | None yet |
+| 3 Test plan | Not done | Assistant | Write down the criteria first, on our real requests a p99 serialization time drop under 10% loses, p50 and p99 both dropping more than 30% wins, anything between is recorded as undecided | This step is not done yet |
+| 4 Execution | Collaborator | Collaborator | Already in place, the benchmark script runs a fixed batch of anonymized production samples, and B's output must match A's byte for byte | That match check, B printed one extra decimal place on a float field |
+| 5 Read and catch errors | Assistant | Assistant | No upgrade, errors at this step disguise themselves best | Me, the speedup the agent reported came from the run after warm-up |
+| 6 Deliver | Assistant | Assistant | No upgrade | None yet |
+| 7 Red team | Not done | Assistant | Open a fresh session, give it only the memo, ask which claim is weakest | This step is not done yet |
+
+Circle two cells. The step I most want to climb, step 3. The step I should least let go of, step 5.
+
+**Where the answer is not unique.** Triage can differ. For a team where one rollback is cheap, the two-hour path is defensible. The level in each cell depends on how you actually work, and differing from the example is not wrong. Two things do not vary by person. A cell marked collaborator must name a check already locked in, and step 5 goes no higher than assistant (section 3.4). Step 3 and step 7 are "not done," which is the most common result, and things 1 and 2 in section 3.8 exist to expose it.
+
 ---
 
 ## Template 2 · Seven-Step Workflow Check Card
 
-**How to use.** One card per step. Fill them all at project start, and refill the matching card when you get stuck or sent back. A blank you cannot fill is itself the diagnosis. It tells you where you are really stuck. How to do each step is in the matching Part II chapter (noted on the card). This card only locates, it does not instruct.
+**How to use.** Optional. You do not fill all seven at once. Fill only the card for the step in front of you, when you get stuck or sent back at that step in Part II. A blank you cannot fill is itself the diagnosis. It tells you where you are really stuck. How to do each step is in the matching Part II chapter (noted on the card). This card only locates, it does not instruct.
 
 ### Card 1 · Master the field (method in Chapter 4)
 
@@ -153,3 +171,5 @@ Circle two cells. The step I most want to climb: ____________. The step I should
 - [ ] All five "holds"? Look again at premise 3 and premise 5. These two are the easiest to judge optimistically. At project start you always feel there will be a next round, and on signing day you find you never reran anything.
 - [ ] Is the compensation column copied from the book? Translate it into concrete actions in your project, otherwise it is only a sentence you once read.
 - [ ] If you judged premise 4 as "holds," check once more. Is the criterion you wrote a real criterion, or a proxy you wrote down before thinking it through? A proxy is nothing to be ashamed of. Not admitting it is a proxy is.
+
+**A filled-in example (fictional example, continuing the serialization library from Template 1).** All five hold. The benchmark can be rerun, the output is machine-readable logs, he runs it and signs it himself, the losing number can be written beforehand, and there is time for another round before the team decides. Looking again at premises 3 and 5, as the self-check says, he still judges them as holding. The sheet takes three minutes and needs no conversion, which is also a common result.

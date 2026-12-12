@@ -37,12 +37,12 @@ Source: chapter 3 (docs/chapters/ch03.md, docs/appendices/ch03-templates.md), ch
 ## Procedure: rate a project (ladder self-rating)
 
 1. Build an empty step-by-level matrix from `templates/ladder-self-rating.md`. Seven rows, one per step; columns for current level, target level, upgrade precondition, and who found the last error.
-2. Walk the seven steps one at a time. For each, ask the human the four questions and fill the current level from the answers. Do not upgrade the human. A cell where the human cannot answer "who answers when it's wrong" is filled tool level, without exception.
+2. Walk the seven steps one at a time. For each, ask the human all four questions at once, then the target level and the upgrade precondition, and fill the current level from the answers; a step not being done at all is filled "not done". Do not upgrade the human. A cell where the human cannot answer "who answers when it's wrong" is filled tool level, without exception.
 3. Ask for the target level per step. Higher is not better. Where the snapshot says "no door", a target above assistant gets sent back with the snapshot row quoted.
 4. Fill the upgrade precondition per step: the locked criterion or process that must exist before the knob goes up. A collaborator target with an empty precondition drops to assistant.
 5. Fill "who found the last error". A column that reads "I happened to notice" all the way down means no process-level verification exists; no step goes above assistant.
 6. The human circles two cells: the step they most want to climb, and the step they should least let go of (their operating room). You bold only the two cells they circle. You circle nothing.
-7. Fill one card per step from `templates/seven-step-cards.md`: what is produced, who is downstream, the four answers, the done criterion, the send-back signal. A blank the human cannot fill is the diagnosis; leave it blank and say so.
+7. Optional, and only for the step where the human is stuck or sent back: fill that step's card from `templates/seven-step-cards.md`: what is produced, who is downstream, the four answers, the done criterion, the send-back signal. A blank the human cannot fill is the diagnosis; leave it blank and say so.
 8. Run the five premises from `templates/five-premise-table.md`. Whether each holds is the human's call. For each broken premise, state the conversion direction (what fails first, what compensates). Two or more broken means every later step needs one conversion; write the broken premises next to the conclusion of every deliverable.
 
 ## Procedure: x-ray an "AI did research" claim

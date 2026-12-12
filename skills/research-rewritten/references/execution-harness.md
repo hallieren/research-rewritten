@@ -29,9 +29,9 @@ Source: chapter 7 (docs/chapters/ch07.md, docs/appendices/ch07-templates.md).
 Budget half a day (illustrative). Input: the timestamped plan. Output: the six-line acceptance, each ticked with evidence, and a pilot read arm by arm.
 
 1. Build the skeleton on the pillar patterns from `templates/harness-checklist.md`: flat independent tasks, resume key, append-only ledger with a hard cap, mock mode, raw answers to disk. Lines that touch the scoring function, the ledger's cost formula, and the resume key get read by the human word by word; boilerplate (retries, argument parsing, disk writes) gets a glance.
-2. Fire the mock tracer bullet. A fake model or data source walks load, call, extract, score, write, aggregate offline. The aggregation eats mock output without error. Rerun mock after every logic change; it is the free regression.
+2. Fire the mock tracer bullet. Fetch the input data first, and clear old mock results (with old results present, a resumable harness decides everything is done and runs nothing). A fake model or data source walks load, call, extract, score, write, aggregate offline. The aggregation eats mock output without error. A mock that reports zero jobs done ("no data file", "done: 0/0") does not count as done; stop and say so. Rerun mock after every logic change; it is the free regression.
 3. Crash drill. Kill a run midway, restart, count lines, reconcile the ledger. Results neither duplicated nor missing, or add the resume key before spending.
-4. Blow the fuse. Set the hard cap near zero, run, watch it abort, restore the cap. A fuse that has never blown is not a fuse. Use `python scripts/ledger.py init <ledger> --cap <x> --unit <unit>` and confirm `LEDGER: CAP EXCEEDED` appears.
+4. Blow the fuse. Set the hard cap below what has already been spent, run, watch it abort, restore the cap. When the fake model costs nothing, even 0 will not trip it (the cap fires only when spend exceeds it), so set it negative. A fuse that has never blown is not a fuse. Use `python scripts/ledger.py init <ledger> --cap <x> --unit <unit>` (a negative `<x>` for a zero-cost drill) and confirm `LEDGER: CAP EXCEEDED` appears.
 5. Check timestamps. `python scripts/prereg_check.py timing <plan> --results <first results file>` must print `PREREG: locked before results`. Anything else routes back to the test plan.
 6. Plant a poison pill. Drop in a task that must fail; confirm it lands on the failed list only and the run stays alive.
 7. Dispatch the harness audit through a separate session with `briefs/harness-audit.md`: the core code, the API docs, and real data samples, never the human's expectations. Run each returned minimal check. Fixes that touch a plan-versus-reality difference go to the change log.
@@ -87,7 +87,7 @@ The six-item acceptance. Each line ticked with evidence, or the run does not sta
 
 | Item | Evidence |
 |---|---|
-| Mock walks the whole chain | Mock output aggregated without error |
+| Mock walks the whole chain | Mock output aggregated without error; done count above 0 |
 | Crash drill: results neither duplicated nor missing | Line count and ledger reconciliation after kill and restart |
 | The fuse was blown on purpose | `LEDGER: CAP EXCEEDED` observed, cap restored |
 | The criteria commit is earlier than the first result | `PREREG: locked before results` |

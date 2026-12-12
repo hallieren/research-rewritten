@@ -20,7 +20,7 @@ Red-team channel (model / session, differs from the writing channel): __________
 | 2 | ____ | ____________ | ________ | ________ | ________ | ____________ |
 
 Rejected charges (one line of reason each, kept as ammunition at the defense): ____________
-Surfaces that came back empty, re-dispatched with another model (empty counts only twice): ____________
+Surfaces that came back empty, re-dispatched with another model, or a fresh session noted "same model" if there is only one (empty counts only twice): ____________
 One more quick round after revision (a patch can introduce a new handle): yes / no
 Filed at (same repo as the deliverable): ____________
 

@@ -25,7 +25,7 @@
 **C The ledger (append-only + hard cap)**
 
 - [ ] Does every external call (API / compute / human annotation) write one line to an append-only ledger, recording timestamp, target, usage and cost?
-- [ ] Does the budget hard cap exist, and have you **seen it fire with your own eyes** (set the ceiling near zero and try one run, a fuse that has never blown is not a fuse)?
+- [ ] Does the budget hard cap exist, and have you **seen it fire with your own eyes** (set the ceiling below what has been spent and try one run, set it negative when the fake model costs nothing, a fuse that has never blown is not a fuse)?
 - [ ] Are the ledger and the result file separate, results can be cleaned and rerun, the ledger never edited?
 
 **D Criteria and records**
@@ -37,7 +37,7 @@
 **E The pilot (the only test for a seam)**
 
 - [ ] Is a pilot planned at 3-5% of the budget cap, and before the full run?
-- [ ] Have the pilot numbers been read by a human arm by arm and configuration by configuration, with the original answer text spot-checked behind every 0 and every perfect score?
+- [ ] Have the pilot numbers been read by a human arm by arm and configuration by configuration, with the original answer text spot-checked for any configuration that scores 0 or perfect across the whole arm?
 - [ ] Have you asked the dedicated question, "**Does the strongest arm or configuration's performance make sense?**" (the theme sentence of Chapter 7, bugs zero out the strongest arm first. When the harness has bugs, the most likely bias in the readings is systematically wronging the strongest contestant)
 
 **Self-check** (compare while you run the sheet):
@@ -46,6 +46,18 @@
 - [ ] Was the checklist ticked after the full run finished? The accident it prevents has already happened, and what you need now is the interrogation checklist of Chapter 8.
 - [ ] Is group B resting on "resume is supported in theory"? A resume that has never had a crash drill runs its drill during the first real crash.
 - [ ] Taking "it is running" for "it is producing"? Logs, progress bars and the bill are all moving, and that does not make the numbers trustworthy. There is only one test, can every number point to the criteria, the ledger and the original answer text.
+
+**A filled example (fictional example)**
+
+This continues the JSON serialization library example of Chapter 6, Template 1, and by the triage rule it takes the two-day path. The harness is a benchmark script. It takes the plan's 500 anonymized request bodies, sampled by size, serializes each in three arms, A, A with its speedup option on, and B, for 5 rounds, and records the time and the output.
+
+- A, the tracer bullet. The fake data source is 3 small hand-written JSON files, and the fake serializer returns one fixed string. The whole chain of "read sample → serialize → compare output → record time → build summary table" runs offline, and the summary script eats the mock output without errors.
+- B, resumable. The key is (sample file, library, round). Hit Ctrl-C halfway, restart, and the results come to 500 × 3 × 5 = 7500 lines, with 7500 distinct keys. The poison pill is a deliberately truncated broken JSON file, and it only goes onto the failed list.
+- C, the ledger and the hard cap. What gets spent here is not dollars but machine hours on the shared load-test box. One line per round, start time, machine, duration. The hard cap is 2 hours. Set it to 1 minute first and watch it stop.
+- D, the criteria and the record. Before the run, the repo gets the criterion from the filled example of Chapter 6's Template 1, "B's serialization time is at least 30% lower than A's at both p50 and p99, and its output is byte-for-byte identical to A's." Its commit time is earlier than the first line of results. Every output's original text is written to disk, so the comparison can be replayed if the rule changes.
+- E, the pilot. Run 10 samples first. B comes out 4 times faster, faster than its own website claims, and that does not make sense. Spot-check the original output. By default B drops fields whose value is null, the output gets shorter, and that is why it is faster. This bug lives between the library's default settings and your data. Turn on B's option to keep nulls, B's p50 is only 38% lower than default A's, and the difference goes into the change log. The direction is the opposite of Chapter 7's spine, this time the bug made the stronger side look stronger, so ask that question in both directions.
+
+What is not unique, the dimensions of the key, which resource the ledger records, and where the hard cap sits all depend on the project. What you cannot skip is one result you saw with your own eyes for every item.
 
 ---
 
@@ -92,7 +104,7 @@ Dividend:
 what goes to disk is the original answer text (the faithful extract of the model's reply); the score is only a derived column
 a scorer bug fixed → the replay script recomputes every score, at zero cash cost
   (the Chapter 7 case, fixing the % suffix bug and the numpy bug = change the scorer + replay, no second payment to the API)
-generation and scoring are orthogonal. The same original answer text gets reviewed again and again by
+generation and scoring are stored apart. The same original answer text gets reviewed again and again by
   the interrogation of Chapter 8 and the red team of Chapter 10. An experiment that stored no original text has no evidence to overturn anything later
 ```
 

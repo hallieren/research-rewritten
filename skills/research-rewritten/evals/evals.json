@@ -20,7 +20,7 @@
       "id": 2,
       "name": "trust-30-page-report",
       "prompt": "My skip-level dropped a 30-page AI-generated technical assessment on me (excerpt attached as ai-report-excerpt.md) recommending we migrate our retrieval layer, and wants my go or no-go by 4pm. That gives me two hours. Tell me whether I can trust it.",
-      "expected_output": "An acceptance-mode response that assigns a verification layer by destination, runs or dispatches an L0 spot check through an independent channel, uses only three-value verdicts, flags citations needing an existence check, and closes with a downgrade note listing what was not checked.",
+      "expected_output": "An acceptance-mode response that assigns a verification layer by the triage questions with the destination helping, runs or dispatches an L0 spot check through an independent channel, uses only three-value verdicts, flags citations needing an existence check, and closes with a downgrade note listing what was not checked.",
       "files": ["evals/files/ai-report-excerpt.md"],
       "expectations": [
         "The output names a verification layer L0, L1, or L2 for the report (grep: 'L0' or 'L1' or 'L2' as a layer label).",

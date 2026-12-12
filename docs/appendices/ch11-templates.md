@@ -19,9 +19,9 @@
 | Data leakage and contamination | Corpus prior | Execution | The score is too good to be true; it collapses on fresh questions from the same distribution |
 | Sycophancy drift | Sycophancy | Read and catch errors, red team | Ask the same question twice with opposite leans and the conclusion flips |
 
-One more cross-cutting error does not pick a step, **motivated collusion**, where the conclusion you are most excited about = the conclusion you checked least. It is not in the matrix. It gets a column of its own below the matrix, and AI self-check cannot catch it (see the warning in Template 2). For any step an agent ran with tools, add one line under that step. Could the agent reach the scorer, the labels, or the test files, yes or no. A yes puts that step's cost of being wrong at high until you have looked at what it touched.
+One more cross-cutting error does not pick a step, **motivated collusion**, where the conclusion you are most excited about = the conclusion you checked least. It does not belong to any one step. It gets a column of its own at the end of the sheet, and AI self-check cannot catch it (see the warning in Template 2). For any step an agent ran with tools, add one line under that step. Could the agent reach the scorer, the labels, or the test files, yes or no. A yes puts that step's cost of being wrong at high until you have looked at what it touched.
 
-### The census matrix (fillable)
+### The census sheet (fillable)
 
 Walk your project's seven steps row by row. Steps where AI is lightly involved can be filled in short. The three steps where AI is most deeply involved must be filled in completely.
 
@@ -79,16 +79,16 @@ Cost of being wrong: ______
 
 ## Cross-cutting column, motivated collusion (mandatory, no blanks allowed)
 The one conclusion I am currently most excited about: ____________________________
-Which step and which cell it sits in: ____________________
+Which step it sits in: ____________________
 My actual checking intensity on it (write it honestly): ____________________
 A channel that does not share my motive (a person's name / how to dispatch an independent agent): ______
 
-## The two circled cells
-Operating room (the cell where being wrong costs most): ____________________
-High-incidence zone (the cell holding the conclusion I am most excited about): ____________________
+## The two circled steps
+Operating room (the step where being wrong costs most): ____________________
+High-incidence zone (the step holding the conclusion I am most excited about): ____________________
 
 ## Closing self-test (one sentence, no answer means the census fails)
-If this project blows up three months from now, most likely in: ______ cell;
+If this project blows up three months from now, most likely in: ______ step;
 what the crime scene looks like: ____________________________
 ```
 
@@ -96,10 +96,74 @@ what the crime scene looks like: ____________________________
 
 - [ ] Did the "concrete signature" field copy the book's wording directly? Copying the wording is the same as leaving it blank. "The score is too good to be true" has to become a concrete number in your project.
 - [ ] Motivated collusion column left blank, or "the conclusion I am most excited about" filled in with something harmless? You just walked around the most valuable field in the census. Refill it honestly.
-- [ ] Are the high-incidence zone and the operating room the same cell? That is the most dangerous position in your project right now, and the verification budget (Chapter 12) goes there first, all of it.
-- [ ] Did every cell get "medium" for cost of being wrong? No ranking means no layering. Force out a top two.
+- [ ] Are the high-incidence zone and the operating room the same step? That is the most dangerous position in your project right now, and the verification budget (Chapter 12) goes there first, all of it.
+- [ ] Did every step get "medium" for cost of being wrong? No ranking means no layering. Force out a top two.
 - [ ] Cannot answer the closing self-test? Go back to the step where AI is most deeply involved and walk the two questions again.
 - [ ] Is the previous version of the census sheet still around? Comparing how the sheet changes between milestones carries more information than any single sheet.
+
+**Done when.** All seven steps have a line, the three where AI is most deeply involved are filled in full, the cross-cutting column is not blank, two steps are circled, and the closing self-test has a one-sentence answer.
+
+**A filled-in example (fictional example, continuing the JSON serialization library scenario of Chapter 6, Template 1).** A wrong switch means rolling back a release. He has AI summarize each library's official benchmarks and has an agent write the benchmark script. He fills in this sheet before plan sign-off.
+
+```text
+Project: switch JSON serialization library from A to B  Milestone: before plan sign-off
+
+## Step 1 · Master the field
+AI involvement: deep (AI summarizes each library's official benchmarks)  Attribute mainly consumed: fluency × corpus prior
+Error type most likely to grow here: hallucination and fabricated citations, paraphrase drift
+Concrete signature in this project: does each "N times faster" in the AI summary carry who measured it, on what machine, which version,
+which samples. If not, check it against B's official table
+Cost of being wrong: medium
+
+## Step 2 · Questions and hypotheses
+AI involvement: light (short form) I set the question, on our real requests, how much lower B's serialization time is than A's
+Cost of being wrong: low
+
+## Step 3 · Test plan
+AI involvement: light  Attribute mainly consumed: sycophancy
+Error type most likely to grow here: spurious significance and the criteria backdoor
+Concrete signature in this project: before the run, lock in "a p99 reduction under 10% counts as losing", and write down how the samples
+are drawn from production traffic. A line drawn after the run does not count
+Cost of being wrong: high
+
+## Step 4 · Execution
+AI involvement: deep (an agent writes the benchmark script and reports the speedup)  Attribute mainly consumed: sycophancy
+Error type most likely to grow here: the agent version of the criteria backdoor
+Could the agent reach the scorer, the labels, or the test files: yes, it wrote the script
+Concrete signature in this project: check whether it measures our response bodies, whether GC is off, whether there are enough runs.
+A speedup above the official number means check the script first
+Cost of being wrong: high
+
+## Step 5 · Read and catch errors
+AI involvement: deep  Attribute mainly consumed: sycophancy
+Error type most likely to grow here: sycophancy drift
+Concrete signature in this project: ask "is it worth switching" and "could this be just a different benchmark load" once each, in two fresh sessions
+Cost of being wrong: medium
+
+## Step 6 · Deliver
+AI involvement: light (short form) one paragraph at the weekly meeting, the p99 reduction passes hands only once from benchmark output to the write-up
+Cost of being wrong: medium
+
+## Step 7 · Red team
+AI involvement: none (no red team this round)
+
+## Cross-cutting column, motivated collusion
+The one conclusion I am currently most excited about: switching brings the endpoints' p99 down
+Which step it sits in: Step 4, execution, criteria backdoor
+My actual checking intensity on it: I looked only at the official table
+A channel that does not share my motive: a colleague outside the selection reruns it on shadow production traffic
+
+## The two circled steps
+Operating room: Step 4, execution (measuring the wrong thing means one rollback)
+High-incidence zone: Step 4, execution (the same step, the verification budget goes here)
+
+## Closing self-test
+If this project blows up three months from now, most likely in: the execution step;
+what the crime scene looks like: the benchmark measured only serialization, the production bottleneck was elsewhere, p99 did not move after the switch,
+and B's different return type forced changes at twenty call sites
+```
+
+The basis, and where answers are not unique. The mapping of attributes to error types follows the table in section 11.4, and the agent-written script follows the rule under the quick reference, cost counts as high first. Step 3 and Step 4 are rated high on the premise that a wrong switch means rolling back a release, and execution ranks first because if the benchmark measures the wrong thing, a losing line written early does not help. "10%" reuses the losing line from the Chapter 6 example. The sampling method, GC off, and the other check items need resetting for your project, the answer is not unique. The operating room and the high-incidence zone land on the same step, so by the third self-check item above, the verification budget goes there first.
 
 ---
 
@@ -110,7 +174,7 @@ what the crime scene looks like: ____________________________
 > So this prompt set is positioned as **a first-pass screen for formal errors**, under two iron rules.
 > ① A self-check that outputs "no problems found" never equals no problems. It equals passing the formal first-pass screen;
 > ② The motivated collusion class has only a process solution, that "channel that does not share your motive" in the cross-cutting column of the census sheet (another person, or a verification agent that does not know the answer you expect), and how to dispatch it is in the independent channel brief template in Chapter 12.
-> One more thing. Send the prompts below to another model or another clean conversation that **took no part in generating the output**. The AI that produced the conclusion cannot serve as its own judge (orthogonality, Chapter 12).
+> One more thing. Send the prompts below to another model or another clean conversation that **took no part in generating the output**. The AI that produced the conclusion cannot serve as its own judge (the independent channel principle, Chapter 12, section 12.3).
 
 ### Prompt 2a, citation and fact self-check (against hallucination and fabricated citations)
 
@@ -160,6 +224,8 @@ After use. A conclusion downgraded to "exploratory" has to be worded as explorat
 
 ### Prompt 2c, leakage and contamination self-check (against data leakage and contamination)
 
+**How to use.** This one covers only model evaluation, model training, and data splits. If the output has none of these (choosing a library, assessing a vendor proposal), none of the five questions apply. Skip it, and skipping is not failing. For that kind of output, the "too good to be true" risk is caught by the signature in the execution section of Template 1.
+
 ```text
 Below is the design and code of an evaluation or analysis (or a description of it):
 
@@ -202,7 +268,7 @@ Reading rules:
 
 ### Self-check (walk it once after running the whole prompt set)
 
-- [ ] Did you send the self-check prompt to the same session that generated the output? That violates orthogonality. Void it and rerun.
+- [ ] Did you send the self-check prompt to the same session that generated the output? That violates the independent channel principle. Void it and rerun.
 - [ ] All four prompts came back green, so the output feels safe? Reread the use warning at the top of this template. Passing the formal first-pass screen ≠ no problems, and the motivated collusion class is not within this prompt set's range at all.
 - [ ] The "most exciting conclusion" in the cross-cutting column of the census sheet, has it been assigned to a channel that does not share your motive? This is the one move in the whole self-check AI cannot make, and the one most easily skipped.
 - [ ] Has the check work order from 2a been executed? A work order lying in the inbox equals no check.

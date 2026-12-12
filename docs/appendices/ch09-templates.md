@@ -1,7 +1,7 @@
 # Chapter 9 templates · Two Real Deliverables + Claims List / Technical-Report Skeleton / One-Page Memo Templates + Delivery Prompt Set
 
 > This appendix comes in two parts. Part one holds the book case's **two real deliverables**, the technical-report skeleton (shaped like a workshop paper) and the CTO one-page memo from the small-model army experiment. Every number points at a results file in the smol-army repo (`code/smol-army`) and can be recomputed one by one. The honest account. These two documents were delivered to this book's case library. **Nothing was submitted, no conference accepted them, and no CTO ever signed off on them.** The book does not invent those events. Part one is kept as it stood at Chapter 9, on purpose. The Chapter 10 red team later withdrew or narrowed six of its statements, every "equal-budget" phrase among them (see Chapter 10, section 10.7), so read the post-red-team revision record at the end of this appendix before you copy any wording from part one. The statement inside the code blocks that "preregistration precedes results entering the repo" is one the reader cannot verify, see Chapter 10, section 10.9. Part two is the fillable template version.
-> The order of use is fixed. Write Template 1 first (the claims list) → use Template 2/3 to produce the two vehicles → run the prompt set's interlock check → the signature test sentence by sentence.
+> The two-hour path needs none of these templates. The two-day path uses Template 1, Template 3, and the interlock check prompt from the prompt set. Use Template 2 only if you are submitting or reporting to a technical committee. The order of use is fixed. Write Template 1 first (the claims list) → use Template 2/3 to produce the vehicles → run the prompt set's interlock check → the signature test sentence by sentence.
 
 ---
 
@@ -174,7 +174,7 @@ Every number on this page can be recomputed; the whole evaluation cost $5.58, an
 
 ## Template 1 · Claims List (single source of truth)
 
-**How to use.** Step 1 of delivery, before any document. Write every claim in **the strongest form you dare sign**. So weak that signing costs nothing is cowardice, so strong that it crosses the line is drift. Every sentence in both vehicles is generated from this table. The wording can change, and no downstream document may edit this table backward. "Not done" is a line too (a basis promised but not executed, an arm that got cut).
+**How to use.** Step 1 of delivery, before any document. Write every claim in **the strongest form you dare sign**. So weak that signing costs nothing is cowardice, so strong that it crosses the line is drift. Every sentence in both vehicles is generated from this table. The wording can change, and no downstream document may edit this table backward. "Not done" is a line too (a basis promised but not executed, an arm that got cut). The filled example is below this template. The table in section 9.6 of the chapter is the book case's version.
 
 ```text
 # Claims list: ____________ (project)  Date: ________  Signed: ________
@@ -195,9 +195,19 @@ Master source of evidence (repo / results file / commit): ____________
 - [ ] Is the "outstanding" row empty? Check every basis and every arm you signed off in the plan file. Only a fully delivered plan is allowed an empty row.
 - [ ] Is every claim written in its weakest form? You are wasting evidence bought with real money. Push each one up a tier, until one more notch would stop you from signing.
 
+**Filled example (fictional example).** This continues the JSON serialization library example of Chapter 8, Template 2. The service is order-api, and the criteria and sample are the same as there. The numbers are assumed and consistent with each other.
+
+| # | Claim (the strongest form I dare sign) | Evidence pointer | Tier | Signature |
+|---|---|---|---|---|
+| 1 | By the criteria set beforehand, no switch this week. Both losing conditions triggered, 15/500 outputs differ; against A with speedup on, B's p99 drops only 7%, the losing line is 10% | bench/results/identical.csv, timing.csv | Verified | Dare |
+| 2 | All 15 mismatches are floats below 1e-4 that B writes in scientific notation, which breaks downstream signature checks | bench/diffs/ (the 15 raw responses) | Verified | Dare |
+| 3 | Against A with speedup on, B's p50 drops 12%, against default A 38%; the sample covers only 4 endpoints, so the interval is too narrow | bench/results/timing.csv | Verified (the number), the interval is not trustworthy | I dare sign the number, not the interval |
+| 4 | Post-hoc estimate, weighted by production CPU share, serialization CPU drops about 8% and CPU per request about 2% | timing.csv + the 12-15 profiler | Still exploring (post-hoc, one day of profiler data) | I dare sign "about" |
+| Outstanding | The plan listed "GC's effect on p99" under limitations, not measured this time | item 6 of the test plan | Outstanding | I dare sign "not done" |
+
 ## Template 2 · Technical-Report Skeleton (shaped like a workshop paper, fillable)
 
-**How to use.** Audience = peers and the technical committee, and their question is "how do you know." Generate it from Template 1. Give method and statistics in full, and write limitations for real (each item carrying numbers, no camouflage wording). Skeleton first. Get the five parts standing on their own, then expand into prose. This skeleton follows paper conventions, and in a work setting the one-page memo (Template 3) is enough.
+**How to use.** Audience = peers and the technical committee, and their question is "how do you know." Generate it from Template 1. Give method and statistics in full, and write limitations for real (each item carrying numbers, no camouflage wording). Skeleton first. Get the five parts standing on their own, then expand into prose. This skeleton follows paper conventions, and in a work setting the one-page memo (Template 3) is enough. If a work setting really needs one for peers, write it as the measurement section of a design doc or a PR description, with only parts 2, 3, and 4.
 
 ```text
 Title: put the main conclusion in the title (with its qualifier, such as "task-dependent"): ____________
@@ -231,7 +241,7 @@ Abstract (six sentences):
 
 ## Template 3 · One-Page Memo (fillable)
 
-**How to use.** Audience = decision makers, and their question is "what should I do." Three hard constraints. One page, conclusion on top, risks right behind the conclusion (not at the foot of the page, nobody reads the foot). Every number shares its source with Template 2.
+**How to use.** Audience = decision makers, and their question is "what should I do." Three hard constraints. One page, conclusion on top, risks right behind the conclusion (not at the foot of the page, nobody reads the foot). Every number shares its source with Template 1, and with Template 2 too if you wrote one. Fill the cost column only on rows where cost differs, and delete the column if no row needs it. The filled example is below this template.
 
 ```text
 To: ________  From: ________  Date: ________
@@ -261,7 +271,40 @@ Basis (one line): repo ________, preregistration ________, total cost ________
 - [ ] Does the one-sentence conclusion contain "may" or "to some extent"? Either rewrite it down to a strength you dare sign, or admit the evidence is not enough and do not deliver.
 - [ ] Are the risk lines generic boilerplate ("limited sample size")? Every line must be specific enough to change a decision. A risk line that cannot change a decision is decoration.
 - [ ] Is the judgment column all "has a shot"? Go back to Template 1 and check. Did the unfavorable conclusions get delivered too? "No shot" and "evidence void" are the two most money-saving words in a memo.
-- [ ] Have the numbers been checked against the technical-report skeleton? Run the prompt set's interlock check before you send it.
+- [ ] Have the numbers been checked against the results file? If you wrote a technical-report skeleton, have they been checked against it too? Run the prompt set's interlock check before you send it.
+
+**Filled example (fictional example, continuing Template 1's example).**
+
+```text
+To: backend team lead  From: [engineer]  Date: 2026-12-18
+Subject: whether to switch order-api's JSON serialization library from A to B this week
+
+Conclusion
+No switch this week. Both losing conditions set beforehand triggered. 15/500 of B's outputs differ from the current ones, which makes downstream signature checks fail;
+against A with its speedup option on, B's p99 is only 7% lower (losing line 10%).
+
+Risks
+1 Extrapolation boundary: only the 500 request bodies sampled on 12-15 were tested, as a standalone benchmark, one machine, one thread; concurrency and GC's effect on p99 untested.
+2 Mechanism caveat: B's speedup sits in small responses under 1KB (/health 35% lower than A with speedup on); 72% of our serialization CPU
+  goes to /report, where B is only 2% lower. Post-hoc estimate, even with identity fixed, CPU per request saves only about 2%.
+3 Basis caveat: the 500 bodies come from only 4 endpoints, and the "p50 down 12%" interval assumes independent items, so it is too narrow; CPU share covers one day.
+
+Numbers
+| Scenario | Reading | Cost | Judgment |
+|---|---|---|---|
+| Small responses (/health, /items/list, 300 items) | 30% to 35% lower than A with speedup on | Not involved | Has a shot, but little CPU |
+| /report (100 items, 72% of serialization CPU) | 2% lower, 12 outputs mismatched | Not involved | No shot |
+| Output identity (set beforehand: any mismatch loses) | 15/500 outputs differ | Not involved | Loses, no switch |
+| Whole service (post-hoc estimate) | serialization CPU about −8%, CPU per request about −2% | Switching takes one release, a wrong switch one more rollback | Gain smaller than risk |
+
+Recommended next step
+Stay on A, and decide separately whether to turn on A's speedup option. If we still want to switch next quarter, first check whether B can turn off scientific notation for floats, rerun identity on the same 500 bodies,
+and only once all match, canary 1% of /health and /items/list for one week. Budget 1 person-day.
+
+Basis: the bench/ directory (benchmark script and results), criteria committed to the decisions repo on 12-15 before the first run, 1.5 person-days in all.
+```
+
+When an agent drafted this memo with the audience rewriting prompt, the first draft's conclusion read "B cuts CPU per request by only about 2%, not worth switching." It used claim 4 of the list, dropped the post-hoc label, and was stronger than the list. The strength reconciliation caught it. The conclusion went back to claim 1, and the 2% moved into risk row 2, labeled "post-hoc estimate." The rewriting prompt's constraints do not stop all drift, so the strength reconciliation cannot be skipped.
 
 ## Prompt set, audience rewriting + the number interlock check
 

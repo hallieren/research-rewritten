@@ -9,7 +9,7 @@
 | 3 | The strong player dies on an easy task | Suspect the gold answer first, the world second | Pull the raw text of the wrong answers, look for a numerical or format pattern |
 | 4 | Wrong answers are highly regular (always k times, always off by a constant, always one suffix) | Not a capability boundary; ambiguity or a parsing defect | Read the problem text word by word for two defensible readings |
 | 5 | Wrong answers concentrate in a continuous id stretch or one source batch | Same-template variants, sampling not shuffled | Cluster problem text by template; re-estimate effective n |
-| 6 | The CI is abnormally narrow for the sample size and task noise | Samples correlated; the independence assumption is bankrupt | Count independent units; recompute clustered by template or batch |
+| 6 | The CI is abnormally narrow for the sample size and task noise | Samples correlated; the independence assumption is bankrupt | Count independent units; write n and the unit count side by side (references/reading-results.md, question 2), interval untouched |
 | 7 | Every metric improves at once | Real improvement rarely blooms everywhere; a shared-source error does | Find a pair of metrics that ought to trade off and see whether both "win" |
 | 8 | Remove a small handful of samples and the effect vanishes or flips | The conclusion hangs on that handful | Interrogate that handful on its own (questions 1 and 2) |
 | 9 | The result matches exactly the prediction you already said in public | The desirability flag: the drive to check is at its lowest | Symmetry discipline: run the full set as for flag 1 |
@@ -19,7 +19,7 @@
 Result: ____________   Date: ____________   Scanned by: ____________
 Flags hit (numbers): ____________   Count: ____
 Announcement sentence, verbatim, unchanged: ____________
-Next: ☐ zero hits, mediocre result: L0 spot check only   ☐ zero hits, major result: the stakes are flag 9, open the record   ☐ any hit: open the record at its first move
+Next: ☐ zero hits, mediocre result: pull a few originals at random, look, stop (L0 spot check only)   ☐ zero hits, major result: the stakes are flag 9, open the record   ☐ any hit: open the record at its first move
 ```
 
 ### Self-check

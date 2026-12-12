@@ -41,9 +41,16 @@
 
 ## Scoring
 
-- **8–12 points.** This book is written for your situation. Pick the one of the five paths below that looks most like you and enter there.
+- **8–12 points.** This book is written for your situation. Pick the one of the five paths below that looks most like you and enter there. Before you pick, ask the two triage questions from Start Here, how much does a wrong answer hurt, and can you undo it. The answers decide whether you take the two-hour path or the two-day path on that route.
 - **4–7 points.** This book is useful to you. Take the "Only two hours" path first, and switch to another path when a real problem shows up in your hands.
 - **0–3 points.** What you need right now is probably a good search or Q&A tool, not this book. That is not a criticism. Paying verification cost for answers that hurt nothing is waste.
+
+A filled example (fictional example).
+
+> Lin, a backend engineer, has one week to decide whether to switch the service's JSON serialization library from A to B. B's official benchmark claims it is "3 times faster," and a wrong switch means rolling back one release.
+> Q1 +2, the review decides on it whether to switch, and a wrong switch means a rollback. Q2 +2, the comparison of candidate libraries was drafted by AI. Q3 +1, whether B's comparison blog post was written by AI cannot be ruled out. Q4 +2. Q5 +2. Q6 +2, the one sentence is "does B bring p99 down on our real payloads, with byte-identical output." Total 11 points. Q7 is "yes," the benchmark can be rerun.
+> Next, ask the two triage questions. A wrong answer means rolling back one release. The hurt is not small, but it can be undone. One of the two holds, so take the two-day path.
+> The answer is not unique. Q2 and Q3 depend on your team. A team whose rollback takes minutes and affects no one can judge the hurt small and take the two-hour path.
 
 The five reading paths, the same as in the preface and in section 1.5 of Chapter 1.
 
@@ -51,7 +58,7 @@ The five reading paths, the same as in the preface and in section 1.5 of Chapter
 - **You want AI to run experiments for you.** Read Chapter 2, then Chapters 6, 7, and 8.
 - **You do research or analysis hands-on.** Read the main line, Chapters 4 to 10, one step per chapter.
 - **You mainly accept other people's AI output.** Read Chapter 12, then Chapter 11, and use the four attack surfaces of Chapter 10 as an acceptance checklist.
-- **You lead a team.** Read Chapter 3, then Chapters 14 and 15.
+- **You lead a team.** Read Chapter 3, then section 11.7 of Chapter 11 and section 12.5 of Chapter 12, then Chapters 14 and 15.
 
 ## Self-check (Chapter 1 failure modes)
 

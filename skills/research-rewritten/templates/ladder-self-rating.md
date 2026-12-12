@@ -2,7 +2,7 @@
 
 **How to use.** Score one real project in hand, not yourself and not your tools. Fill two cells per step: the current level (how the step is done right now) and the target level. Higher is not better for the target; some steps stop at assistant on purpose. Rule on the level with the four questions in the quick reference; when an answer changes, the level changes. Refill each time the project goes around the loop.
 
-> The order of use is fixed. templates/ladder-self-rating.md → templates/seven-step-cards.md → templates/five-premise-table.md.
+> The order of use is fixed. templates/ladder-self-rating.md → templates/five-premise-table.md; templates/seven-step-cards.md is optional, one card when stuck at that step.
 
 | Level | Who drafts | Who reviews | Who decides | Who answers when it's wrong |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@
 ```text
 Project: ____________   Date filled: ____________   Fill-in round: ____
 
-| Step | Current level (tool / assistant / collaborator / autonomous) | Target level | Upgrade precondition (the locked criterion or process this step needs before it may go up one level) | Who or what found the last error at this step |
+| Step | Current level (tool / assistant / collaborator / autonomous / not done) | Target level (may stay blank until the matching step is reached) | Upgrade precondition (the locked criterion or process this step needs before it may go up one level) | Who or what found the last error at this step |
 |---|---|---|---|---|
 | 1 Master the field | | | | |
 | 2 Questions and hypotheses | | | | |
@@ -37,4 +37,4 @@ Signature: ____________ (must be a human)
 - [ ] The last-error column reads "I happened to notice" everywhere? There is no process-level verification yet. Nothing goes above assistant.
 - [ ] The whole target column says autonomous? Turning every knob to maximum is an operating room that fails sterilization. Name the steps that stop at assistant on purpose.
 
-Filled in → goes to: templates/seven-step-cards.md
+Filled in → goes to: templates/five-premise-table.md (optional, when stuck at a step: templates/seven-step-cards.md)

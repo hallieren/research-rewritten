@@ -17,7 +17,7 @@ Date: ____________  Project: ____________
   Candidate A:    ___          ___            ___       ___
   Candidate B:    ___          ___            ___       ___
   Candidate C:    ___          ___            ___       ___
-  Survivor: ____   Survivor among the "already asked" marks: ☐ no  ☐ yes (back to step 1)
+  Survivor among the "already asked" marks: ☐ no  ☐ yes (back to step 1)
 
 [Falsifiable sentence] (step 3, both lines required)
 Under __________ (conditions/basis), the __________ (measurable metric) of __________ (subject),
@@ -36,6 +36,8 @@ Gray band (rule: three values only):  tie: ______  undecided: ______  lost: ____
   Most expensive step: ______________
   Walkable?  ☐ walkable  ☐ walkable after shrinking (what was shrunk; still the same question: ________)  ☐ not walkable
   If not walkable: ☐ switch candidate  ☐ back to the map for a different battlefield  ☐ shelve it honestly
+
+Last one standing: ____ (fill in after steps 3 to 5)
 
 [Exclusion] (rule) no scoring by an LLM judge where judge preference becomes a second unknown: ☐ checked
 

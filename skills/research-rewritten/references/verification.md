@@ -11,7 +11,7 @@ Take this card first. It is the whole two-hour path, and it is L0. The wording i
 > 4. **Accept only three results for each claim you check**, confirmed, falsified, or undecidable. Undecidable is not a pass.
 > 5. **Write one line** saying what was checked and what was not. The line travels with the output.
 
-L1 and L2 are the upgrades for when it is not enough. Output that enters someone else's decision moves up to L1, and a load-bearing conclusion is named L2 on top of that. There is one scale only, L0 / L1 / L2, and time is an attribute of each layer.
+L1 and L2 are the upgrades for when it is not enough. Output where a wrong answer hurts a lot or cannot be undone moves up to L1, and a load-bearing conclusion is named L2 on top of that. There is one scale only, L0 / L1 / L2, and time is an attribute of each layer.
 
 ## Contents
 
@@ -73,17 +73,27 @@ Criteria depreciate. A criterion is a snapshot. Rising capability exhausts its d
 
 ## Procedure: assign the layer
 
-Assign the layer first, then do the work. Two questions; their product is the layer.
+Assign the layer first, then do the work. Two questions start it.
 
-1. Where is this output going? own desk / team discussion / the decision chain / the public knowledge base. The farther it goes, the larger the blast radius of an error.
+1. Where is this output going? It stays on your desk, enters someone else's decision, or is load-bearing (the three destinations of step 1 of the card). The farther it goes, the larger the blast radius of an error.
 2. Which kind of error is it most likely to hide? Citation-heavy output hides fabricated citations, statistical conclusions hide spurious significance, synthetic answers hide the average face. Take the class from the census in `references/failure-modes.md`.
 
-State it: `acceptance layer: L<n> (destination: <...>; likely error class: <...>)`. The layer follows destination and cost. It never follows how reliable the output looks, and never "it was good quality last time".
+The layer is set by the two questions of the triage rule, how much a wrong answer hurts and whether it can be undone (rule). The destination helps answer them.
+
+- Stays on your desk: small hurt, undoable. L0 is where you stop.
+- Enters someone else's decision: ask the two questions again. Small hurt and undoable, it is still L0 and stops there, saying so in the step 5 line. Big hurt or no way back, one of the two, it gets L1.
+- Load-bearing means both. The whole output gets L1, and the one or two conclusions holding up the decision are named L2.
+
+"Can it be undone" depends on what taking it back costs. A routine rollback of one release or one correction email: undoable. A changed on-disk data format, money paid, a publication being cited: no way back. "How much it hurts" has no universal scale; the team sets it once, then uses it, and does not change it on the spot. Example: switching a dependency library is L0 if rollback is a routine few-minute operation, L1 if rollback means downtime or chasing data.
+
+The second question does not change the layer. It says which kind of error to watch first when sampling and checking. Probability of being wrong is not estimated; L0's spot check answers it, and a hard defect moves the output up.
+
+State it: `acceptance layer: L<n> (destination: <...>; likely error class: <...>)`. The layer follows hurt and undo. It never follows how reliable the output looks, and never "it was good quality last time".
 
 | | L0 spot check | L1 full verification | L2 adversarial recompute |
 |---|---|---|---|
-| Trigger | The first pass on any output. Low-risk output stops here: brainstorming, exploratory drafts, intermediate material only you will see | Someone will spend money, commit people, or draw conclusions on it, and it is about to leave your desk | A single conclusion being wrong triggers a hard-to-reverse action: architecture selection, funding, public release |
-| Budget | 15 to 30 minutes (illustrative) | Half a day to a day, mostly machine time (illustrative) | One to several days per named conclusion (illustrative) |
+| Trigger | The first pass on any output. Low-risk output stops here: brainstorming, exploratory drafts, intermediate material only you will see | It enters someone else's decision (someone will spend money, commit people, or draw conclusions on it), and a wrong answer hurts a lot or cannot be undone | A single conclusion being wrong hurts a lot and is hard to undo: an architecture choice that changes the data format or a public interface, funding, public release |
+| Budget | 15 to 30 minutes for a few pages with sources already listed; add numbering time for long documents (illustrative) | Half a day to a day, mostly machine time (illustrative) | One to several days per named conclusion (illustrative) |
 | Actions | The five steps of the minimum check card: settle the destination, sample 5 sources at random, one reverse question, take results in three values, write one line | Forward-check every citation, trace every number, walk the reasoning chain link by link, file the claim-to-source table | Independent re-derivation, recompute by another method, red team |
 | Escalation and close-out | One hard defect found: the whole output moves up to L1 | Undecidable may not quietly turn green | Every unresolved disagreement gets a human ruling |
 
@@ -91,12 +101,12 @@ Every quantity above is a starting default. Calibrate it to your field once, wri
 
 ## Procedure: L0 spot check
 
-L0 is the first pass on any output, and it is the minimum check card. Low-risk output stops here; output headed for the decision chain uses it as a scout. Walk the five steps in order; steps 2 and 3 are dispatched through an independent channel.
+L0 is the first pass on any output, and it is the minimum check card. Low-risk output stops here; output headed for the decision chain uses it as a scout. Fifteen to thirty minutes assumes an output a few pages long with its sources already listed; on a long document, numbering the sources takes extra time (one reader walk-through of a README over a thousand lines was estimated at fifty to seventy minutes). Walk the five steps in order; steps 2 and 3 are dispatched through an independent channel.
 
 1. Where is this output going. Answer the destination before you start: it stays on your desk, it enters someone else's decision, or it is load-bearing. If it stays on your desk, L0 is where you stop. For the other two, L1 or L2 follows L0. Misreading: deciding by how reliable the output looks.
-2. Sample 5 sources at random (illustrative), citations or numbers. Two questions each: does it exist, does it really say what the output claims? For a number, trace it to its source or to a dead end; a dead end is a hard defect. Draw the sample with `python scripts/leak_check.py sample`. Neither the generating side nor the checking channel picks the sample (rule). Output entering the decision chain may sample more, set before the draw. Misreading: checking the few that look suspicious.
-3. One reverse question through the independent channel, without saying which answer you hope for: "which claim in this material has the weakest evidence, and why", and what evidence would overturn it. Misreading: going back to the generating session and asking "are you sure".
-4. Accept only three results for each claim checked: confirmed, falsified, or undecidable. Misreading: filing undecidable under pass.
+2. Sample 5 sources at random (illustrative), citations or numbers. Two questions each: does it exist, does it really say what the output claims? "Says" includes the basis and conditions: who measured it, under what conditions, on which version. An accurate source does not mean it applies to the user. A number the other side measured on itself confirms at most "they say so". For a selection claim, the cheapest check is often to rerun the measurement once on the user's own load. For a number, trace it to its source or to a dead end; a dead end is a hard defect. Number the citations and numbers in the output first, then draw from the numbers with `python scripts/leak_check.py sample`. Neither the generating side nor the checking channel picks the sample (rule). Output entering the decision chain may sample more, set before the draw. Misreading: checking the few that look suspicious.
+3. One reverse question through the independent channel, without saying which answer you hope for, asking the card's question: which claim is weakest, and what evidence would overturn it (`briefs/reverse-question.md`). Misreading: going back to the generating session and asking "are you sure".
+4. Accept only three results for each claim checked: confirmed, falsified, or undecidable. The three values go to the items sampled in step 2 plus the weakest claim named in step 3; one not checked is undecidable. Misreading: filing undecidable under pass.
 5. Write one line saying what was checked and what was not; the line travels with the output. Write it when the output passes too, because the reader uses it to know which layer this output passed.
 
 One question comes before the five steps, asked only of output that carries a verdict: were the criteria written before the results were seen, or after? "After" or "there are none" makes the output an untested hypothesis, and no amount of clean checking afterward changes that.
@@ -167,7 +177,7 @@ A downgrade without a record and a pretense of the full set look identical to a 
 Fill one page for the project's outputs of the next month (illustrative), one row per output, and post it where "has this thing passed the layer it should have passed" becomes a question anyone can ask.
 
 1. List the outputs: reviews, analysis reports, charts, code, memos.
-2. Two questions per row assign the layer: where is it going, which kind of error is it most likely to hide.
+2. Two questions per row: where is it going (fill L0 / L1 / L2 by the mapping in "assign the layer" above), and which kind of error is it most likely to hide (written in the same row, so the checker knows what to watch first; it does not change the layer).
 3. Lock the escalation rules (rule): a spot check finds a hard defect, the whole output moves up one layer; the destination escalates (an internal draft gets cited in a decision document), reassign by the new destination; a conclusion gets cited by a bigger decision, that conclusion is named L2 on its own.
 4. Name the channel for L1 and above: which model, which prompt path, which colleague. A channel written as "AI" will take the easy road and be the generating side.
 5. Set the next review date. Review monthly (illustrative). When a destination changes, the layer changes with it.
@@ -196,7 +206,7 @@ Two canonical closing sentences. Spot check failed: "Spot check failed. Not reco
 
 ## Self-check
 
-- [ ] Did you assign the layer by how reliable the output looks? That is grading by prose. Reassign by destination and error class.
+- [ ] Did you assign the layer by how reliable the output looks? That is grading by prose. Reassign by the two triage questions, with the destination helping.
 - [ ] Did you pick "the few that look suspicious" on the spot? That is a hunch, not a spot check. Lock the sampling rule first and draw with the script.
 - [ ] Did any check run through the channel that generated the output? Void. Re-dispatch with a `briefs/` file as the only payload.
 - [ ] Can you state the judge's lineage? If not, it is the same channel.

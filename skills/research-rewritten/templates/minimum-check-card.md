@@ -1,6 +1,6 @@
 # Minimum check card
 
-**How to use.** This card is the whole two-hour path and the whole of L0, fifteen to thirty minutes (illustrative). Use it as the first pass on any output; low-risk output stops here, and output that enters someone else's decision or is load-bearing goes on to templates/verification-workflow-card.md. Walk the five steps in order. Steps 2 and 3 go through an independent channel; the sample is decided by you or by a random number (`scripts/leak_check.py sample`), never by the generating side and never by the checking channel. One hard defect (a fabricated citation, a sourceless number) moves the whole output up to L1 (rule). The five steps below are the book's wording, verbatim.
+**How to use.** This card is the whole two-hour path and the whole of L0, fifteen to thirty minutes for an output a few pages long with its sources already listed; add numbering time for long documents (illustrative). Use it as the first pass on any output; low-risk output stops here, and output that enters someone else's decision or is load-bearing goes on to templates/verification-workflow-card.md. Walk the five steps in order. Steps 2 and 3 go through an independent channel; the sample is decided by you or by a random number (`scripts/leak_check.py sample`), never by the generating side and never by the checking channel. Number the citations and numbers first, then sample from the numbers. "Says" includes the basis and conditions (who measured it, under what conditions, on which version); a number the other side measured on itself confirms at most "they say so", and for a selection claim the cheapest check is often to rerun it once on your own load. The step 4 verdicts cover the sampled items plus the weakest claim from step 3; one not checked is undecidable. One hard defect (a fabricated citation, a sourceless number) moves the whole output up to L1 (rule). The five steps below are the book's wording, verbatim.
 
 > 1. **Where is this output going.** It stays on your desk, it enters someone else's decision, or it is load-bearing (a wrong answer hurts a person, money, or a decision, and is hard to undo).
 > 2. **Sample 5 sources at random**, citations or numbers. For each, confirm two things. It exists, and it says what it is cited as saying.
@@ -16,7 +16,7 @@ Before the five steps (only for output that carries a verdict)
 Criteria written: before results / after results / none / not provided by the sender, handled as after results
 (after or none → an untested hypothesis; a third-party report whose sender gives no criteria and date → a lead, not evidence, and step 5 says so)
 
-1 Destination: stays on my desk / enters someone else's decision / load-bearing   (the last two: L1 or L2 follows)
+1 Destination: stays on my desk / enters someone else's decision / load-bearing   (someone else's decision: small hurt and undoable stays L0 and step 5 says so, otherwise L1; load-bearing: L1, named conclusions L2)
 2 Five sources sampled (sampling rule or seed: ______)
   | # | Source (citation or number) | Exists? | Says what it is cited as saying? | Verdict (confirmed / falsified / undecidable) |
   |---|---|---|---|---|

@@ -16,7 +16,7 @@
 Project: ____________   Filled in by: ____________   Date: ____________
 Milestone (before plan sign-off / after first results / before delivery): ____________
 
-Per step (one block each for steps 1 to 7; complete for the three steps where AI is deepest in)
+Per step (one section each for steps 1 to 7; complete for the three steps where AI is deepest in)
 Step ____: AI involvement (none / light / deep): ____   Attribute mainly consumed: ____
   Error type most likely to grow here: ____________
   Concrete signature in this project (a signal: "anything above ____ points is treated as leakage first"; "which criterion wording can still be explained away"; "which numbers changed hands more than once between analysis and draft"): ____________
@@ -24,24 +24,24 @@ Step ____: AI involvement (none / light / deep): ____   Attribute mainly consume
 
 Cross-cutting column, motivated collusion (mandatory)
   The one conclusion I am most excited about: ____________
-  Which step and cell it sits in: ____________
+  Which step it sits in: ____________
   My actual checking intensity on it (honestly): ____________
   A channel that does not share my motive (a person's name / how an independent agent is dispatched, with which brief): ____________
 
-The two circled cells
-  Operating room (where being wrong costs most): ____________
-  High-incidence zone (the cell holding the conclusion I am most excited about): ____________
+The two circled steps
+  Operating room (the step where being wrong costs most): ____________
+  High-incidence zone (the step holding the conclusion I am most excited about): ____________
 
 Closing self-test (no answer means the census fails)
-  If this project blows up in three months, most likely in cell: ____   The crime scene looks like: ____________
+  If this project blows up in three months, most likely in step: ____   The crime scene looks like: ____________
 Signature: ____________ (must be a human)
 ```
 
 ### Self-check
 - [ ] Concrete signature copied from the quick reference? Copying equals blank. Turn "too good to be true" into a number in this project.
 - [ ] Motivated collusion column blank or filled with something harmless? You walked around the most valuable field. Name the conclusion you want.
-- [ ] Operating room and high-incidence zone the same cell? That is the most dangerous position right now. Send the whole verification budget there first.
-- [ ] Every cell "medium"? No ranking means no layering. Force a top two.
+- [ ] Operating room and high-incidence zone the same step? That is the most dangerous position right now. Send the whole verification budget there first.
+- [ ] Every step "medium" for cost of being wrong? No ranking means no layering. Force a top two.
 - [ ] Cannot answer the closing self-test? Go back to the deepest-AI step and walk the two questions again.
 
 Filled in → goes to: templates/verification-budget-sheet.md

@@ -17,7 +17,8 @@ Do factual organization only. Make no evaluation of whether the result is credib
 2 Summarize patterns in the wrong samples: numerical relation (such as always k times), format features,
   id distribution (whether concentrated in a continuous stretch);
 3 Cluster the problem text of all samples by template: after removing proper nouns and numbers, how many
-  literal templates remain, and how many problems in each;
+  literal templates remain, and how many problems in each; then go through the samples in id order and see whether
+  neighbours come from the same mold, and report both counts;
 4 Output a per-problem table of [arm A] − [arm B] differences, and mark the stretches of samples where the difference concentrates;
 5 For [arm B] on the same stretches: does it show an anomaly in the same direction?
 

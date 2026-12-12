@@ -68,11 +68,11 @@ The flip test. Not a self-check: a controlled experiment run on the model. Two v
 The census, thirty minutes (illustrative), refilled at every milestone (before plan sign-off, after first results, before delivery), old sheets kept for comparison. Fill `templates/failure-mode-census.md`.
 
 1. Lay the project along the seven steps. Mark the three where AI is most deeply involved; those rows are filled completely.
-2. For every step ask two questions: which attribute is being consumed here (fluency / sycophancy / corpus prior), and which mode from the table that attribute most likely grows into here. Ask the questions; the human fills the answers.
-3. For every high-risk cell, the human writes one concrete signal in this project. Send back any wording copied from the table: "the score is too good to be true" has to become a specific number; "the most on-point citation" has to become specific entries. A cell with no concrete signal means the error there has not been worked out.
-4. The human circles two cells: the operating room (where being wrong costs most) and the high-incidence zone (the cell holding the conclusion they are most excited about). You never circle either. When the two coincide, the whole verification budget goes there first.
-5. Cross-cutting column, no blanks: the most exciting conclusion, its cell, the actual checking intensity written honestly, and a channel that does not share the motive (a person's name, or how to dispatch an independent agent).
-6. Closing self-test, one sentence: if this project blows up three months (illustrative) from now, which cell, and what does the crime scene look like. No answer means the census fails; go back to the deepest AI step.
+2. For every step ask two questions: which attribute is being consumed here (fluency / sycophancy / corpus prior), and which mode from the table that attribute most likely grows into here. Ask the questions; the human fills the answers into the census sheet, one section per step (not a step-by-mode matrix).
+3. For every high-risk step, the human writes one concrete signal in this project. Send back any wording copied from the table: "the score is too good to be true" has to become a specific number; "the most on-point citation" has to become specific entries. A step with no concrete signal means the error there has not been worked out.
+4. The human circles two steps: the operating room (the step where being wrong costs most) and the high-incidence zone (the step holding the conclusion they are most excited about). You never circle either. When the two coincide, the whole verification budget goes there first.
+5. Cross-cutting column, no blanks: the most exciting conclusion, its step, the actual checking intensity written honestly, and a channel that does not share the motive (a person's name, or how to dispatch an independent agent).
+6. Closing self-test, one sentence: if this project blows up three months (illustrative) from now, which step, and what does the crime scene look like. No answer means the census fails; go back to the deepest AI step.
 7. Run the self-check set from `briefs/self-check-set.md` in a fresh session, reading its warning aloud first. Execute every returned work order; report each item as confirmed / falsified / undecidable.
 
 ## Decision and vocabulary
@@ -84,13 +84,13 @@ The census, thirty minutes (illustrative), refilled at every milestone (before p
 | Likely error class for the acceptance layer | fabricated citation / criteria backdoor / leakage / sycophancy drift / average face |
 | Paper existence | confirmed / unverified |
 
-The mode named in the census is the error class handed to acceptance mode; destination and error class together set the layer. Trailer on every self-check run: `verification channel: separate session, <model or person>, brief: briefs/self-check-set.md, leak_check: clean`. Run in the producing session it reads `SAME-CHANNEL (void)`.
+The mode named in the census is the error class handed to acceptance mode; the error class does not change the layer (the two triage questions set it); it tells the checker what to watch first. Trailer on every self-check run: `verification channel: separate session, <model or person>, brief: briefs/self-check-set.md, leak_check: clean`. Run in the producing session it reads `SAME-CHANNEL (void)`.
 
 ## Self-check
 
 - [ ] Did the concrete-signature field copy the table's wording? Same as blank. A number, a named entry, a named criterion.
 - [ ] Is the motivated-collusion column blank or filled with something harmless? The most valuable field was walked around. Refill it.
-- [ ] Did you call the most exciting conclusion fine, or circle a cell for the human? Neither is yours. Route the conclusion to the channel without the motive.
+- [ ] Did you call the most exciting conclusion fine, or circle a step for the human? Neither is yours. Route the conclusion to the channel without the motive.
 - [ ] Did the self-check set run in the session that produced the output? Void. Fresh session, then rerun.
 - [ ] Did four green prompts turn into "the output is safe"? Formal screen passed; motive unchecked; work orders still to execute.
 - [ ] Did "sounds exactly like a real user" enter as evidence? Fluency is single-answer; the fakes live at the distribution level.
@@ -98,6 +98,6 @@ The mode named in the census is the error class handed to acceptance mode; desti
 
 ## Templates and briefs
 
-- `templates/failure-mode-census.md`: quick reference of the four modes; the step by mode matrix; the mandatory motivated-collusion column; the two circled cells; the closing self-test.
+- `templates/failure-mode-census.md`: quick reference of the four modes; the census sheet, one section per step; the mandatory motivated-collusion column; the two circled steps; the closing self-test.
 - `briefs/self-check-set.md`: the four formal-screen prompts (citations and facts, criteria and significance, leakage, the flip test) with the use warning; GENERATION kind, work orders out.
 - `briefs/verify-citations.md`: existence and says-so checks per citation, three-value verdicts, run through an independent channel.

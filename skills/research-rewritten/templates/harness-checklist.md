@@ -6,7 +6,7 @@
 Project: ____________   Harness commit: ____________   Date: ____________
 
 A Tracer bullet (mock, whole chain)
-☐ A mock mode runs the whole chain offline: load → call → extract → score → write → summary
+☐ A mock mode runs the whole chain offline: load → call → extract → score → write → summary (input data fetched first, old mock results cleared; a done count of 0 does not count)
 ☐ Mock output has the same format as a real run; the aggregation script eats it without errors
 ☐ The mock regression reran after the last change to pipeline logic
 
@@ -18,7 +18,7 @@ B A crash is a lossless event (resume)
 
 C The ledger (append-only, hard cap)
 ☐ Every external call appends one line at once: timestamp, target, usage, cost; never held in memory until the end
-☐ The hard cap exists and has been seen to fire (cap set near zero, one run attempted); a fuse that never blew is not a fuse
+☐ The hard cap exists and has been seen to fire (cap set below what has been spent, one run attempted; set it negative when the fake model costs nothing, since 0 will not trip it); a fuse that never blew is not a fuse
 ☐ Ledger and result file are separate; results can be cleaned and rerun, the ledger is never edited
 
 D Criteria and records

@@ -1,6 +1,6 @@
 # Seven-step workflow check cards
 
-**How to use.** One card per step, seven cards. Fill all seven at project start; refill the matching card when you get stuck or sent back. A blank you cannot fill is the diagnosis: it says where you are really stuck. The card locates, it does not instruct. Read the "downstream" line across all seven cards in a row; where the chain breaks is the project's real bottleneck.
+**How to use.** Optional. One card per step, seven cards, but do not fill all seven at once: fill only the card for the step in front of you, when you get stuck or sent back at that step. A blank you cannot fill is the diagnosis: it says where you are really stuck. The card locates, it does not instruct. Read the "downstream" line across all seven cards in a row; where the chain breaks is the project's real bottleneck.
 
 | Step | Goal of the step | Example done criterion | Example send-back signal |
 |---|---|---|---|

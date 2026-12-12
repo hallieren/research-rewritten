@@ -12,7 +12,7 @@
   </style>
   <rect class="surface" x="0" y="0" width="1140" height="340"/>
   <text class="tp" x="24" y="38" font-size="17" font-weight="600">The Autonomy Ladder · Four Levels of AI in Research</text>
-  <text class="ts" x="24" y="60" font-size="13">Chapter 3 raises this ladder. Every chapter after it marks how high this step climbs today.</text>
+  <text class="ts" x="24" y="60" font-size="13">The level comes from who drafts, who reviews, who decides, and who answers when it's wrong, set per step and per task.</text>
   <!-- staircase: step w=264, h grows -->
   <rect class="s25"  x="24"  y="240" width="264" height="60" rx="4"/>
   <rect class="s45"  x="300" y="200" width="264" height="100" rx="4"/>

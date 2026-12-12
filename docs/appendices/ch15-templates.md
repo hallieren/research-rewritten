@@ -1,13 +1,13 @@
 # Chapter 15 templates · 30-Day Adoption Plan + Three Process Questions Card + Team Metrics Starter Sheet
 
 > This appendix is the complete fillable version of the three tools in Chapter 15.
-> The order of use is fixed. Start with Template 2 (the three questions card) to install your first habit unit (the two-week trial run of 15.8). Once the trial run has a catch record, open up Template 1 (the full 30-day plan). Leave Template 3 alone until your personal process runs smoothly. Team metrics are built on top of a personal working example, and reversing the order gets you the enterprise tool from section 15.1 that nobody logs into.
+> The order of use is fixed. Start with Template 2 (the three questions card) to install your first habit unit (the two-week trial run of 15.8). Once the trial run has a catch record, open up Template 1 (the full 30-day plan, where the two-week trial run stands in for week one, so start filling in from week two). Leave Template 3 alone until your personal process runs smoothly. Team metrics are built on top of a personal working example, and reversing the order gets you the enterprise tool from section 15.1 that nobody logs into.
 
 ---
 
 ## Template 1 · 30-Day Adoption Plan
 
-**How to use.** Install one part a week, and hold a retrospective at the weekend. Fill in the "success criterion" field before you start. For your own adoption plan too, the criteria get locked in first. The weekly retrospective answers two numbers only, coverage (of the times it should have fired, how many it actually ran) and the catch record (what got caught).
+**How to use.** Install one part a week, and hold a retrospective at the weekend. Fill in the "success criterion" field before you start. For your own adoption plan too, the criteria get locked in first. The weekly retrospective answers two numbers only, coverage (of the times it should have fired, how many it actually ran) and the catch record (what got caught, where caught means that after running the card you changed the output or changed your next action).
 
 ```text
 # 30-day adoption plan   Start date: ____
@@ -20,20 +20,20 @@
 - Weekend retrospective: covered ___/___ times; catch record: __________
 
 ## Week two   chain two (generation + verification welded shut)
-- Downstream verification action: after every generation, run one L0 spot check (Chapter 12)
+- Downstream verification action: after every generation, run one L0 spot check (Chapter 12, the minimum check card, fifteen to thirty minutes a time)
 - Spot-check parameters: ___ citations / ___ numbers sampled (starting default 5 citations or 10%)
 - Success criterion: share of generations followed by verification ≥ ____%
 - Weekend retrospective: covered ___/___ times; catch record: __________
 
 ## Week three   run the whole workflow once
-- Small real problem chosen (two or three days of work): __________
+- Problem chosen (a small piece of work you already have to do this week, no new problem): __________
 - Take the small loop of the seven steps, answer the three questions at every door, rough is allowed
 - Record: which door made the three questions most awkward? __________ (= where the checklist needs rewording)
 
 ## Week four   retrospective and retirement
 - Total times the three questions were answered: ____
 - Catch list (one line each: what got caught, at which process step): __________
-- Lines that never caught anything: __________ → delete or rewrite
+- Lines with no catch record and no stated reason to stay: __________ → delete or rewrite
 - Decisions: which triggers stay / which process steps get added next month: __________
 
 ## Acceptance test at day 30 (behavioral signal, tick one honestly)
@@ -72,19 +72,31 @@ Question three, verification (Chapters 11 and 12)
   Which independent channel executes it: __________
 ```
 
-**Retirement cadence (carried with the card).** Hold a retrospective once a month. Every line either produces a recent catch record or gives an explicit reason to stay. A line with neither gets deleted. The health metric is the catch record, not the length of the checklist.
+**A filled-in example (fictional example).** The scenario is the same as Examples 1 and 2 in Chapter 14, Template 1, switching the JSON serialization library, and B's official benchmark claims it is "3 times faster." He has AI summarize the performance evidence for B, and fills in one card for that process step.
+
+```text
+# Three process questions card   Process step: AI summarizes the performance evidence for library B   Trigger: every time before I paste the AI summary into the selection doc
+
+Question one, criteria   Goes to Friday's selection meeting; on our own request sample, if B's p99 serialization time is less than 10% below A's, that counts as losing, and we do not switch
+Question two, delegation   AI is at assistant level, it drafts, I review, the team lead decides; the person who answers when it's wrong is me, Lin
+Question three, verification   Most likely to break by treating the official "3 times faster" as a conclusion about our load; it enters someone else's decision, so it passes L1 before it leaves
+```
+
+The basis. In question one, the output enters someone else's decision, and by the layer assignment of Chapter 12 that starts at L1. Question two names a person, which meets the rule under the card. The error class in question three comes from the biggest hole in this scenario, since the conditions of the official benchmark need not match your own load. Two places have more than one right answer, the 10% threshold and the trigger, and both need resetting for your scenario. The card is done when all three lines carry nouns or numbers, question two has a name, and the threshold in question one is written before any benchmark result is seen. This process step comes up only once or twice a week, which makes it good for learning to fill in the card. For the two-week trial run, switch to a more frequent one, such as every time before you paste an AI-written PR description into a PR, about five times a week.
+
+**Retirement cadence (carried with the card).** Hold a retrospective once a month. Every line either produces a recent catch record or gives an explicit reason to stay. A line with neither gets deleted or rewritten. The health metric is the catch record, not the length of the checklist.
 
 ---
 
 ## Template 3 · Team Metrics Starter Sheet
 
-**How to use.** Use the three metrics in pairs, draw trend lines, and keep them for this group's learning only. They do not enter individual performance reviews, and absolute values do not get compared across teams (the basis differs, the comparison is meaningless). Audit the metrics themselves once a quarter, and for the one whose number improved, first ask "did things get better, or did the reporting change."
+**How to use.** Use the three metrics in pairs, draw trend lines, and keep them for this group's learning only. They do not enter individual performance reviews, and absolute values do not get compared across teams (the basis differs, the comparison is meaningless). Audit the metrics themselves once a quarter, and for the one whose number improved, first ask "did things get better, or did the reporting change." A team just starting out has no conclusion register, so leave the claim survival rate row empty, start registering this quarter, and the first reading comes next quarter.
 
-| Metric | Basis | Collection method | Paired metric (anti-gaming) | This month | Last month |
+| Metric | Basis | Data source and collection cadence | Paired metric (anti-gaming) | This period | Last period |
 |---|---|---|---|---|---|
 | Rework rate | Share of output with AI deeply involved that gets sent back for redoing after delivery downstream | The "sent back" label plus its reason on the task board, counted once at month end | Throughput (stops people cutting rework by delivering less) | | |
-| Verification pass rate | Share passing on the first try in spot checks and full verification; citation existence, paraphrase fidelity, and number traceability recorded separately | The verification ledger (Chapter 12) is the data source, nothing separate to collect | Verification coverage (stops people checking only the safe output) | | |
-| Claim survival rate | Share of conclusions entering the decision chain that still stand at a scheduled review point (three months, say) | The conclusion register plus the review cadence of Chapter 13 | The risk level of the conclusion (stops conclusions getting more and more timid) | | |
+| Verification pass rate | Share passing on the first try in spot checks and full verification; citation existence, paraphrase fidelity, and number traceability recorded separately | The verification ledger (Chapter 12) is the data source, nothing separate to collect, summarized quarterly | Verification coverage (stops people checking only the safe output) | | |
+| Claim survival rate | Share of conclusions entering the decision chain that still stand at a scheduled review point (three months, say) | The conclusion register plus the review cadence of Chapter 13, every quarter | The risk level of the conclusion (stops conclusions getting more and more timid) | | |
 
 **Rules that ship with it (copy these along when you copy it into the team wiki)**:
 1. The numbers serve this group's learning and do not enter individual performance reviews (once they do, rework moves into private messages and the board is at peace forever);

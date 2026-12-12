@@ -13,6 +13,7 @@ Below is a piece of research material. Your task is not to summarize it but to f
 1 Which three claims here have the weakest evidence? Why?
 2 Which one number would you most want to see the source for?
 3 If you could check only one claim, which one?
+4 For the weakest claim you named, what evidence would overturn it?
 No need to verify, only to point. No pleasantries, and no praising before criticizing.
 
 Material:
