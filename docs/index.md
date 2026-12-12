@@ -64,7 +64,7 @@ uv sync --extra dev && uv run pytest        # offline unit tests
 uv run python -m smol_army.run --mock       # no spend, the whole chain runs offline
 ```
 
-Both subprojects are managed with [uv](https://docs.astral.sh/uv/), and `--mock` mode costs zero API spend. A real run needs `OPENROUTER_API_KEY` and `OPENAI_API_KEY`, see each project's README.
+smol-army and persona-panel are managed with [uv](https://docs.astral.sh/uv/), and `--mock` mode costs zero API spend. A real run needs `OPENROUTER_API_KEY` and `OPENAI_API_KEY`, see each project's README. talk-audit, the Chapter 2 case, needs only Python 3.11. Its transcripts are not redistributed, and its README says how to rerun it on your own copy.
 
 **Want an agent to set it up?** Paste the block below into Claude Code, Codex, or any coding agent:
 
