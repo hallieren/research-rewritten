@@ -4,7 +4,8 @@ Deliberately naive on purpose: 20 code items, one small model vs the frontier,
 single call each, no seeds/repeats/CI/cost ledger discipline — the comparison a
 reader would throw together in an afternoon. The book then lists every reason
 this number cannot be trusted; the registered five-arm run is the repaired
-version. Results go to results/demo_naive.jsonl (kept out of runs.jsonl).
+version. Results go to results/demo_naive_rerun.jsonl, so the author's run in
+results/demo_naive.jsonl stays for comparison (both kept out of runs.jsonl).
 
 Usage: set -a && source ../../.env && set +a && uv run python scripts/demo_naive.py
 """
@@ -23,7 +24,7 @@ N = 20
 def main():
     cfg = tomllib.loads((ROOT / "config" / "run.toml").read_text())
     items = tasks.load_family("code", N)
-    out = ROOT / "results" / "demo_naive.jsonl"
+    out = ROOT / "results" / "demo_naive_rerun.jsonl"  # never overwrite the author's run
     rows = []
     for name in ["gptoss", "frontier"]:
         m = cfg["models"][name]

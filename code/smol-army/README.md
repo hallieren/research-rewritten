@@ -13,7 +13,7 @@ uv run pytest                          # unit tests, offline
 uv run python scripts/fetch_data.py    # build data/ slices
 uv run python -m smol_army.run --mock  # offline end-to-end
 OPENROUTER_API_KEY=... OPENAI_API_KEY=... uv run python -m smol_army.run
-OPENROUTER_API_KEY=... OPENAI_API_KEY=... uv run python scripts/demo_naive.py  # ~a few cents; the book's Start Here chapter entry point
+OPENROUTER_API_KEY=... OPENAI_API_KEY=... uv run python scripts/demo_naive.py  # ~a few cents; the book's Start Here chapter entry point, writes results/demo_naive_rerun.jsonl
 uv run python -m smol_army.report      # results/report.md + results.csv (--mock reads results_mock/)
 ```
 
@@ -28,7 +28,10 @@ Runs are resumable, completed (family, item, arm, seed) keys are skipped.
 `results/` ships the author's full run (3,580 rows, $5.58 of the cap), so a fresh
 `run` against it finds nothing left to do. To reproduce from scratch, move
 `results/runs.jsonl` and `results/ledger.jsonl` aside first. `--mock` writes to
-`results_mock/` and never touches `results/`.
+`results_mock/` and never touches `results/`. A second `--mock` run skips every
+completed key, so delete `results_mock/` before you rerun it. The mock model is
+priced at zero, so to see the budget cap fire under `--mock`, set the cap below
+zero (for example `-1`) in `config/run.toml`.
 
 ## Data
 

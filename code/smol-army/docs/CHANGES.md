@@ -114,3 +114,8 @@ Post-registration changes only. Format: date — field — old → new — reaso
   ships the author's full runs.jsonl, so a reader's mock run resumed to zero
   jobs and, with any new item id, would have appended mock rows to the real
   evidence files. demo_naive.py drops a redundant sys.path hack.
+- 2026-12-12 — tooling, not design — fetch_data.py retries HF datasets-server
+  429/5xx with backoff (a reader run stopped on a 429 before code.jsonl was
+  written; files and hashes unchanged, `shasum -c` passes). demo_naive.py now
+  writes a reader's rerun to results/demo_naive_rerun.jsonl instead of
+  overwriting the author's results/demo_naive.jsonl.

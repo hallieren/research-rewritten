@@ -1,6 +1,7 @@
 """Fetch task slices via the HF datasets-server API into data/*.jsonl."""
 import json
 import random
+import time
 from pathlib import Path
 
 import httpx
@@ -18,9 +19,13 @@ CODE_SUFFIX = "\n\nReturn the complete implementation as a single ```python code
 def rows(dataset, config, split, n):
     out, offset = [], 0
     while len(out) < n:
-        r = httpx.get(API, params={"dataset": dataset, "config": config, "split": split,
-                                   "offset": offset, "length": min(100, n - len(out))},
-                      timeout=60)
+        for attempt in range(6):
+            r = httpx.get(API, params={"dataset": dataset, "config": config, "split": split,
+                                       "offset": offset, "length": min(100, n - len(out))},
+                          timeout=60)
+            if r.status_code not in (429, 500, 502, 503) or attempt == 5:
+                break
+            time.sleep(2 ** attempt)  # HF datasets-server rate-limits bursts
         r.raise_for_status()
         batch = r.json()["rows"]
         if not batch:
