@@ -2,10 +2,12 @@
 
 The entry point for the templates of all 16 chapters, in chapter order. Each template first appears in its own chapter and is meant to be used with the text.
 
+Six get the most use, the minimum check card of Chapter 12, the loop brief of Chapter 2, the test plan template of Chapter 6, the result interrogation checklist of Chapter 8, the one-page memo of Chapter 9, and the dispatch brief of Chapter 14. Take the rest as you need them.
+
 | Chapter | Template pack | Contents |
 |---|---|---|
 | 1 | [Chapter 1 templates](ch01-templates.md) | The "Is This Book for You" Self-Test |
-| 2 | [Chapter 2 templates](ch02-templates.md) | The Transfer Map |
+| 2 | [Chapter 2 templates](ch02-templates.md) | The Loop Brief + The Run Log |
 | 3 | [Chapter 3 templates](ch03-templates.md) | Ladder Self-Rating Sheet + Seven-Step Workflow Check Card |
 | 4 | [Chapter 4 templates](ch04-templates.md) | Controversy Map Prompt + Paper Card + Frontier-Layer Subscription Rules + Coverage Checklist |
 | 5 | [Chapter 5 templates](ch05-templates.md) | Five-Step Question-Sharpening Prompt Set + Question-Sharpening Card |
@@ -21,4 +23,4 @@ The entry point for the templates of all 16 chapters, in chapter order. Each tem
 | 15 | [Chapter 15 templates](ch15-templates.md) | 30-Day Adoption Plan + Three Process Questions Card + Team Metrics Starter Sheet |
 | 16 | [Chapter 16 templates](ch16-templates.md) | The One-Hour-a-Month Tracking Recipe Card |
 
-Companion code (rerunnable experiments): [`code/smol-army`](https://github.com/hallieren/research-rewritten/tree/main/code/smol-army/) · [`code/persona-panel`](https://github.com/hallieren/research-rewritten/tree/main/code/persona-panel/)
+Companion code (rerunnable experiments): [`code/smol-army`](https://github.com/hallieren/research-rewritten/tree/main/code/smol-army/) · [`code/persona-panel`](https://github.com/hallieren/research-rewritten/tree/main/code/persona-panel/) · [`code/talk-audit`](https://github.com/hallieren/research-rewritten/tree/main/code/talk-audit/)

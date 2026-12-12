@@ -63,11 +63,11 @@ copyright: Text CC BY-NC-SA 4.0 · Code MIT · Hallie Ren
 nav:
   - Home: index.md
   - Chapters:
-      - Preface · This Book Was Put on Trial: chapters/ch-preface.md
+      - Preface · How This Book Was Made: chapters/ch-preface.md
       - Start Here · A Two-Hour Win: chapters/ch00-start-here.md
       - Part I · Reframing:
           - Chapter 1 · After Coding, Research: chapters/ch01.md
-          - Chapter 2 · A Map Stolen from Paradigm Shifts: chapters/ch02.md
+          - Chapter 2 · Let It Run, Against a Check You Set: chapters/ch02.md
           - Chapter 3 · The Truth-Seeking Workflow and the Autonomy Ladder: chapters/ch03.md
       - Part II · The Main Line, One Step per Chapter:
           - Chapter 4 · Master a Field: chapters/ch04.md
@@ -104,4 +104,5 @@ nav:
       - Chapter 15 templates: appendices/ch15-templates.md
       - Chapter 16 templates: appendices/ch16-templates.md
   - Experiment ledger index: experiments.md
+  - The Honest Map in Full, and the Snapshot: honest-map.md
   - Update log: updates.md

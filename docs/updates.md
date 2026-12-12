@@ -1,8 +1,43 @@
 # Update log
 
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-12
 
-This page is the change log that Chapter 16, section 16.4 promises. Each review of the honest map (Chapter 13) and the snapshot (Chapter 3, section 3.5) writes one entry here. An entry lists the rows that moved, the evidence that moved them, and the rows that were checked with nothing moving. A review that changes nothing still writes an entry and still changes the date.
+This page is the change log that Chapter 16, section 16.4 promises. Each review of the honest map (Chapter 13) and the snapshot (both on the living page ["The Honest Map in Full, and the Snapshot"](honest-map.md)) writes one entry here. An entry lists the rows that moved, the evidence that moved them, and the rows that were checked with nothing moving. A review that changes nothing still writes an entry and still changes the date.
+
+## 2026-12-12, the v2.0 revision
+
+This entry is not a map review. It is a structural revision. The status and evidence columns of the fourteen rows were not rechecked this time, and the last map review is still the one of 2026-12-05.
+
+### What changed in the structure
+
+- Chapter 2 was replaced whole by "Let It Run, Against a Check You Set". It covers the experiment loop run by an agent, brings a new case, `code/talk-audit`, and its templates are now the loop brief and the run log. The old transfer map, the five rehearsals, the three books, and the transfer failure conditions are retired, and the five lessons from coding moved into Chapter 1, section 1.4.
+- Start Here has a new entrance. The first exercise traces one number in an AI output you already have, with no code and no credit card. The HumanEval demo stays in the second half and is now optional.
+- The triage rule and the minimum check card are new, and they read the same word for word across the book. Every chapter opens with a "Light path" block.
+- A new living page, ["The Honest Map in Full, and the Snapshot"](honest-map.md). The full fourteen rows of Chapter 13 and the snapshot of Chapter 3, section 3.5 moved there.
+- Three fixed features were cut from the chapters, the "This chapter's ladder" block at the top, the closing section "The unfair advantage you now hold", and the repeated "online case library" items under Sober reminders. The "Lessons stolen from" sections were cut to two or three sentences.
+- The preface was compressed and rewritten, and its title is now "How This Book Was Made". The readership was widened to people who want to use AI to solve research and development problems at work.
+
+### What was corrected
+
+- The narrator of the main-line case. The earlier text read as if the author made every decision by hand. The repository records say that the design and execution of the experiment were delegated to an AI agent (the managing-editor agent), and that the author kept the veto and reviewed the records afterward. The text now states the delegation as it was.
+- The size tier in Chapter 6, section 6.6 is told as `CHANGES.md` records it. On 2026-07-25, the day of the run, it changed from "≤9B each" to "smallest practical tier, total parameters ≤21B".
+- The decision rule is now the preregistered confidence-interval rule everywhere. Paired bootstrap, and a tie when the whole 95% CI falls inside [−2pp, +2pp]. It is not a point-difference rule.
+- "The timestamps can testify" is withdrawn. For smol-army and persona-panel the preregistration and the results entered the public repository at the same time, the original commit history was not kept, and a reader cannot independently verify which came first. The preregistration is self-reported, and the book records this as an evidence gap of its own.
+- The amortization account and the compute-sensitivity basis are now stated as not done. The preregistration planned both, and the result files hold no numbers for either.
+- The withdrawal of "same budget" now carries a note. The k of the self-consistency arm stayed at 5 and was never tuned to within ±10% of the army's cost as the preregistration required. Where the label appears before Chapter 10, a note points to Chapter 10, section 10.7.
+
+### What the changes rest on
+
+- Practitioner talks from the AI Engineer channel in the second half of 2026. Citations use the transcripts only and are dated by upload date.
+- Every citation is marked as reported by others, not as a first-hand case of this book, and carries its evidence category, such as a single experiment, a method in use, a personal practice, and whether the speaker sells a related tool.
+- One newly run first-hand case, talk-audit. It asks how many of these talks state a number about their own results with something to compare it to. Its preregistration was pushed to the public repository before any labelling, and the push time can be checked by a third party. The readout is in the [Experiment ledger index](experiments.md).
+
+### What was not done, and known holes
+
+- There is no feedback from human readers on usefulness. The changes in this version were not tested on readers.
+- talk-audit has no human labels. The reference labels come from models, and there is no data on whether a human reader would agree.
+- The map was not reviewed, as the top of this entry says.
+- The numbering of columns. Earlier entries on this page call "what evidence would change its status" the fifth column, which counts the row number as a column. From this version on, the text counts without the row number and calls it the fourth column. Earlier entries are left as they are.
 
 ## 2026-12-05 review
 

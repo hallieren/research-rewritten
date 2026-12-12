@@ -28,3 +28,10 @@ Post-registration changes only. Format: date, field, old to new, reason.
   and Q3 and examples that mirror two dev talks, which the registered loop rules forbid, and the
   orchestrating agent accepted it; (4) the population is narrowed to locally held transcripts.
   Registered numbers stand as registered.
+- 2026-12-12, erratum to the red-team entry above. It says the registered loop rules forbid both
+  the added decision rules and the examples that mirror dev talks. The preregistration forbids
+  only the first (changing what counts as yes). The ban on putting dev content into the rubric was
+  written in the brief given to the editor agent and never entered the preregistration. That brief
+  is now kept verbatim in `docs/editor-brief.md`. Restated: one violation of the preregistration,
+  and one brief instruction that was not enforced. Found by a later reader checking the book text
+  against `prereg.md`; the red team's statement had been copied without that check.
