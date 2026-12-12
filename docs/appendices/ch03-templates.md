@@ -6,7 +6,7 @@
 
 ## Template 1 · Ladder Self-Rating Sheet (Step × Level Matrix)
 
-**How to use.** Score **one real project** you have in hand, not yourself and not your tools. Fill two cells per step, the current level (how it is actually done right now) and the target level (where you want to climb after reading the matching Part II chapter). Higher is not better for the target. For some steps the right target is to stop at assistant level (see the section 3.5 snapshot). Refill it each time the project goes around the loop.
+**How to use.** Score **one real project** you have in hand, not yourself and not your tools. Fill two cells per step, the current level (how it is actually done right now) and the target level (where you want to climb after reading the matching Part II chapter). Higher is not better for the target. For some steps the right target is to stop at assistant level (for where each step stands now, see [the living page "The Honest Map in Full, and the Snapshot"](../honest-map.md)). Refill it each time the project goes around the loop.
 
 ### Level quick reference (read this first, then fill the table)
 
@@ -39,7 +39,7 @@ Circle two cells. The step I most want to climb: ____________. The step I should
 
 - [ ] All seven steps filled with the same level? You are probably scoring "the whole thing." Levels live on "step × task." Go back to section 3.4 and refill.
 - [ ] A step marked collaborator, but the "upgrade precondition" column has no locked-in criterion at all? Drop it back to assistant. Without criteria you have no standing to spot-check.
-- [ ] Read and catch errors marked collaborator or higher? Be wary. In the 2026 snapshot no step's errors disguise themselves better than this one's.
+- [ ] Read and catch errors marked collaborator or higher? Be wary. Of the seven steps, none has errors that disguise themselves better than this one's (section 3.4).
 - [ ] The whole target column says "autonomous"? Reread section 3.4. Turning every knob to maximum is not advanced, it is an operating room that fails the sterilization standard.
 - [ ] A cell where you cannot answer "who answers when it's wrong"? Use that cell at tool level, without exception, until you can.
 - [ ] The "who found the error" column is all "I happened to notice"? You have no process-level verification yet, and no step should go above assistant level.
@@ -140,7 +140,7 @@ Circle two cells. The step I most want to climb: ____________. The step I should
 | 2 | The evidence is machine-readable | Holds / broken | Dispatching mechanical checks (Chapter 12, lesson two) | Cleanup cost goes into the verification budget, and this bill is usually larger than the check itself |
 | 3 | The verifier is the producer | Holds / broken | L2's independent re-derivation (Chapter 12) | L0/L1 as written, no rerun capability needed; the economics of the spot-check rate are **still exploring**. Half a rule available, use the four attack surfaces of Chapter 10 as an acceptance checklist |
 | 4 | The criteria can be written before the run | Holds / broken | Step 3, and with it the whole chain | Lock in a proxy criterion + write "the gap between the proxy and the real target" as a formal limitation |
-| 5 | There is a next round | Holds / broken | Not one step, the conclusion the whole process produces | The downgrade ladder in section 12.6 of Chapter 12; the three floors of the "no next round" tier |
+| 5 | There is a next round | Holds / broken | Not one step, the conclusion the whole process produces | The downgrade ladder in section 12.6 of Chapter 12; the three floors when there is no next round |
 
 **Three things to do once it is filled in.**
 

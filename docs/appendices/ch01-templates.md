@@ -1,7 +1,7 @@
 # Chapter 1 templates · The "Is This Book for You" Self-Test
 
 > How to use. Answer the seven questions below honestly, one by one, and score each by the rule it gives. Total time about one minute.
-> This checklist is the full version of the four questions in section 1.5 of Chapter 1. It does not test your level. It tests your **situation**. The value of this book depends on whether a wrong answer from you really hurts something. The first six questions are scored. The seventh is not scored, and it decides how you read Part II.
+> This checklist is the self-test that the end of section 1.5 of Chapter 1 points to. It does not test your level. It tests your **situation**. The value of this book depends on whether a wrong answer from you really hurts something. The first six questions are scored. The seventh is not scored, and it decides how you read Part II.
 
 ## Self-test questions
 
@@ -35,15 +35,23 @@
 - No, and I do not plan to → **0**
 
 **7. Is your evidence something that can be rerun? (not scored)**
-- Yes, code, data, a ledger that can be recomputed, and a bad run can be redone → you are the core reader this book writes the full process for, follow Part II as written
+- Yes, code, data, a ledger that can be recomputed, and a bad run can be redone → the first-hand cases in the book have the same shape as your evidence, follow Part II as written
 - Partly, for example I have data but the collection cannot be redone → read Chapter 3, section 3.6, check the five premises one by one, and convert wherever one breaks
 - No, wet lab, one-shot interviews, clinical data → the steps still apply, but the shape of the case has to be converted, Chapter 3, section 3.6 is your exchange-rate table, read it before entering Part II
 
 ## Scoring
 
-- **8–12 points.** This book's primary reader is you. Start with Start Here and produce your first artifact the same day.
-- **4–7 points.** This book is useful to you, but read Part I (the frame) and Part III (trust) first, and enter Part II when a real problem shows up in your hands.
+- **8–12 points.** This book is written for your situation. Pick the one of the five paths below that looks most like you and enter there.
+- **4–7 points.** This book is useful to you. Take the "Only two hours" path first, and switch to another path when a real problem shows up in your hands.
 - **0–3 points.** What you need right now is probably a good search or Q&A tool, not this book. That is not a criticism. Paying verification cost for answers that hurt nothing is waste.
+
+The five reading paths, the same as in the preface and in section 1.5 of Chapter 1.
+
+- **Only two hours.** Enter through Start Here. Trace one number in an AI output you already have, and take the triage rule and the minimum check card with you.
+- **You want AI to run experiments for you.** Read Chapter 2, then Chapters 6, 7, and 8.
+- **You do research or analysis hands-on.** Read the main line, Chapters 4 to 10, one step per chapter.
+- **You mainly accept other people's AI output.** Read Chapter 12, then Chapter 11, and use the four attack surfaces of Chapter 10 as an acceptance checklist.
+- **You lead a team.** Read Chapter 3, then Chapters 14 and 15.
 
 ## Self-check (Chapter 1 failure modes)
 
