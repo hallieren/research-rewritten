@@ -83,11 +83,11 @@ The three process questions, asked at the door of every step (opening a conversa
 
 | Question | Ask | Answer form |
 |---|---|---|
-| Criteria | Where does this output go, what counts as passing, what counts as losing? | destination; a number that triggers "lost" |
-| Delegation | Which level for this step, who drafts, who reviews, who answers when it's wrong? | the four answers; `answers when wrong: <name>` |
+| Criteria | Where does this output go, and what counts as losing? | destination; a number that triggers "lost" |
+| Delegation | What level of the ladder is AI on for this step, and who answers when it's wrong? | the level; `answers when wrong: <name>` |
 | Verification | Which class is it most likely to break in, and which layer does it pass before it leaves? | error class; `acceptance layer: L<n>` |
 
-A checklist on the wall is decoration. Ask the three questions on the path: first line of the conversation, first column of the brief, head of the document.
+Each is answered in one sentence; the passing standard, who drafts, and who reviews are filled only when needed. A checklist on the wall is decoration. Ask the three questions on the path: first line of the conversation, first column of the brief, head of the document.
 
 ## The dated snapshot (snapshot, 2026-12)
 

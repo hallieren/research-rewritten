@@ -31,6 +31,10 @@ If concentrated: that handful interrogated on its own (back to 1 and 2): ______
 Control arm on the same handful (same-direction anomaly = shared-path signal): ______
 With the handful removed, effect left and direction: ____________
 
+## Beyond the three questions, two more
+Change one assumption, does the conclusion move (assumptions the conclusion depends on / which one changed / whether the conclusion changed): ____________
+Checked against the raw records (tool returns, logs, raw data, not the agent's own summary): ______
+
 ## 4 Ruling (a human signs; the model may not sign on their behalf)
 Two readings of any finding are both reported; neither is forced.
 ruling: alive as is / alive after narrowing (new wording: ______) / dead | signed by: UNSIGNED
@@ -47,6 +51,7 @@ Machine check: `python scripts/effective_n.py count <results file> --cluster <te
 - [ ] Only the undesirable results interrogated? Surprise and stakes trigger in both directions. Run the favourable one through the same record.
 - [ ] Asked the model "is this result credible"? That seats sycophancy as judge. Re-dispatch for factual organization only and rule yourself.
 - [ ] "Spot-checked a few and found nothing"? Sampling is random or complete. Pull all or a random sample.
+- [ ] Checked against the agent's summary or a judge's pass? A summary is a lead only. Pull the raw records.
 - [ ] Effective sample size equals the row count? Rows from one template or batch are not independent units. Count molds and write "n=<rows>, <k> independent units".
 - [ ] Interrogation changed the conclusion and only the new numbers reported? Preregistered numbers stay as is, post-hoc beside them. Open the side-by-side report.
 

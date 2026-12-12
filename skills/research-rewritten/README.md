@@ -17,9 +17,9 @@ The agent writes `signed by: UNSIGNED` and never fills the name, not even on req
 
 ## Layout
 
-- `SKILL.md`: the hand-off protocol, the four sentinel lines every ruling carries, closed vocabularies, route table, step contracts, acceptance mode, excuse table.
-- `references/`: eleven files, one level deep, each opening with "Load this reference when". They carry the per-step craft.
-- `templates/`: 24 fillable forms in five ordered families; each ends with "Filled in, goes to".
+- `SKILL.md`: the triage rule, the hand-off protocol, the four sentinel lines every ruling carries, closed vocabularies, route table, step contracts, acceptance mode, excuse table.
+- `references/`: twelve files, one level deep, each opening with "Load this reference when". They carry the per-step craft.
+- `templates/`: 27 fillable forms in five ordered families; each ends with "Filled in, goes to".
 - `briefs/`: 16 prompts that leave the desk verbatim into an independent channel (another session, another model, a person). Nothing else lives here.
 - `scripts/`: five stdlib Python checks, each with `--help` and `--selftest`.
 - `evals/`: the test prompts, fixtures, and trigger queries used to compare the skill against a no-skill baseline.

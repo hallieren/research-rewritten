@@ -1,18 +1,31 @@
 **Load this reference when:** you are asked to check, accept, or trust any AI-heavy output, the verification budget is short, or a judge or scorer model is in play.
-Source: chapter 12 (docs/chapters/ch12.md, docs/appendices/ch12-templates.md)
+Source: chapter 12 (docs/chapters/ch12.md, docs/appendices/ch12-templates.md; the card also in docs/chapters/ch00-start-here.md)
+
+## The minimum check card
+
+Take this card first. It is the whole two-hour path, and it is L0. The wording is the book's, verbatim; the fillable form is `templates/minimum-check-card.md`.
+
+> 1. **Where is this output going.** It stays on your desk, it enters someone else's decision, or it is load-bearing (a wrong answer hurts a person, money, or a decision, and is hard to undo).
+> 2. **Sample 5 sources at random**, citations or numbers. For each, confirm two things. It exists, and it says what it is cited as saying.
+> 3. **Ask another channel for the weakest point.** Open a fresh session or use another model, give it only the output, do not say which answer you hope for, and ask which claim is weakest and what evidence would overturn it.
+> 4. **Accept only three results for each claim you check**, confirmed, falsified, or undecidable. Undecidable is not a pass.
+> 5. **Write one line** saying what was checked and what was not. The line travels with the output.
+
+L1 and L2 are the upgrades for when it is not enough. Output that enters someone else's decision moves up to L1, and a load-bearing conclusion is named L2 on top of that. There is one scale only, L0 / L1 / L2, and time is an attribute of each layer.
 
 ## Contents
 
-1. Rules
-2. Procedure: assign the layer
-3. Procedure: L0 spot check
-4. Procedure: L1 full verification
-5. Procedure: L2 adversarial recompute
-6. Procedure: the downgrade ladder
-7. Procedure: the verification budget sheet
-8. Decision and vocabulary
-9. Self-check
-10. Templates and briefs
+1. The minimum check card (above)
+2. Rules
+3. Procedure: assign the layer
+4. Procedure: L0 spot check
+5. Procedure: L1 full verification
+6. Procedure: L2 adversarial recompute
+7. Procedure: the downgrade ladder
+8. Procedure: the verification budget sheet
+9. Decision and vocabulary
+10. Self-check
+11. Templates and briefs
 
 ## Rules
 
@@ -69,24 +82,30 @@ State it: `acceptance layer: L<n> (destination: <...>; likely error class: <...>
 
 | | L0 spot check | L1 full verification | L2 adversarial recompute |
 |---|---|---|---|
-| Trigger | The output does not leave your desk: brainstorming, exploratory drafts, intermediate material | Someone will spend money, commit people, or draw conclusions on it, and it is about to leave your desk | A single conclusion being wrong triggers a hard-to-reverse action: architecture selection, funding, public release |
+| Trigger | The first pass on any output. Low-risk output stops here: brainstorming, exploratory drafts, intermediate material only you will see | Someone will spend money, commit people, or draw conclusions on it, and it is about to leave your desk | A single conclusion being wrong triggers a hard-to-reverse action: architecture selection, funding, public release |
 | Budget | 15 to 30 minutes (illustrative) | Half a day to a day, mostly machine time (illustrative) | One to several days per named conclusion (illustrative) |
-| Actions | Sample citations, sample numbers, one reverse question | Forward-check every citation, trace every number, walk the reasoning chain link by link, file the claim-to-source table | Independent re-derivation, recompute by another method, red team |
+| Actions | The five steps of the minimum check card: settle the destination, sample 5 sources at random, one reverse question, take results in three values, write one line | Forward-check every citation, trace every number, walk the reasoning chain link by link, file the claim-to-source table | Independent re-derivation, recompute by another method, red team |
 | Escalation and close-out | One hard defect found: the whole output moves up to L1 | Undecidable may not quietly turn green | Every unresolved disagreement gets a human ruling |
 
 Every quantity above is a starting default. Calibrate it to your field once, write it into your card, and do not change it on the spot.
 
 ## Procedure: L0 spot check
 
-Three items, all dispatched through an independent channel.
+L0 is the first pass on any output, and it is the minimum check card. Low-risk output stops here; output headed for the decision chain uses it as a scout. Walk the five steps in order; steps 2 and 3 are dispatched through an independent channel.
 
-1. Random citation sample: 5 citations or 10%, whichever is larger (illustrative). Two questions each: does it exist, does it really say what the output claims? Draw the sample with `python scripts/leak_check.py sample`. Neither the generating side nor the checking channel picks the sample (rule).
-2. Three key numbers (illustrative): trace each to its source or to a dead end. A dead end is a hard defect.
-3. One reverse question through the independent channel: "which claim in this material has the weakest evidence, and why".
+1. Where is this output going. Answer the destination before you start: it stays on your desk, it enters someone else's decision, or it is load-bearing. If it stays on your desk, L0 is where you stop. For the other two, L1 or L2 follows L0. Misreading: deciding by how reliable the output looks.
+2. Sample 5 sources at random (illustrative), citations or numbers. Two questions each: does it exist, does it really say what the output claims? For a number, trace it to its source or to a dead end; a dead end is a hard defect. Draw the sample with `python scripts/leak_check.py sample`. Neither the generating side nor the checking channel picks the sample (rule). Output entering the decision chain may sample more, set before the draw. Misreading: checking the few that look suspicious.
+3. One reverse question through the independent channel, without saying which answer you hope for: "which claim in this material has the weakest evidence, and why", and what evidence would overturn it. Misreading: going back to the generating session and asking "are you sure".
+4. Accept only three results for each claim checked: confirmed, falsified, or undecidable. Misreading: filing undecidable under pass.
+5. Write one line saying what was checked and what was not; the line travels with the output. Write it when the output passes too, because the reader uses it to know which layer this output passed.
+
+One question comes before the five steps, asked only of output that carries a verdict: were the criteria written before the results were seen, or after? "After" or "there are none" makes the output an untested hypothesis, and no amount of clean checking afterward changes that.
+
+Third-party report variant. When you accept a report someone else sent, you usually cannot see the criteria file. Ask the sender for the criteria and their date. If you get them, apply the question above. If you do not, treat the whole output as "criteria later than the results", a lead and not evidence. Run the five steps anyway, and say in the final line that the criteria were not seen and the output was handled as criteria later than the results.
 
 Escalation rule (rule): one hard defect, a fabricated citation or a sourceless number, moves the whole output to L1. One defective unit in the sample means this production line does not deserve sampling. Say so in the report: `escalated: yes`.
 
-Dispatch note: the brief carries the claims only, stripped of rhetoric and concluding tone. Which items get sampled is decided by you or by a random number, never by the channel doing the check.
+Dispatch note: step 2 and step 3 can both be handed to AI, through an independent channel only. The brief carries the claims only, stripped of rhetoric and concluding tone. Which items get sampled is decided by you or by a random number, never by the channel doing the check.
 
 ## Procedure: L1 full verification
 
@@ -113,29 +132,28 @@ Dispatch note: the re-derivation brief is the easiest in the whole process to le
 
 ## Procedure: the downgrade ladder
 
-Cut layers whole, never the order (rule). Doing half of every layer (three citations instead of five, one number instead of three, a re-derivation stopped halfway) leaves a gap in every line of defense, and a gap stops as much as an open door. Keep the earliest line in the order and cut the later ones whole, because a criterion patched in afterward contaminates every downstream conclusion, while two fewer citations sampled loses only two citations' worth of information.
+No second scale starts here (rule). A short budget means stepping back to certain steps of a certain layer: output that should get L1 or L2 and cannot afford it steps back to L0 first, and if even L0 is out of reach, cut inside L0. Cut whole, never the order (rule). Doing half of every layer (three sources instead of five, a re-derivation stopped halfway) leaves a gap in every line of defense, and a gap stops as much as an open door. Keep the earliest line in the order and cut the later ones whole, because a criterion patched in afterward contaminates every downstream conclusion, while two fewer citations sampled loses only two citations' worth of information.
 
-| Tier | The only actions | What it produces |
+| Time budget (illustrative) | Step back to | What it produces |
 |---|---|---|
-| 10-minute | Check the criteria timestamp. Nothing else. "After" or "none" means the conclusion is an untested hypothesis and is treated as one | "Is this something that can be tested at all", not "trust / do not trust" |
-| 30-minute | The 10-minute tier, plus L0 items 1 and 3: the citation sample for existence and paraphrase fidelity, and one reverse question through an independent channel. Number tracing is cut whole; a half-done trace is worse than none, because you will remember "I checked the numbers" and forget you checked one | A scout report |
-| 2-hour | The full afternoon: assign layers in the first ten minutes (illustrative), send the L0 scout, then list the L1 table and the L2 to-dos. This is not a downgrade | An evidence status, not an impression score |
-| no-next-round | The three floors below, all of them | An honestly priced output |
+| Ten minutes | The one question before the five steps of L0: check the criteria timestamp. Nothing else. "After" or "none" means the conclusion is an untested hypothesis and is treated as one. If the criteria file cannot be had, handle it as the third-party report variant | "Is this something that can be tested at all", not "trust / do not trust" |
+| Half an hour | That question, plus step 2 and step 3 of L0: five citations sampled for existence and paraphrase fidelity, and one reverse question through an independent channel. The number tracing in step 2 is cut whole; a half-done trace is worse than none, because you will remember "I checked the numbers" and forget you checked one | A scout report |
+| Two hours | All of L0, then dispatch L1: assign layers in the first ten minutes (illustrative), send L0 out as a scout, then extract the claim list and dispatch L1's citation checks and number tracing. This is not a downgrade | An evidence status, not an impression score |
 
-The three floors of the no-next-round tier (rule), for when the interrogation killed the conclusion and there are no resources to rerun:
+No next round is a separate case and has nothing to do with time: the results are out, the interrogation killed them or left them ugly, and there are no resources to rerun. The honest floor is three items (rule), and what they deliver is an honestly priced output:
 
 1. Report the numbers under the original criteria as is. The interrogation's output stands beside them, labeled post-hoc. Killed in the interrogation does not mean deleted. Deleting is the fraud.
 2. Write "no next round" into the limitations, specifically. Not "limited by resources". Write: "the X this conclusion depends on has only <k> independent units, a confirmatory retest would need about <n> additional samples, and this project did not run it." A reader can price the conclusion from that. A vague disclaimer gives them nothing.
 3. Lower the claim strength to the tier the evidence can carry, not to zero. Erring upward is an unconditional statement written knowing the evidence falls short. Erring downward is being frightened into saying nothing. Both are dereliction.
 
-A downgrade leaves a record (rule). The note travels with the conclusion and gets cited along with the numbers. Pre-write it in the project template; downgrades happen on the busiest day, and on that day you will skip the wording.
+A downgrade leaves a record (rule): write on the deliverable which steps of which layer you stepped back to. It is the line from step 5 of the minimum check card, for example "delivered at L0, half-hour budget, criteria timestamp verified, citation spot check 5/40 passed, numbers not traced". The note travels with the conclusion and gets cited along with the numbers. Pre-write it in the project template; downgrades happen on the busiest day, and on that day you will skip the wording.
 
 ```
 [VERIFICATION LEVEL NOTE]
-This conclusion is delivered at the ______ tier (10-minute / 30-minute / 2-hour / no-next-round).
+This conclusion is delivered at L__, budget ____ (ten minutes / half an hour / two hours), steps done ____. If there is no next round, say so here.
 Checked:
-- criteria timestamp: before results | after results | none
-- citation spot check: ___ / ___ passed
+- criteria timestamp: before results | after results | none (not provided by the sender: handled as after results, and said so)
+- source spot check: ___ / ___ passed
 - number tracing: all | sampled ___ | not done
 - independent channel reverse question: done, weakest claim is ___ | not done
 Not checked: <the cut steps listed as they are; "the rest omitted" is not allowed>
@@ -162,8 +180,7 @@ Track verdicts in a verification ledger: `python scripts/ledger.py record <ledge
 | Slot | Allowed values |
 |---|---|
 | Verification verdict | confirmed / falsified / undecidable; a "confirmed" with no basis you can open is undecidable; agree / disagree and scores are sent back |
-| Layer | L0 / L1 / L2 |
-| Downgrade tier | 10-minute / 30-minute / 2-hour / no-next-round |
+| Layer | L0 / L1 / L2. One scale; a short budget is written as the layer, the time budget, and the steps done |
 | Link type in a reasoning chain | citation / calculation / "author thinks" |
 | Hard defect | fabricated citation / sourceless number |
 
@@ -185,12 +202,14 @@ Two canonical closing sentences. Spot check failed: "Spot check failed. Not reco
 - [ ] Can you state the judge's lineage? If not, it is the same channel.
 - [ ] Is the undecidable column empty? Either the output is unusually clean or the channel is fudging. Check two items yourself.
 - [ ] Did a failed output pass through "the author explained it and it was let through"? No exception channel. It goes back for rework.
-- [ ] Did you trim a little from every layer? Cut layers whole. The criteria timestamp survives every cut.
+- [ ] Did you trim a little from every layer? Cut whole and keep the earliest in the order. The criteria timestamp survives every cut.
+- [ ] Did you accept a third-party report without asking for the criteria and their date? Ask. Not provided means a lead, not evidence, and the final line says so.
 - [ ] Does the reason column say "this one is not important" while the output enters the decision chain? Prioritization problem. Delay delivery.
 - [ ] Is the check record filed? A check with no archive equals a check never done.
 
 ## Templates and briefs
 
+- `templates/minimum-check-card.md`: the five steps verbatim, the question before them, the one line; the whole of L0.
 - `templates/verification-workflow-card.md`: the layer table, the L0 / L1 / L2 checklists, the acceptance output block, the claim-to-source table.
 - `templates/verification-budget-sheet.md`: the one-page sheet with locked escalation rules.
 - `templates/downgrade-note.md`: the note above plus the three floors.

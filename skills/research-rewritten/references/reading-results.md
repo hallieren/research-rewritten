@@ -22,6 +22,13 @@ Three questions, in this order:
 | 2. What does the data look like? | Open the raw item text, not a summary. Cluster items by template after stripping proper nouns and numbers. Count the molds (templates, sources, batches). Name the sampling method (first N rows, random, stratified) and the structure it brings in. | How many independent units there are; whether the interval's independence assumption holds |
 | 3. Where is the win concentrated? | Spread the per-item difference between arms by id and by slice. Mark the stretches where it concentrates. Report the control arm's behavior on the same stretch. Recompute with the handful removed and report whether the direction changed. | Whether the concentration matters; whether the handful gets its own interrogation |
 
+Beyond the three questions, two more checks (rule). The three questions cannot find a right answer reached for wrong reasons: the number matches, and none of the three raises an alarm.
+
+| Check | You do unasked | Misreading it blocks |
+|---|---|---|
+| Change one assumption and see whether the conclusion moves | List the assumptions the conclusion depends on, change one at a time, and recompute | If the number matches, the reasoning is right. Two wrong assumptions can cancel each other |
+| Check against the raw records, not the agent's own summary | Pull what the tool returned and what the log says, and read the original text; treat the summary as a lead only | When the agent says it is done, or a model judge says it passed, the check has been made |
+
 Messy versus tidy wrongness. Messy wrongness (scattered, varied, no relation to gold) looks like a capability boundary. Tidy wrongness (always k times gold, always a constant offset, always one suffix, all inside one continuous id stretch) is the fingerprint of a sick scorer or a sick gold answer: the arm was answering a different question with extreme consistency. You lay out the pattern. The human names it messy or tidy after reading the originals.
 
 Illustrative case of tidy wrongness, no numbers. The strongest arm failed a block of easy items. Every one of its wrong answers was the same constant multiple of the gold answer, with a percent sign attached, no exception. The item text had two defensible readings, an absolute difference and a relative increase. Gold took one reading; the arm took the other on every variant, and because the base quantity was identical in every variant the two readings differed by a constant factor. The math was right and the question was ambiguous. The other arm's "win" was a win at guessing the reading, not at reasoning. The harness was innocent; the bug lived in the definition of "right". A bug that zeroes an arm surfaces in an error message sooner or later. A bug that hands an arm points is caught only by the interrogation.
@@ -66,8 +73,9 @@ Budget two hours (illustrative). Output is the interrogation record in `template
 3. Question 1: dispatch `briefs/interrogation-dispatch.md` in a separate session with the raw per-item results as paths. Lay the returned patterns before the human. Do not name them messy or tidy.
 4. Question 2: count the molds from the item text. Run `scripts/effective_n.py count`. Write `n=<rows>, <k> independent units` into the body with the one-sentence assumption note. Leave the interval untouched.
 5. Question 3: spread the difference by id and by slice. Recompute with the concentrated handful removed. Report the direction, not a verdict.
-6. Build the side-by-side table in `templates/side-by-side-report.md`: `preregistered (as is) | post-hoc (labeled) | reason`. Walk every preregistered falsification condition: triggered / not triggered. Register each breakdown in the change log.
-7. Emit the ruling line with the fate of the announcement sentence as your draft reading, reasons attached, slot empty.
+6. The two further checks: list the assumptions the conclusion depends on, change one at a time, recompute, and report whether the conclusion moved; confirm that every finding above was read from raw records (tool returns, logs, raw data), not from an agent's summary.
+7. Build the side-by-side table in `templates/side-by-side-report.md`: `preregistered (as is) | post-hoc (labeled) | reason`. Walk every preregistered falsification condition: triggered / not triggered. Register each breakdown in the change log.
+8. Emit the ruling line with the fate of the announcement sentence as your draft reading, reasons attached, slot empty.
 
 ## Decision and vocabulary
 
@@ -94,12 +102,14 @@ criteria timestamp: before results | after results | none
 - [ ] Is the effective-n field the row count? Rows sharing a template, source, or batch are one unit. Count the molds and write both numbers in the body.
 - [ ] Did the interrogation change the conclusion and the report then carry only the post-interrogation numbers? Preregistered as is, post-hoc beside it, labeled, with a reason.
 - [ ] Did only the unfavourable results get interrogated? Same checklist in both directions; the asymmetry, if any, goes into limitations.
+- [ ] Did the number match and nobody changed an assumption? A match is not a control. Change one at a time and recompute.
+- [ ] Did any finding rest on an agent's summary or a judge's pass? A summary is a lead. Pull the raw records and read them.
 - [ ] Did you fill the ruling slot, or pick one of two readings the design cannot separate? Draft value with reasons, slot empty, both readings reported.
 
 ## Templates and briefs
 
 - `templates/surprise-result-red-flags.md`: the ten flags with first moves; scan first.
-- `templates/result-interrogation-record.md`: announcement sentence, three questions, ruling signed by a human; machine check `scripts/effective_n.py`.
+- `templates/result-interrogation-record.md`: announcement sentence, three questions, the two further checks, ruling signed by a human; machine check `scripts/effective_n.py`.
 - `templates/side-by-side-report.md`: preregistered as is, post-hoc labeled, criteria reconciliation, known statistical weaknesses.
 - `briefs/interrogation-dispatch.md`: the juror payload for question 1, factual organization only, leak-checked before dispatch.
 - `scripts/effective_n.py`: `count` for independent units; `compare --cluster` for naive versus clustered intervals with a closed verdict.

@@ -57,10 +57,13 @@ Four columns, in this order. Nothing outside the brief exists for the executor.
           required reading and which file wins in a conflict; key terms and basis; conclusions already overturned. ☐ Context pack confirmed current.
 [BOUNDARIES] No inventing facts, citations, or numbers; anything uncertain marked "to verify".
           What not to touch (claim strength wording, for one). Missing information: come back with a list.
+          For every prohibition: how it is checked, and who checks.
 [ACCEPTANCE CRITERIA] Checks a third party can run. Rework conditions: any one sends it back.
 ```
 
 The stranger-executor test (rule): an executor who has never met you and cannot ask you questions can start work from this brief alone, and knows what counts as delivered. Fail it, fix the brief before dispatch. For a verification task the brief gives only the claim and leaks no expected answer: use a file from `briefs/` and run `python scripts/leak_check.py brief` first. Fill `answers when wrong:` with a name before dispatch.
+
+Every prohibition in a brief needs a way to check it and a person who checks, or it is only a sentence (rule). A brief can pass the stranger-executor test and still leave this out: in the book's loop case the prohibitions were written down, no check looked at what changed in the edited file, one edit changed a frozen definition, and the checker saw it, made a note, and let it pass. The prohibition that held rested on the executor being unable to reach the data, not on a reminder. Prefer that kind; for the rest, name the check (a diff after every round, a search for copied material) and the person who runs it. For a loop dispatched to an agent, see `references/experiment-loop.md`.
 
 Bad brief (illustrative): "Look into whether method X beats the baseline, focus on the latest progress, and write me a solid summary, not too long." "Look into" defines no deliverable; "latest" has no time basis; "solid" and "not too long" cannot be accepted against; zero context, zero boundaries, and no list will catch an invented citation. Good brief (illustrative):
 
@@ -79,16 +82,15 @@ Bad brief (illustrative): "Look into whether method X beats the baseline, focus 
 
 1. Pick one process step: the one where AI is deepest in and the cost of error is moderate.
 2. Write the trigger as an objective event, precise down to the action. Send back intention triggers ("plan to", "try to").
-3. Fill the three process questions card for that step. Nouns and numbers count; adjectives do not.
+3. Fill the three process questions card for that step. The card has only three lines, each answered in one sentence. Nouns and numbers count; adjectives do not.
 
 ```
-Question one, criteria. Where does this output go (own desk / team / decision chain or public)? Layer L__.
-  What counts as passing (a third-party check). What counts as losing (locked before start; no answer, no start).
-Question two, delegation. Level for this step (tool / assistant / collaborator / autonomous local).
-  Who drafts / who reviews / who decides / who answers when it's wrong (a person's name, or drop a level).
-Question three, verification. Most likely error class (from the census) and its signature in this project.
-  Which layer it passes before it leaves, and which independent channel runs it.
+Question one, criteria. Where does this output go, and what counts as losing?
+Question two, delegation. What level of the ladder is AI on for this step, and who answers when it's wrong?
+Question three, verification. Which class is it most likely to break in, and which layer does it pass before it leaves?
 ```
+
+"What counts as losing" is locked before start; no answer, no start. "Who answers when it's wrong" is a person's name, or drop a level. The passing standard, who drafts and who reviews, the signature, and the channel sit in an optional area below the card, filled only when a question cannot be answered in one sentence.
 
 4. Install the card on the path: first line of the conversation template, first column of the brief template, head of the document template. Edit the files; do not post a note.
 5. Put the retrospective on the calendar at day 14 (illustrative). Count two numbers: how many times the three questions were answered, and what got caught. Nothing caught means either the checklist is worded too loosely (reword) or the step was low risk (pick a more painful step); lay out both, the human picks. The acceptance signal is behavioral: skipping the three questions feels awkward.
@@ -121,6 +123,7 @@ Sentinel on every brief and every card: `answers when wrong: NOBODY | <person's 
 - [ ] Did you label a step "judgment" without being able to say what counts as wrong for it? Transcription not yet thought through. Re-sort.
 - [ ] Did you estimate time shares from impression? Self-perception is not evidence. Read the calendar.
 - [ ] Does the brief fail the stranger-executor test, carry a criterion like "write it better", or ship with an unconfirmed context pack? Fix the brief; replace the criterion with a third-party check; expect rework and book it to yourself.
+- [ ] Does any prohibition in the brief lack a way to check it and a person who checks? It is only a sentence. Name both before dispatch.
 - [ ] Is the trigger an intention, or is the card on the wall? Rewrite the trigger as an event; move the card onto the path.
 - [ ] Has a checklist line gone three months with no catch? Delete or rewrite it.
 - [ ] Is the user a beginner, and did you write the summary for them? Quiz instead. Keep one transcription step by hand.
@@ -128,4 +131,4 @@ Sentinel on every brief and every card: `answers when wrong: NOBODY | <person's 
 ## Templates and briefs
 
 - `templates/dispatch-brief.md`: the four-column brief with the stranger-executor test and a generic good example.
-- `templates/three-process-questions.md`: the card, one per process step, with the retirement cadence attached.
+- `templates/three-process-questions.md`: the three-line card, one per process step, with the optional area and the retirement cadence attached.

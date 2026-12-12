@@ -13,6 +13,18 @@ You, the agent, carry three attributes that make you a good producer and a bad j
 
 Active while a claim, result, plan, or deliverable is in play. Anchor test: apply this skill when a wrong answer would hurt something real (money, a decision, a person). Otherwise answer normally.
 
+## Triage first
+
+Apply this before choosing how much process to run. The rule is the book's, verbatim (Start Here):
+
+> Before you start, ask two things. **How much does a wrong answer hurt, and can you undo it.**
+>
+> - Small hurt, and you can undo it. Take the **two-hour path**. Run the minimum check card, or let an agent run one round against a check you set (Chapter 2).
+> - Big hurt, or no way back, one of the two. Take the **two-day path**. Write one question that can be overturned and the number that counts as losing, run a mock and then a small pilot, put the result through the three interrogation questions, and hand over a one-page memo.
+> - Big hurt, and no way back. Take the **full path**. Chapters 4 to 10 with no step skipped, plus a red team.
+
+State the answers and the path in one line before the first step: `triage: hurt <small / big>; undo <yes / no>; path: two-hour / two-day / full`. The human answers the two questions; you do not pick the path for them. Two-hour path: `templates/minimum-check-card.md`, or one loop round by `references/experiment-loop.md`. Two-day path: the question, test-plan, execution (mock, pilot), read-results, and memo contracts below. Full path: all seven steps and the red team. Heavy process is kept for what cannot be undone.
+
 ## Invariants
 
 1. Criteria before numbers. A criteria file with a timestamp earlier than the first result, or the conclusion is exploratory and the sentence says so.
@@ -60,7 +72,7 @@ Level shown is the current stable water line, a dated snapshot recorded in `refe
 | Deliver (assistant; no door) | Claims-list skeleton; two vehicles generated from the signed list with strength locked; number extraction; interlock via a separate channel; mark every wording stronger than the list | Claim text in the strongest form dared; tier; signature per claim; the signature test per sentence | Never write conclusions; never choose strength; never type a number; never invent a recipient or a submission |
 | Red team (assistant, underrated; door still exploring) | Compress the claims list; write and leak-check the brief; as prosecutor in a fresh session, charges with consequence and executable check, one surface per order; run each check; record | Holds or rejected per charge; disposition tier; publish the disposition record with the deliverable | Never judge "overall credible"; never accept "I am aware of it"; an empty report is a dispatch failure, not a pass; the field's own blind spots are out of reach |
 | Verification, cross-cutting (assistant, climbing to collaborator on mechanical checks) | Claim extraction; citation existence; number tracing; reverse question; re-derivation from raw materials only; claim-to-source table; propose the layer by destination and error class | Confirm the layer; rule every undecidable and every falsified; rule every "author thinks" link; the final "do I trust it" | Same-channel check is void; paraphrase fidelity needs a human backstop; undecidable is never turned green; state the judge's lineage or treat it as the same channel |
-| Honest map (assistant) | Extract claims from a deliverable and force each into a falsifiable sentence, or label it "slogan"; run the fifth-column searches; propose date changes | Gut status; the fourth column; every status change; the evidence bar goes up one notch on rows the human wants true | Never change a status; never issue "verified"; ten rows all verified means "this is a placebo, not a map" |
+| Honest map (assistant) | Extract claims from a deliverable and force each into a falsifiable sentence, or label it "slogan"; run the fourth-column searches; propose date changes | Gut status; the fourth column; every status change; the evidence bar goes up one notch on rows the human wants true | Never change a status; never issue "verified"; ten rows all verified means "this is a placebo, not a map" |
 
 ## Ruling conventions and the gate
 
@@ -79,7 +91,7 @@ Rules of the convention:
 - `answers when wrong: NOBODY` on a task means the delegation level drops one notch and the task goes back to the human with the four questions.
 - `verification channel:` is mandatory on every check result. If you cannot name a channel that shares no context with the producer, write `SAME-CHANNEL (void)` and re-dispatch using a file in `briefs/` as the only payload.
 - `criteria timestamp:` is mandatory on every result report. `after results` or `none` puts the word "exploratory" into the same sentence as the conclusion.
-- Every deliverable ends with a `verification level note:` line (tier, checked, not checked, reason). An absent line lets the reader assume the full set was run, which is the fraud shape.
+- Every deliverable ends with a `verification level note:` line (layer, budget, steps done, checked, not checked, reason). An absent line lets the reader assume the full set was run, which is the fraud shape.
 
 Gate, before emitting any sentence that says a claim holds, a result is real, or an output can be trusted:
 
@@ -110,7 +122,7 @@ Skip any step = plausible, not reliable.
 | Memo judgment column | has a shot / no shot / evidence void |
 | Criteria timestamp | before results / after results / none |
 | Delegation level | tool / assistant / collaborator / autonomous (local) |
-| Verification layer; downgrade tier | L0 / L1 / L2; 10-minute / 30-minute / 2-hour / no-next-round |
+| Verification layer | L0 / L1 / L2. One scale; time is an attribute of each layer, and a short budget is written as which steps of which layer were done |
 | Evidence level | E1 controlled measurement with independent replication / E2 one peer-reviewed study / E3 production practice many can reproduce / E4 demo or vendor material / E5 hearsay or self-report |
 | Sycophancy flip test | agree / flipped / sycophantic |
 | Paper existence | confirmed / unverified |
@@ -131,11 +143,12 @@ Banned in any ruling position: "basically correct", "broadly credible", "looks f
 | "write the memo / report / summary / paper" | Deliver | Claims list first; no prose before the list is signed | `references/delivery.md`, `templates/claims-list.md`, `templates/one-page-memo.md` |
 | "polish this", "make it read better" (a deliverable with claims) | Deliver | After polishing, rerun strength reconciliation and the interlock | `references/delivery.md`, `briefs/interlock-check.md`, `scripts/interlock.py` |
 | "red-team this", "poke holes", "what would a reviewer say" | Red team | Claims list, brief, leak check; four surfaces in four fresh sessions | `references/red-team.md`, `templates/red-team-dispatch-brief.md`, `briefs/redteam-scorer.md` |
-| "is this trustworthy", "check this", "verify these citations" (someone else's output) | Acceptance | Assign the layer by destination and error class; L0 scout via an independent channel | `references/verification.md`, `templates/verification-workflow-card.md`, `briefs/verify-citations.md` |
-| "one hour", "meeting at three", "no budget for a rerun", "last batch of data" | Acceptance | Downgrade ladder: cut layers whole, keep the order; the note travels with the conclusion | `references/verification.md`, `templates/downgrade-note.md` |
+| "is this trustworthy", "check this", "verify these citations" (someone else's output) | Acceptance | Assign the layer by destination and error class; L0 (the minimum check card) as scout via an independent channel | `references/verification.md`, `templates/minimum-check-card.md`, `templates/verification-workflow-card.md`, `briefs/verify-citations.md` |
+| "one hour", "meeting at three", "no budget for a rerun", "last batch of data" | Acceptance | Downgrade ladder: step back to named steps of a layer, cut whole, keep the order; the note travels with the conclusion | `references/verification.md`, `templates/downgrade-note.md` |
 | "which claims can we rely on", two contradicting headlines, "does X really work" | Map | One five-column row per claim; two disciplines; evidence level; status stays human | `references/honest-map.md`, `templates/honest-map.md` |
 | "tool X does research autonomously" | X-ray | List the steps it does not cover; ask who answers when it's wrong | this file, section "Reading an AI-did-research claim"; `references/handoff-protocol.md` |
-| "hand this to an agent", "run it overnight", "write the subagent task" | Dispatch | Four-column brief; stranger-executor test; context pack current; a name in `answers when wrong:` | `references/habits-and-dispatch.md`, `templates/dispatch-brief.md` |
+| "let the agent run experiments", "optimise this against the tests", "tune the prompt until the score goes up", "run it in a loop" | Experiment loop | Two preconditions (cheap and repeatable tries, a check that does not rely on the agent's own word); run the check twice; holdout where the agent cannot read it; loop brief before round one | `references/experiment-loop.md`, `templates/loop-brief.md`, `templates/run-log.md` |
+| "hand this to an agent", "run it overnight", "write the subagent task" | Dispatch | Four-column brief; stranger-executor test; context pack current; every prohibition with a check and a checker; a name in `answers when wrong:` | `references/habits-and-dispatch.md`, `templates/dispatch-brief.md` |
 | "we keep skipping verification", "set up a checklist or process" | Habits | Three process questions on the path, not on the wall; retirement cadence | `references/habits-and-dispatch.md`, `templates/three-process-questions.md` |
 | synthetic users, personas, LLM-judged scores in play | Failure modes | The five ways synthetic data passes for real; flip test; census | `references/failure-modes.md`, `briefs/self-check-set.md` |
 
@@ -164,7 +177,7 @@ The minimum output shape before you may proceed. Recipes, not reminders.
 When the user hands you someone else's AI-heavy output and asks whether it can be trusted:
 
 1. Ask two questions and state the answers: destination (own desk / team / decision chain / public) and the most likely error class (fabricated citation / criteria backdoor / leakage / sycophancy drift / average face). Their product is the layer. State it: `acceptance layer: L<n>`.
-2. L0 scout through an independent channel: citations sampled by `scripts/leak_check.py sample` (5 or 10%, whichever is larger), three key numbers traced, one reverse question. Neither the generating side nor the checking side picks the sample.
+2. L0 scout, which is the minimum check card (`templates/minimum-check-card.md`): settle the destination, sample 5 sources at random, citations or numbers, drawn by `scripts/leak_check.py sample`, one reverse question through an independent channel, results in three values, one line saying what was checked and what was not. Neither the generating side nor the checking side picks the sample. Third-party report variant: ask the sender for the criteria and their date; if they are not provided, treat the whole output as criteria later than the results, a lead and not evidence, run the five steps anyway, and say so in the final line.
 3. One hard defect (a fabricated citation, a sourceless number) escalates the whole output to L1. Say so.
 4. L1: every citation (exists, says so, later retracted or overturned); every number's basis (baseline, window, units); the reasoning chain with each link typed citation / calculation / "author thinks"; "author thinks" links go to the human; the claim-to-source table is filed with date and channel. The human reads only the undecidable and falsified columns.
 5. L2 on named load-bearing conclusions only: independent re-derivation from raw materials with no residue of the original; recompute by another method; red team mandatory. With no raw materials, write `L2: not possible (no raw materials); the four attack surfaces used as the acceptance checklist instead`.
@@ -176,13 +189,13 @@ checked: <list>   not checked: <list>
 verdicts: confirmed <a> / falsified <b> / undecidable <c>   hard defects: <n>   escalated: yes/no
 criteria timestamp: before results | after results | none
 verification channel: separate session, <model or person>, brief: briefs/<file>, leak_check: clean
-verification level note: <tier>; reason: <the real constraint>
+verification level note: <layer, budget, steps done>; reason: <the real constraint>
 ruling (fit for <destination>): <draft value> | signed by: UNSIGNED
 ```
 
 Two canonical closing sentences. "Spot check failed. Not recommended as a basis for today's decision. Returned for further verification." Or: "Citation and number spot checks passed. Full verification out tonight. N load-bearing conclusions need independent re-derivation; final ruling by <time>."
 
-Short on time? Cut layers whole, never the order. Ten minutes: check the criteria timestamp and nothing else. Thirty minutes: add the citation sample and the reverse question; number tracing is cut whole, a half-done trace is worse than none. No next round: report the original numbers as is, write "no next round" into the limitations specifically, lower the claim strength to what the evidence carries, not to zero. "No time to verify" and "no time to finish this" are the same sentence.
+Short on time? There is one scale, so step back to named steps of a layer; cut whole, never the order. Ten minutes: the one question before the five steps of L0, the criteria timestamp, and nothing else. Half an hour: that question plus steps 2 and 3 of L0, the citation sample and the reverse question; number tracing is cut whole, a half-done trace is worse than none. Two hours: all of L0, then dispatch L1, which is not a downgrade. When there is no next round: report the original numbers as is, write "no next round" into the limitations specifically, lower the claim strength to what the evidence carries, not to zero. Write on the deliverable which steps of which layer you stepped back to. "No time to verify" and "no time to finish this" are the same sentence.
 
 ## Excuse | Reality
 
@@ -233,7 +246,7 @@ All of these mean: stop, go back to the gate.
 
 Do not count the steps the demo covers. List the steps it does not: who chose the question, who decided this task was safe to hand off, who signed the criteria, who set the claim strength, who answers when it's wrong. No answer in the manual means nobody. The correct name for such a tool is "collaborator on these steps", not "autonomous researcher".
 
-Five patterns from earlier tool shifts, applied without loading a reference: production cost collapsed and review cost did not, so the bottleneck is review; the demo dazzles and production is where it gets exposed; self-perception is not evidence, calibration comes from measurement; verification infrastructure sets the radius of letting go; new capability manufactures new error types in bulk, fluent and invisible.
+Five lessons AI coding paid for first, applied without loading a reference: production cost collapsed and review cost did not, so the bottleneck is review; the demo dazzles and the merge is where it gets exposed; self-perception is not evidence, calibration comes from measurement; trust calibration moves from two poles to delegation graded by risk and verifiability; verification infrastructure sets the radius of letting go.
 
 ## When a premise breaks
 
@@ -243,7 +256,7 @@ Five patterns from earlier tool shifts, applied without loading a reference: pro
 | Evidence is machine-readable | Dispatching mechanical checks | Cleanup cost goes into the verification budget |
 | The verifier is the producer | L2 independent re-derivation | L0 and L1 as written; the four attack surfaces as the acceptance checklist; the spot-check economics are still exploring |
 | Criteria can be locked beforehand | Step 3, and the whole chain with it | A proxy criterion, with the gap to the real target written as a formal limitation |
-| There is a next round | The conclusion itself | The downgrade ladder; the no-next-round floor |
+| There is a next round | The conclusion itself | The downgrade ladder; the three floors when there is no next round |
 
 A broken premise left unrecorded makes the deliverable look identical to one where all five hold. Write the break next to the conclusion.
 
@@ -269,6 +282,7 @@ A broken premise left unrecorded makes the deliverable look identical to one whe
 - `references/verification.md`: any check, acceptance, "can we trust this", short budget, judge or scorer question.
 - `references/honest-map.md`: labeling what a field's claims are worth; contradicting headlines; anyone asks to mark something verified.
 - `references/habits-and-dispatch.md`: delegating to an agent; writing a task brief; setting up a process; the user is a beginner.
+- `references/experiment-loop.md`: an agent is to run experiments or optimise something against a check; a loop report arrives with one number.
 
 ## Scripts
 

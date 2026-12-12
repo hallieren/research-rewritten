@@ -1,5 +1,5 @@
 **Load this reference when:** you must label what a field's claims are worth, two headlines contradict each other, or anyone asks to mark something verified.
-Source: chapter 13 (docs/chapters/ch13.md, docs/appendices/ch13-templates.md; the two disciplines from docs/chapters/ch02.md)
+Source: chapter 13 (docs/chapters/ch13.md, docs/appendices/ch13-templates.md; the book's full fourteen-row map on the living page docs/honest-map.md)
 
 ## Contents
 
@@ -14,12 +14,12 @@ Source: chapter 13 (docs/chapters/ch13.md, docs/appendices/ch13-templates.md; th
 
 ## Rules
 
-Change the unit before answering. A headline's unit is the event; a judgment's unit is the claim. "Which headline is true" cannot be answered; "which row does this move" can. One row per claim, five columns, and each column has a rule.
+Change the unit before answering. A headline's unit is the event; a judgment's unit is the claim. "Which headline is true" cannot be answered; "which row does this move" can. One row per claim, five columns not counting the row number, and each column has a rule. "The fourth column" always means "what evidence would change its status".
 
 | Column | Rule |
 |---|---|
 | Claim | One sentence that can die. Rewrite "X has a lot of promise" as "X beats [baseline] on [setting]". Carry the qualifiers; they are part of the claim. A sentence that will not go into falsifiable form is a slogan and gets no row |
-| Current status | verified / still exploring (evidence accumulating or nobody knows) / falsified. When unsure, still exploring, then mark the grade. "Basically verified" is banned |
+| Current status | Three statuses: verified / still exploring (evidence accumulating or nobody knows) / falsified. When unsure, still exploring, then mark the grade. A status word may carry a parenthesis stating the direction of the evidence or the scope of the claim, such as "verified (as a phenomenon)"; the parenthesis does not change the status. "Basically verified" is banned |
 | Key evidence | Identifiable items only: papers, controlled measurements, practice many users can reproduce. "Industry consensus" and "everyone says so" are not accepted |
 | What evidence would change its status | Written as a search instruction, both the upgrade condition and the downgrade condition: "on seeing X, change to Y". The most valuable column: it forces you to write down how the status dies at the moment you write it |
 | Last review date | Changes on every review, even when the status did not move |
@@ -27,7 +27,8 @@ Change the unit before answering. A headline's unit is the event; a judgment's u
 Status definitions:
 
 - Verified requires all three at once: production-grade evidence (not a demo, not a case write-up); independent sources ≥ 2, or you reproduce it with your own hands; a written falsification shape (the fourth column is not empty). Missing any one: still exploring.
-- Still exploring is the default when neither end is reachable. Two grades: evidence accumulating (the direction shows, the volume does not) and nobody knows (not even a direction). Daring to write "nobody knows" is what separates a map from a headline.
+- Still exploring is the default when neither end is reachable. Two grades: evidence accumulating (the direction shows, the volume does not) and nobody knows (not even a direction). Daring to write "nobody knows" is what separates a map from a headline. A still exploring with no grade is reviewed on the evidence accumulating cadence.
+- Split statuses. When a claim gets different verdicts on different scopes, mark them separately, such as "falsified (coding side); still exploring on the research side".
 - Falsified requires either one: a criterion written down in advance was triggered, or a reproducible counterexample punched through the claim as stated. Punching through the unconditional form is not punching through the weakened form. Give the surviving weak form a row of its own. Falsified rows stay, with date and evidence; tombstones are part of a map's credit.
 
 Two disciplines screen the evidence before anything else (rule):
@@ -49,9 +50,9 @@ The highest-level evidence in a row decides its status (rule). A row whose evide
 
 The most dangerous row is the one you want to be true. For any row where "this row holding is good for me", the required evidence level goes up one notch (rule).
 
-Status changes pass through a human (rule). You run the fifth column's searches and propose date changes. You never change a status and never issue "verified". A map maintained automatically has every row fluent, complete, and confident, and never volunteers which block it missed.
+Status changes pass through a human (rule). You run the fourth column's searches and propose date changes. You never change a status and never issue "verified". A map maintained automatically has every row fluent, complete, and confident, and never volunteers which block it missed.
 
-Copy structure, not status. A status is a reading of the evidence at one point in time through one pair of eyes. From anyone else's map, this one included, take the five columns and re-derive or spot-check the status yourself.
+Copy structure, not status. A status is a reading of the evidence at one point in time through one pair of eyes. From anyone else's map, this one included, take the five columns and re-derive or spot-check the status yourself. The book's own fourteen rows live on a living page that moves at every review; the chapter keeps the method and three example rows, so read a row's status there with its review date, never from memory.
 
 One illustrative row pair (illustrative):
 
@@ -83,7 +84,7 @@ Ten rows all verified is a placebo, not a map (rule). Go back to step 1 and add 
 
 ## Procedure: review
 
-Review equals running the fifth column, row by row. It does not require rereading the literature. The fourth column is a ready-made search instruction; check whether that kind of evidence has shown up.
+Review equals running the fourth column, row by row. It does not require rereading the literature. The fourth column is a ready-made search instruction; check whether that kind of evidence has shown up.
 
 Three legal moves after checking, and no fourth: change the status (the evidence arrived); change the evidence (a harder source replaced it); change the date (checked, nothing moved). Even when only the date changes, it must change (rule). A map whose review dates do not move is a dead map, and a dead map is more dangerous than no map, because it still wears the skin of a map. Log one line per review: date, which rows moved, why. You run the searches; the human moves the status.
 

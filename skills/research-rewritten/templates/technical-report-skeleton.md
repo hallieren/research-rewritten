@@ -28,7 +28,7 @@ Abstract (six sentences)
 
 Every number quoted from the results file, pointer kept after it (rule: no number typed by hand)
 Wordings stronger than the claims list, marked for the human: ____________
-verification level note: <tier>; checked: <list>; not checked: <list>; reason: <the real constraint>
+verification level note: <layer, budget, steps done>; checked: <list>; not checked: <list>; reason: <the real constraint>
 Signature test run sentence by sentence: ____________ (must be a human)
 ```
 

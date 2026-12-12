@@ -20,6 +20,7 @@ Not allowed: inventing facts, citations, numbers; anything uncertain is marked "
 Do not touch (outside the executor's remit, e.g. the wording of claim strength): ____________
 When information is missing: come back with a list of "facts I need"; no filling in from imagination
 Explicitly out of scope: ____________
+For every prohibition above: how it is checked ____________   who checks ____________
 
 [ACCEPTANCE CRITERIA]
 Executable checks a third party can run: 1 ________  2 ________  3 ________
@@ -46,6 +47,7 @@ Rework: a claim with no source, or any citation that cannot be found.
 - [ ] "Look into", "latest", "solid", "not too long" in the task line? None can be accepted against. Name the deliverable, the time basis, and the length.
 - [ ] Context pack not checked as current? Passages come back for redoing. Refresh it before dispatch.
 - [ ] An acceptance criterion of the "write it better" kind? A third party cannot run it. Replace with an executable check.
+- [ ] A prohibition with no way to check it and no person who checks? It is only a sentence. Name the check and the checker.
 - [ ] Boundaries missing the "come back with a list" line? That is the cheapest gate against hallucination. Add it.
 - [ ] `answers when wrong: NOBODY`? Drop one delegation level and hand it back to the human with the four questions.
 

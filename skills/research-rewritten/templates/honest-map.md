@@ -1,6 +1,6 @@
 # Honest map
 
-**How to use.** Start from the claims you cited or took as true in your most recent deliverable, ten rows at most (illustrative). Fill the claim and your gut status first, then the fourth column; a row whose fourth column cannot be filled drops to still exploring (nobody knows). Two disciplines before everything (rule): a demo is not production evidence, it only triggers an investigation; self-report is not measurement, it does not enter the evidence column. A row's status is decided by its highest evidence level; E4 or E5 alone drops the row to still exploring. The model runs the fifth column's searches and proposes date changes; every status change passes through a human; ten rows all verified is a placebo, not a map.
+**How to use.** Start from the claims you cited or took as true in your most recent deliverable, ten rows at most (illustrative). Fill the claim and your gut status first, then the fourth column ("what evidence would change it"; the row number is not counted); a row whose fourth column cannot be filled drops to still exploring (nobody knows). Two disciplines before everything (rule): a demo is not production evidence, it only triggers an investigation; self-report is not measurement, it does not enter the evidence column. A row's status is decided by its highest evidence level; E4 or E5 alone drops the row to still exploring. The model runs the fourth column's searches and proposes date changes; every status change passes through a human; ten rows all verified is a placebo, not a map.
 
 ```text
 STATUS: DRAFT, not for the decision chain
@@ -14,6 +14,7 @@ STATUS: DRAFT, not for the decision chain
 Status rules (rule)
 verified, all three at once: production-grade evidence (not a demo or case write-up); independent sources ≥ 2, or reproduced by your own hands; the fourth column is not empty. Missing any one → still exploring.
 still exploring: the default when neither end is reachable; grade it evidence accumulating (direction shows, volume does not) or nobody knows (not even a direction).
+Three statuses only. A status word may carry a parenthesis for the direction of the evidence or the scope of the claim, such as "verified (as a phenomenon)"; the parenthesis does not change the status. Different verdicts on different scopes are marked separately.
 falsified, either one: a criterion written in advance was triggered; a reproducible counterexample punched through the claim as stated. Punching through the unconditional form does not punch through the weak form; the surviving weak form gets its own row. Falsified rows stay, with date and evidence; tombstones are part of the map's credit.
 
 | Level | Form of evidence | What it can support |

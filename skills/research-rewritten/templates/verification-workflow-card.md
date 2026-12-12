@@ -1,10 +1,10 @@
 # Verification workflow card
 
-**How to use.** Assign the layer by destination and the most likely error class, never by how reliable the output looks; state it as `acceptance layer: L<n>`. Run the layer's checklist through independent channels only; a check in the generating session is void (rule). Neither the generating side nor the checking side picks the sample; `scripts/leak_check.py sample` does. The human reads two columns only, undecidable and falsified; undecidable is not pass and nothing turns green quietly (rule). Short on time, go to templates/downgrade-note.md: cut layers whole, keep the order.
+**How to use.** Assign the layer by destination and the most likely error class, never by how reliable the output looks; state it as `acceptance layer: L<n>`. Run the layer's checklist through independent channels only; a check in the generating session is void (rule). Neither the generating side nor the checking side picks the sample; `scripts/leak_check.py sample` does. The human reads two columns only, undecidable and falsified; undecidable is not pass and nothing turns green quietly (rule). There is one scale only, L0 / L1 / L2, and time is a property of each layer. Short on time, go to templates/downgrade-note.md and write which steps of which layer you stepped back to: cut whole, keep the order.
 
 | Layer | Trigger | Scope | Time (illustrative) | Required item |
 |---|---|---|---|---|
-| L0 spot check | The output stays on your desk | A sample | 15 to 30 minutes | A random sampling rule, locked first |
+| L0 spot check | The first pass on any output. Low-risk output (brainstorming, exploratory drafts, intermediate material) stops here | A sample | 15 to 30 minutes | A random sampling rule, locked first |
 | L1 full verification | The output enters the decision chain: money, people, or conclusions rest on it | Every citation, every number, the reasoning chain | Half a day to a day, mostly AI time | The claim-to-source table filed with date and channel |
 | L2 adversarial recompute | One conclusion being wrong triggers a hard-to-reverse action | The named load-bearing conclusions | One to several days per conclusion | Independent re-derivation plus red team |
 
@@ -14,10 +14,14 @@ Output: ____________   Date: ____________   Destination: own desk / team / decis
 Most likely error class: fabricated citation / criteria backdoor / leakage / sycophancy drift / average face
 acceptance layer: L__
 
-L0 (independent channel)
-☐ Citation sample by `python scripts/leak_check.py sample --n 5 --pct 10 --seed <s> <citation list>` (5 or 10%, whichever is larger, illustrative); each: exists? says so? → briefs/verify-citations.md
-☐ Three key numbers traced to origin or dead end (a dead end is a hard defect) → briefs/trace-numbers.md
-☐ One reverse question → briefs/reverse-question.md
+L0 (the minimum check card, templates/minimum-check-card.md; steps 2 and 3 through an independent channel)
+☐ Before the five steps, only for output that carries a verdict: criteria written before the results or after? After or none → an untested hypothesis
+☐ Third-party report, criteria file not visible: ask the sender for the criteria and their date; not provided → a lead, not evidence, and the step 5 line says so
+☐ Step 1, destination settled: stays on my desk / enters someone else's decision / load-bearing (the last two: L1 or L2 follows)
+☐ Step 2, 5 sources sampled at random, citations or numbers, by `python scripts/leak_check.py sample <source list> --n 5 --pct 0 --seed <s>` (illustrative); each: exists? says so? a number traced to origin or dead end (a dead end is a hard defect) → briefs/verify-citations.md, briefs/trace-numbers.md
+☐ Step 3, one reverse question → briefs/reverse-question.md
+☐ Step 4, three values only per claim checked: confirmed / falsified / undecidable
+☐ Step 5, one line saying what was checked and what was not
 ☐ Escalation (rule): any hard defect → the whole output goes to L1; say so
 
 L1 (every item)
@@ -43,7 +47,7 @@ checked: <list>   not checked: <list>
 verdicts: confirmed <a> / falsified <b> / undecidable <c>   hard defects: <n>   escalated: yes/no
 criteria timestamp: before results | after results | none
 verification channel: separate session, <model or person>, brief: briefs/<file>, leak_check: clean
-verification level note: <tier>; reason: <the real constraint>
+verification level note: <layer, budget, steps done>; reason: <the real constraint>
 ruling (fit for <destination>): <draft value> | signed by: UNSIGNED
 answers when wrong: NOBODY | <person's name>
 Signature: ____________ (must be a human)

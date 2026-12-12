@@ -24,7 +24,7 @@ Recommended next step (one, executable, with configuration and budget; a pilot n
 ____________________________________________
 
 Basis (one line): repo ________, preregistration ________, total cost ________
-verification level note: <tier>; checked: <list>; not checked: <list>; reason: <the real constraint>
+verification level note: <layer, budget, steps done>; checked: <list>; not checked: <list>; reason: <the real constraint>
 Signature test run sentence by sentence: ____________ (must be a human)
 ```
 
