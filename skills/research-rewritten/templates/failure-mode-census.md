@@ -2,6 +2,8 @@
 
 **How to use.** Run a thirty-minute census (illustrative) on one project. Start from the quick reference and translate each general signature into a concrete signal in this project; a copied signature equals a blank. Fill the three steps where AI is deepest in completely, the rest in short. The cross-cutting column has no blanks (rule): motivated collusion is the conclusion you are most excited about being the one you checked least, and no self-check catches it. Refill at every milestone (before plan sign-off, after first results, before delivery) and keep the old sheets.
 
+**Done when.** All seven steps have a line, the three where AI is most deeply involved are filled in full, the cross-cutting column is not blank, two steps are circled, and the closing self-test has a one-sentence answer.
+
 > The order of use is fixed. templates/failure-mode-census.md → templates/verification-budget-sheet.md → templates/verification-workflow-card.md → templates/downgrade-note.md → templates/honest-map.md.
 
 | Failure mode | Chief attribute | High-incidence step | General signature |

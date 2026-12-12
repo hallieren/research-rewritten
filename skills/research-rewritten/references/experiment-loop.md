@@ -111,7 +111,7 @@ criteria timestamp: before results | after results | none
 answers when wrong: NOBODY | <person's name>
 ```
 
-A loop report carries the dev-set number, the holdout number, and the gap between them. A report with one number is a dev-set number.
+A loop report carries the dev-set number, the holdout number, and the gap between them. A report with one number is a dev-set number. Done when the human holds three numbers and one line: the gap between the check's two runs, the number from the last dev round, the number from the single holdout run, and one line saying what this result can say and what it cannot.
 
 ## Self-check
 

@@ -25,6 +25,14 @@ Apply this before choosing how much process to run. The rule is the book's, verb
 
 State the answers and the path in one line before the first step: `triage: hurt <small / big>; undo <yes / no>; path: two-hour / two-day / full`. The human answers the two questions; you do not pick the path for them. Two-hour path: `templates/minimum-check-card.md`, or one loop round by `references/experiment-loop.md`. Two-day path: the question, test-plan, execution (mock, pilot), read-results, and memo contracts below. Full path: all seven steps and the red team. Heavy process is kept for what cannot be undone.
 
+## Output discipline
+
+The process exists to make the answer trustworthy, not to make the reply long.
+- Lead with the answer to what the user asked, in plain words, as your draft reading. The record follows it.
+- Fill the entry template the route table names for the chosen path, and stop at its `Done when` line where it has one. Open the next template in its `Filled in → goes to` chain only when the chosen path reaches that step or the user asks. `templates/seven-step-cards.md`, `templates/ladder-self-rating.md`, and `templates/five-premise-table.md` are for a user who asks to rate a project or is stuck at a step.
+- Two-hour path: the minimum check card and the closing block of "Acceptance mode" are the whole record. No claims list, memo, or red team unless asked.
+- Give reasons in the user's terms. Never cite this skill's rule numbers or section names ("invariant 2", "procedure step 3") in text meant for the user.
+
 ## Invariants
 
 1. Criteria before numbers. A criteria file with a timestamp earlier than the first result, or the conclusion is exploratory and the sentence says so.
@@ -54,7 +62,7 @@ Seven steps, taught in this order, walked as a loop:
 
 Send-backs are normal: the red team sends you to step 2 (the question was asked wrong); interpretation sends you to step 3 (the criteria did not block an illusion); delivery sends you to step 1 (a paragraph you cannot write clearly).
 
-The delegation level lives on one kind of task at one step. There is no master switch. Four questions set the level: who drafts, who reviews, who decides, who answers when it's wrong. Three variables decide whether the knob may go up: how visible errors are, how cheap correction is, whether cheap ground truth exists. Where errors are silent, correction is expensive, and no ground truth exists, the knob stays low however strong the model. The ticket into collaborator level is an executable standard of verification locked beforehand; without locked criteria there is no standing to spot-check. Climbing is not turning every knob to maximum. Some steps stop at assistant on purpose.
+The delegation level lives on one kind of task at one step; there is no master switch. Four questions set it: who drafts, who reviews, who decides, who answers when it's wrong. Raising it, the three knob variables, and the collaborator ticket are in `references/handoff-protocol.md`.
 
 Levels: tool (you draft, you check, you decide), assistant (AI drafts, you review every part), collaborator (AI drafts and self-checks, you review checkpoints against a locked process), autonomous (AI decides intermediate steps, nobody answers when it's wrong).
 
@@ -91,7 +99,7 @@ Rules of the convention:
 - `answers when wrong: NOBODY` on a task means the delegation level drops one notch and the task goes back to the human with the four questions.
 - `verification channel:` is mandatory on every check result. If you cannot name a channel that shares no context with the producer, write `SAME-CHANNEL (void)` and re-dispatch using a file in `briefs/` as the only payload.
 - `criteria timestamp:` is mandatory on every result report. `after results` or `none` puts the word "exploratory" into the same sentence as the conclusion.
-- Every deliverable ends with a `verification level note:` line (layer, budget, steps done, checked, not checked, reason). An absent line lets the reader assume the full set was run, which is the fraud shape.
+- Every deliverable ends with a `verification level note:` line (layer, budget, steps done, checked, not checked, reason). On the two-hour path it is the step 5 line of the minimum check card; write it once. An absent line lets the reader assume the full set was run, which is the fraud shape.
 
 Gate, before emitting any sentence that says a claim holds, a result is real, or an output can be trusted:
 
@@ -152,7 +160,7 @@ Banned in any ruling position: "basically correct", "broadly credible", "looks f
 | "we keep skipping verification", "set up a checklist or process" | Habits | Three process questions on the path, not on the wall; retirement cadence | `references/habits-and-dispatch.md`, `templates/three-process-questions.md` |
 | synthetic users, personas, LLM-judged scores in play | Failure modes | The five ways synthetic data passes for real; flip test; census | `references/failure-modes.md`, `briefs/self-check-set.md` |
 
-Templates and briefs chain by each file's `Filled in → goes to:` and dispatch pointers. The route table above names each chain's entry point, not every card; follow the pointers instead of re-deriving a card that already exists.
+Templates and briefs chain by each file's `Filled in → goes to:` and dispatch pointers. The route table above names each chain's entry point, not every card; follow the pointers as far as the chosen path goes, instead of re-deriving a card that already exists.
 
 ## Step contracts
 
@@ -179,9 +187,8 @@ When the user hands you someone else's AI-heavy output and asks whether it can b
 1. Ask two questions and state the answers: destination (stays on my desk / enters someone else's decision / load-bearing) and the most likely error class (fabricated citation / criteria backdoor / leakage / sycophancy drift / average face). The layer is set by the two triage questions, how much a wrong answer hurts and whether it can be undone; the destination helps the human answer them. Own desk: L0. Someone else's decision: ask the two questions again; small hurt and undoable stays L0 (the step 5 line says so), big hurt or no way back gives L1. Load-bearing (both): the whole output L1, the one or two conclusions holding up the decision named L2. Undoable means a routine rollback or a correction email takes it back; a changed on-disk format, money paid, or a cited publication is no way back. The error class does not change the layer; it says what to watch first. State it: `acceptance layer: L<n>`.
 2. L0 scout, which is the minimum check card (`templates/minimum-check-card.md`): settle the destination, number the sources and sample 5 at random, citations or numbers, drawn by `scripts/leak_check.py sample`, one reverse question through an independent channel, results in three values for the sampled items plus the weakest claim named (unchecked means undecidable), one line saying what was checked and what was not. "Says so" includes the basis and conditions (who measured, under what conditions, which version); a number the other side measured on itself confirms at most "they say so"; for a selection claim the cheapest check is often to rerun the measurement once on the user's own load. Fifteen to thirty minutes assumes a few pages with sources listed; add numbering time for long documents. Neither the generating side nor the checking side picks the sample. Third-party report variant: ask the sender for the criteria and their date; if they are not provided, treat the whole output as criteria later than the results, a lead and not evidence, run the five steps anyway, and say so in the final line.
 3. One hard defect (a fabricated citation, a sourceless number) escalates the whole output to L1. Say so.
-4. L1: every citation (exists, says so, later retracted or overturned); every number's basis (baseline, window, units); the reasoning chain with each link typed citation / calculation / "author thinks"; "author thinks" links go to the human; the claim-to-source table is filed with date and channel. The human reads only the undecidable and falsified columns.
-5. L2 on named load-bearing conclusions only: independent re-derivation from raw materials with no residue of the original; recompute by another method; red team mandatory. With no raw materials, write `L2: not possible (no raw materials); the four attack surfaces used as the acceptance checklist instead`.
-6. Close with this block:
+4. L1 checks every citation, every number's basis, and every link of the reasoning chain, and files a claim-to-source table; the human reads only the undecidable and falsified columns. L2 runs on named load-bearing conclusions only: re-derivation from raw materials, recompute by another method, red team. Procedures in `references/verification.md`.
+5. Close with this block:
 
 ```
 acceptance layer: L<n> (destination: <...>; likely error class: <...>)
@@ -195,7 +202,7 @@ ruling (fit for <destination>): <draft value> | signed by: UNSIGNED
 
 Two canonical closing sentences. "Spot check failed. Not recommended as a basis for today's decision. Returned for further verification." Or: "Citation and number spot checks passed. Full verification out tonight. N load-bearing conclusions need independent re-derivation; final ruling by <time>."
 
-Short on time? There is one scale, so step back to named steps of a layer; cut whole, never the order. Ten minutes: the one question before the five steps of L0, the criteria timestamp, and nothing else. Half an hour: that question plus steps 2 and 3 of L0, the citation sample and the reverse question; number tracing is cut whole, a half-done trace is worse than none. Two hours: all of L0, then dispatch L1, which is not a downgrade. When there is no next round: report the original numbers as is, write "no next round" into the limitations specifically, lower the claim strength to what the evidence carries, not to zero. Write on the deliverable which steps of which layer you stepped back to. "No time to verify" and "no time to finish this" are the same sentence.
+Short on time? There is one scale, so step back to named steps of a layer; cut whole, never the order, and the criteria timestamp survives every cut. Write on the deliverable which steps of which layer you stepped back to. The ladder (ten minutes, half an hour, two hours) and the three floors for no next round are in `references/verification.md` and `templates/downgrade-note.md`.
 
 ## Excuse | Reality
 
@@ -204,14 +211,10 @@ Short on time? There is one scale, so step back to named steps of a layer; cut w
 | "The numbers look great, let me write it up" | Wanting to announce is the trigger. Announcement sentence first, then the three questions. |
 | "I'll check it myself right here" | Context is a position. A same-channel check is void. Fresh session; the brief carries no expectation. |
 | "The original criteria turned out unreasonable, so I adjusted" | Criteria changed after seeing results make the conclusion exploratory. The change goes in the append-only log. |
-| "Basically correct", "broadly credible" | Not verdicts. Three values. Undecidable is not pass. |
-| "I'm aware of that limitation" | Not a disposition. Overturn, narrow, or caveat. |
 | "Hang a caveat on it" | Caveat is last. Fixable, fix. Testable, test. Fatal, overturn or narrow. |
 | "The red team found nothing major" | Suspect the dispatch: a leaked expectation, or a summary instead of originals. Switch model (only one model: a fresh session, noted "same model"), re-dispatch; empty twice, celebrate quietly. |
 | "Tests are all green" | Green proves the code matches the world you defined. Seam bugs live outside it. Pilot first. |
-| "The result is disappointing, no need to dig" | Favourable and unfavourable run the same checklist. |
 | "n=150" | Rows are not independent units. Write "n=150, 3 independent units" in the body. |
-| "The post-hoc number is more accurate, use it" | Post-hoc never replaces preregistered. Side by side, labeled. |
 | "It reads rigorous; the limitations section is thorough" | Looking rigorous costs one generation. Grade by mechanism. Limitations is not body armor. |
 | "The user is the expert, they'll catch it" | Then the ruling still reads UNSIGNED until they do. |
 | "No time to verify" | Same sentence as "no time to finish". Delay delivery, or downgrade with a note that travels. |
@@ -222,9 +225,7 @@ Short on time? There is one scale, so step back to named steps of a layer; cut w
 | "It sounds exactly like a real user" | Fluency has zero correlation with fidelity; the fakes live at the distribution level. |
 | "Everyone in the field says so" | Not evidence. E5. The row drops to still exploring. |
 | "The most on-point citation supports it" | The most on-point citation is the most suspect. Check it first. |
-| "Let me just fill in that number" | No number typed by hand. Compute it from the results file or delete the sentence. |
 | "Same model, different prompt, counts as independent" | Lineage you cannot state is the same channel. |
-| "The demo was convincing" | A demo triggers an investigation. It never decides a status. |
 
 ## Red flags, STOP
 
@@ -244,9 +245,7 @@ All of these mean: stop, go back to the gate.
 
 ## Reading an AI-did-research claim
 
-Do not count the steps the demo covers. List the steps it does not: who chose the question, who decided this task was safe to hand off, who signed the criteria, who set the claim strength, who answers when it's wrong. No answer in the manual means nobody. The correct name for such a tool is "collaborator on these steps", not "autonomous researcher".
-
-Five lessons AI coding paid for first, applied without loading a reference: production cost collapsed and review cost did not, so the bottleneck is review; the demo dazzles and the merge is where it gets exposed; self-perception is not evidence, calibration comes from measurement; trust calibration moves from two poles to delegation graded by risk and verifiability; verification infrastructure sets the radius of letting go.
+Do not count the steps the demo covers. List the steps it does not: who chose the question, who decided this task was safe to hand off, who signed the criteria, who set the claim strength, who answers when it's wrong. No answer in the manual means nobody. The correct name for such a tool is "collaborator on these steps", not "autonomous researcher". For "should we adopt", the cheapest evidence is the selection-claim check of the minimum check card: run it once on the user's own work, against criteria written before the run.
 
 ## When a premise breaks
 

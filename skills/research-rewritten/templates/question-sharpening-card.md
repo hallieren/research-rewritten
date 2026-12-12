@@ -2,6 +2,8 @@
 
 **How to use.** One card per complete run of the five prompts in briefs/diverge-candidates.md. The three-test scores (0/1/2) are yours; the model only attacks. Testable at 0 is a veto (rule). Write the falsifiable sentence yourself; ask for three versions only when stuck. Budget one hour (illustrative); well over means sharpening is putting off starting. Sign when filled, then pin it to the first page of templates/test-plan.md.
 
+**Done when.** The second line of the falsifiable sentence names an observation that counts as losing, the "yes" and "no" actions in the action rehearsal differ, and the resource check ticks one of the first two boxes. If no candidate clears the five steps, ticking one box on the "If not walkable" line also counts as done.
+
 ```text
 STATUS: DRAFT, not for the decision chain
 ====================== Question-sharpening card ======================

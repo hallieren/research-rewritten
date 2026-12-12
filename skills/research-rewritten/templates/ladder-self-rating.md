@@ -2,6 +2,8 @@
 
 **How to use.** Score one real project in hand, not yourself and not your tools. Fill two cells per step: the current level (how the step is done right now) and the target level. Higher is not better for the target; some steps stop at assistant on purpose. Rule on the level with the four questions in the quick reference; when an answer changes, the level changes. Refill each time the project goes around the loop.
 
+**Done when.** Every one of the seven rows has a current level, with "not done" for a step you are not doing. Every cell marked collaborator has one already locked-in check in the "upgrade precondition" column. The two cells are circled, and every self-check item has been gone through.
+
 > The order of use is fixed. templates/ladder-self-rating.md → templates/five-premise-table.md; templates/seven-step-cards.md is optional, one card when stuck at that step.
 
 | Level | Who drafts | Who reviews | Who decides | Who answers when it's wrong |

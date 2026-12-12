@@ -2,6 +2,8 @@
 
 **How to use.** Draft the map with briefs/controversy-map.md, then fill this table with every paper you read; rows are claims. The hard step cannot be skipped: every paper listed gets an existence check in an academic search engine, about twenty minutes (illustrative), before the map goes anywhere. Any paper not opened in a search stays `exists: unverified`. Done test, asked verbatim: "Can you predict what evidence would change this map?" Run the four coverage lines before closing out; a single search path has systematic blind spots and no prompt volunteers "I missed a community".
 
+**Done when.** Each of the four coverage paths has one line of result, and at least one path brought back something not on the map or says "none found". "None found" is a valid result; a blank is not.
+
 > The order of use is fixed. templates/controversy-map.md → templates/paper-card.md → templates/question-sharpening-card.md.
 
 ```text
