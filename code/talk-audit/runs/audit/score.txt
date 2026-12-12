@@ -1,0 +1,10 @@
+n=20
+q1: 20/20 = 1.000  disagree: 
+q2: 19/20 = 0.950  disagree: cI7zfqusmFU
+q3: 20/20 = 1.000  disagree: 
+q4: 14/20 = 0.700  disagree: 0PqGT2L6cZM B8l81jhvHbI Ve2bAarPA2I hVJOnuhFmTA jQDXzEVHMSE wdTRsfw0KG0
+mean agreement: 0.912
+audit 20: number with comparison, reader 7 classifier 8
+q4 reader 12 classifier 8
+q4 false-no (reader yes, classifier no): ['B8l81jhvHbI', '0PqGT2L6cZM', 'wdTRsfw0KG0', 'Ve2bAarPA2I', 'jQDXzEVHMSE']
+q4 false-yes: ['hVJOnuhFmTA']

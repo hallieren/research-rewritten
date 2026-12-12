@@ -11,7 +11,8 @@ loop never sees.
 - `rubric/`: every version of the rubric.
 - `labels/`: reference labels from two independent readers, and the adjudication record.
 - `runs/`: one folder per loop round, with raw outputs and scores.
-- `results/report.md`: the readout.
+- `docs/redteam-2026-12-12.md`: one red-team round and what it overturned or narrowed.
+- `results/report.md`: the readout, registered and post-hoc figures side by side.
 
 The transcripts are not redistributed. To rerun on your own copy:
 

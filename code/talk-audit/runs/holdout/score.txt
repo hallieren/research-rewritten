@@ -1,0 +1,7 @@
+n=25
+q1: 24/25 = 0.960  disagree: oeknLUsN_GE
+q2: 23/25 = 0.920  disagree: oeknLUsN_GE yzx4IuEh_tU
+q3: 22/25 = 0.880  disagree: XqF-IFHBCkM gHs5ZiY80PM y2dyD6slKxE
+q4: 20/25 = 0.800  disagree: 5Bn0xro2ol8 Lrw0jqBNaw0 XqF-IFHBCkM imFedndyXYQ uTrY8slys0w
+mean agreement: 0.890
+quotes checked=38 not found=0

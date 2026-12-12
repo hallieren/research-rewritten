@@ -1,0 +1,7 @@
+n=15
+q1: 15/15 = 1.000  disagree: 
+q2: 15/15 = 1.000  disagree: 
+q3: 15/15 = 1.000  disagree: 
+q4: 14/15 = 0.933  disagree: 8KkibGU_DDY
+mean agreement: 0.983
+quotes checked=27 not found=0

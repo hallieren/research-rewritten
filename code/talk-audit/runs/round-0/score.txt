@@ -1,0 +1,14 @@
+n=15
+q1: 13/15 = 0.867  disagree: 2bvtay8wGYI XczFLWEntiE
+q2: 15/15 = 1.000  disagree: 
+q3: 12/15 = 0.800  disagree: 8KkibGU_DDY iK9gmxXyBR0 snTZtttfL70
+q4: 13/15 = 0.867  disagree: XyV6bSMyq-I snTZtttfL70
+mean agreement: 0.883
+NOT FOUND 2bvtay8wGYI q1: and on average we can cold start in less than half a millisecond.
+NOT FOUND 2bvtay8wGYI q3: I work as a senior developer advocate with Ecomi
+NOT FOUND 2bvtay8wGYI q4: ship the JavaScript runtime along with our um with our user code. But we use an 
+NOT FOUND Zf_e45GiNCE q1: 68% compared to GPT-3.5, 49%. So, crushing there.
+NOT FOUND Zf_e45GiNCE q2: 68% compared to GPT-3.5, 49%. So, crushing there.
+NOT FOUND Zf_e45GiNCE q3: Open Review was a product is a platform by General Reasoning.
+NOT FOUND Zf_e45GiNCE q4: But, here comes the issue. As we the long horizon indicates, sometimes the infer
+quotes checked=27 not found=7
