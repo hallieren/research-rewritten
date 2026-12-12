@@ -28,7 +28,7 @@ Each chapter's text, templates, and exercises were read as a busy reader who wan
 - The book did not get shorter overall. The repetition removed is roughly matched by the examples and done-when lines, and the text of Chapter 12 grew a little.
 - The "What survives" item 1 of the Chapter 10 red-team record calls 1/25 the price of a single small model. The record is not edited, so the book and the record differ at this point.
 
-## 2026-12-12, the v2.0 revision
+## 2026-12-12, the v1.2 revision
 
 This entry is not a map review. It is a structural revision. The status and evidence columns of the fourteen rows were not rechecked this time, and the last map review is still the one of 2026-12-05.
 

@@ -14,7 +14,7 @@ If "sounds right" is good enough, you need a good search tool, not this book. It
 
 Sixteen chapters plus Start Here, prompts and templates for every chapter, and three rerunnable experiments. Chapter 2 covers the experiment loop, an agent running against a check you set. The spine case that runs through the book is introduced in [docs/index.md](docs/index.md#the-spine-case-that-runs-through-the-book).
 
-Current release: [v2.0](https://github.com/hallieren/research-rewritten/releases/tag/v2.0) ([all releases](https://github.com/hallieren/research-rewritten/releases)). Last reviewed 2026-12-12. What changed, row by row and source by source, is in the [update log](docs/updates.md).
+Current release: [v1.2](https://github.com/hallieren/research-rewritten/releases/tag/v1.2) ([all releases](https://github.com/hallieren/research-rewritten/releases)). Last reviewed 2026-12-12. What changed, row by row and source by source, is in the [update log](docs/updates.md).
 
 ## Start here
 
