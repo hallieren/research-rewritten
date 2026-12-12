@@ -9,7 +9,7 @@ url: "https://hallieren.github.io/research-rewritten/"
 repository-code: "https://github.com/hallieren/research-rewritten"
 license: CC-BY-NC-SA-4.0
 version: "2.0"
-doi: 10.5281/zenodo.24882257
+doi: 10.5281/zenodo.22543684
 identifiers:
   - type: doi
     value: 10.5281/zenodo.22543684
