@@ -8,16 +8,16 @@
 
 ## Template 1 · Failure-Mode Census Sheet
 
-**How to use.** Run a thirty-minute census on your project (the full flow is Chapter 11, section 11.7). Start with the quick reference, there is no background knowledge to memorize. The quick-reference block prints the signature of each of the four failure modes right under the header, and all you do is translate them into concrete signals in your project. Refill the census sheet at every milestone (before plan sign-off, after the first results, before delivery), and keep the old sheets on file for comparison.
+**How to use.** Run a thirty-minute census on your project (the full flow is Chapter 11, section 11.7). Start with the quick reference, there is no background knowledge to memorize. The quick-reference block prints the signature of each of the four failure modes right under the header, and all you do is translate them into concrete signals in your project. Refill the census sheet at every milestone (before plan sign-off, after the first results, before delivery), and keep the old sheets on file for comparison. If you have only ten minutes, run the four general signatures in the quick reference over the output (the Light path block at the head of Chapter 11).
 
 ### Quick reference, the four failure modes (a condensation of Chapter 11, section 11.4)
 
 | Failure mode | Chief attribute | High-incidence step | General signature |
 |---|---|---|---|
 | Hallucination and fabricated citations | Fluency × corpus prior | Master the field, deliver | The most on-point citation is the most suspect; the retelling carries fewer qualifiers than the original |
-| Spurious significance and the criteria backdoor | Sycophancy × fluency | Test plan, interpretation | The criterion appears after the result; the conclusion "just happens" to clear the line |
+| Spurious significance and the criteria backdoor | Sycophancy × fluency | Test plan, read and catch errors | The criterion appears after the result; the conclusion "just happens" to clear the line |
 | Data leakage and contamination | Corpus prior | Execution | The score is too good to be true; it collapses on fresh questions from the same distribution |
-| Sycophancy drift | Sycophancy | Interpretation, red team | Ask the same question twice with opposite leans and the conclusion flips |
+| Sycophancy drift | Sycophancy | Read and catch errors, red team | Ask the same question twice with opposite leans and the conclusion flips |
 
 One more cross-cutting error does not pick a step, **motivated collusion**, where the conclusion you are most excited about = the conclusion you checked least. It is not in the matrix. It gets a column of its own below the matrix, and AI self-check cannot catch it (see the warning in Template 2). For any step an agent ran with tools, add one line under that step. Could the agent reach the scorer, the labels, or the test files, yes or no. A yes puts that step's cost of being wrong at high until you have looked at what it touched.
 
@@ -110,7 +110,7 @@ what the crime scene looks like: ____________________________
 > So this prompt set is positioned as **a first-pass screen for formal errors**, under two iron rules.
 > ① A self-check that outputs "no problems found" never equals no problems. It equals passing the formal first-pass screen;
 > ② The motivated collusion class has only a process solution, that "channel that does not share your motive" in the cross-cutting column of the census sheet (another person, or a verification agent that does not know the answer you expect), and how to dispatch it is in the independent channel brief template in Chapter 12.
-> One more thing. Send the prompts below to another model or another clean conversation that **took no part in generating the output**. The AI that produced the conclusion cannot serve as its own judge (orthogonality, Chapter 2, section 2.4).
+> One more thing. Send the prompts below to another model or another clean conversation that **took no part in generating the output**. The AI that produced the conclusion cannot serve as its own judge (orthogonality, Chapter 12).
 
 ### Prompt 2a, citation and fact self-check (against hallucination and fabricated citations)
 

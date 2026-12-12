@@ -7,22 +7,34 @@
 
 ## Template 1 · Layered Verification Workflow Card
 
-**How to use.** The layer is decided by "cost of being wrong × probability of being wrong," not by how good the output looks, and prose plays no part in it. The quantities for each layer (how many to sample, how long to budget) are starting defaults. Calibrate them to your field, write them into your own card, and do not change them on the spot after that.
+Take the minimum check card first. It is the whole of L0 and the whole of the two-hour path. L1 and L2 below are the upgrades for when it is not enough.
+
+> 1. **Where is this output going.** It stays on your desk, it enters someone else's decision, or it is load-bearing (a wrong answer hurts a person, money, or a decision, and is hard to undo).
+> 2. **Sample 5 sources at random**, citations or numbers. For each, confirm two things. It exists, and it says what it is cited as saying.
+> 3. **Ask another channel for the weakest point.** Open a fresh session or use another model, give it only the output, do not say which answer you hope for, and ask which claim is weakest and what evidence would overturn it.
+> 4. **Accept only three results for each claim you check**, confirmed, falsified, or undecidable. Undecidable is not a pass.
+> 5. **Write one line** saying what was checked and what was not. The line travels with the output.
+
+**How to use.** The layer is decided by "cost of being wrong × probability of being wrong," not by how good the output looks, and prose plays no part in it. The quantities for each layer (how many to sample, how long to budget) are starting defaults. Calibrate them to your field, write them into your own card, and do not change them on the spot after that. There is one scale only, L0 / L1 / L2, and time is a property of each layer. When the budget runs short, do not start a second set of tier names. Use Card 4 to write which steps of which layer you stepped back to.
 
 ### Layer quick-reference table
 
 | Layer | Trigger | Scope of check | Time budget | Required item |
 |---|---|---|---|---|
-| L0 spot check | The output does not leave your desk (brainstorming, exploratory drafts, intermediate material) | Sample | 15–30 minutes | A random sampling rule |
+| L0 spot check | The first pass on any output. Low-risk output (brainstorming, exploratory drafts, intermediate material) stops here | Sample | 15–30 minutes | A random sampling rule |
 | L1 full verification | The output enters the decision chain, someone will spend money, commit people, or draw conclusions based on it | Every citation + every number + the reasoning chain | Half a day–one day (mostly AI time) | The "claim → source" table filed |
 | L2 adversarial recompute | A single conclusion being wrong would trigger a hard-to-reverse action (selection, funding, publication) | The named load-bearing conclusions | One to several days / per conclusion | Independent re-derivation + red team (red team method in the Chapter 10 templates) |
 
 ### L0 checklist
 
-- [ ] Random citation sample, 5 or 10% (whichever is larger). Two questions each. Does it exist? Does it really say what the output claims it says?
+- [ ] The preliminary step of the third-party report variant, not part of the card (only for output someone else sent that carries a verdict). Were the criteria written before the results or after? After, or none → treat it as an untested hypothesis.
+- [ ] You cannot see the criteria file. Ask the sender for the criteria and their date. Not provided → treat the whole output as "criteria later than the results," a lead and not evidence, and write that into the step 5 line.
+- [ ] Step 1, settle the destination, stays on your desk / enters someone else's decision / load-bearing. For the latter two, L1 or L2 follows L0.
+- [ ] Step 2, sample 5 sources at random, citations or numbers. Two questions each. Does it exist? Does it really say what the output claims it says? Trace a number to its origin or to a dead end (a dead end is a hard defect).
 - [ ] Sampling is decided by you or by a random number. Never let the generating side choose, and the verification channel does not choose either.
-- [ ] Sample 3 key numbers and trace each to its source, either to the origin or to a dead end (a dead end is a hard defect).
-- [ ] One reverse question (the simplified use of Template 2d): "Which claim in this material has the weakest evidence, and why?"
+- [ ] Step 3, ask another channel for the weakest point (the simplified use of Template 2d): "Which claim in this material has the weakest evidence, and why?"
+- [ ] Step 4, accept only three values for each claim you check, confirmed / falsified / undecidable. Undecidable ≠ pass.
+- [ ] Step 5, write one line saying what was checked and what was not (Card 4).
 - [ ] Escalation rule. Any hard defect found (fabricated citation / sourceless number) → the whole output moves up to L1.
 
 ### L1 checklist
@@ -185,10 +197,13 @@ Next review date: ____________
 | ______ | ____ | high/medium/low | high/medium/low | L_ | ______ | ______ | ______ |
 | ______ | ____ | high/medium/low | high/medium/low | L_ | ______ | ______ | ______ |
 
-*   Four destinations: self only / team discussion / the decision chain / the public knowledge base
+*   Three destinations (step 1 of the minimum check card): stays on your desk / enters someone else's decision / load-bearing
 **  For the probability of being wrong, use the Chapter 11 failure-mode census: which kind of error this type of output most often grows
 *** Name the verification channel specifically (which model / which prompt path / which colleague),
     and it must be separate from the generating side
+
+One scale only for the layer, L0 / L1 / L2. L0 is the first pass on every row (the minimum check card), and low-risk output stops there.
+Time is a property of the layer, L0 15–30 minutes, L1 half a day to a day, L2 one to several days. When the budget runs short, use Card 4 to write which steps of which layer you stepped back to.
 
 Table-wide escalation rules (locked in, no bargaining on the spot):
 - A spot check finds a hard defect (fabricated citation / sourceless number) → the whole output moves up one layer
@@ -213,11 +228,11 @@ Table-wide escalation rules (locked in, no bargaining on the spot):
 
 ```text
 [VERIFICATION LEVEL NOTE]
-This conclusion is delivered at the ____ tier (ten minutes / half an hour / two hours / no next round).
+This conclusion is delivered at L__, budget ____ (ten minutes / half an hour / two hours), steps done ____. If there is no next round, say so here.
 
 Checked:
-- Criteria timestamp: ______ (before the results / after the results / no criteria)
-- Citation spot check: ___ / ___ passed
+- Criteria timestamp: ______ (before the results / after the results / no criteria / not provided by the sender, handled as after the results)
+- Source spot check: ___ / ___ passed
 - Number tracing: ______ (all / sampled ___ / not done)
 - Independent channel reverse question: ______ (done, weakest claim is ___ / not done)
 
@@ -226,7 +241,7 @@ Not checked: ____________ (list the steps that were cut, as they are; "the rest 
 Reason: ____________ (the real constraint: exactly what the time / budget / permission ceiling is)
 ```
 
-**The three floors of the "no next round" tier** (when the interrogation killed the conclusion and there are no resources to rerun, follow each one):
+**The three floors when there is no next round** (when the interrogation killed the conclusion and there are no resources to rerun, follow each one):
 
 1. **Report the numbers under the original criteria as is**, with the interrogation's output standing beside them, labeled "post-hoc." Killed in the interrogation does not mean deleted. Deleting is the fraud.
 2. **Write "no next round" into the limitations, and be specific**. Not "limited by resources," but "the X this conclusion depends on has only ___ independent units, a confirmatory retest would need about ___ additional samples, and this project did not run it."
@@ -237,4 +252,4 @@ Reason: ____________ (the real constraint: exactly what the time / budget / perm
 - [ ] Does the "not checked" column say "the rest omitted"? That equals writing nothing. A downgrade without a record and a pretense of the full set look identical to a downstream reader.
 - [ ] Did you cut by trimming a little from every layer? Wrong. Cut layers, not the order. Cut the later ones whole and keep the earliest in the order (the criteria timestamp). A gap in every line of defense = no defense on any line.
 - [ ] Does the "reason" column say "this one is not important"? That is not a budget problem, it is a prioritization problem. Importance is set by destination, and what enters the decision chain is important. Prioritization problems are solved by delaying delivery, not by downgrading.
-- [ ] At the ten-minute tier, did you only read it through? The only action at the ten-minute tier is checking the criteria timestamp. Reading through is the least profitable use of ten minutes, because what you read is precisely the other side's strongest face.
+- [ ] With only ten minutes, did you only read it through? The only action then is checking the criteria timestamp. Reading through is the least profitable use of ten minutes, because what you read is precisely the other side's strongest face.

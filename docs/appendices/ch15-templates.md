@@ -45,27 +45,31 @@
 
 ## Template 2 · Three Process Questions Card
 
-**How to use.** Install it on the path, do not stick it on the wall (the first line of the conversation template, the first column of the dispatch brief, the head of the document template). Write your project's specific answer after each of the three questions. Nouns and numbers count, adjectives do not. One card per process step. Different steps get filled in separately and never share a card.
+**How to use.** Install it on the path, do not stick it on the wall (the first line of the conversation template, the first column of the dispatch brief, the head of the document template). The card has only three lines, each answered in one sentence. Nouns and numbers count, adjectives do not. The fields in the optional area are not part of the three questions. When one question cannot be answered in a sentence, go down and fill in the fields under it. One card per process step. Different steps get filled in separately and never share a card.
 
 ```text
 # Three process questions card   Process step: __________   Trigger: __________
 
+Question one, criteria   Where does this output go, and what counts as losing: __________
+Question two, delegation   What level of the ladder is AI on, and who answers when it's wrong: __________
+Question three, verification   Which class is it most likely to break in, and which layer does it pass before it leaves: __________
+
+("What counts as losing" in question one is locked in before you start. No answer, no start. "Who answers when it's wrong" in question two has to be a person's name. If you cannot write a name, drop a level and ask again.)
+
+## Fill in when needed (optional area, not part of the three questions)
+
 Question one, criteria (Chapters 6 and 12)
   Where does this output go? [ ] stays on my desk   [ ] into team discussion   [ ] into the decision chain / public
-  → Verification layer: L____
   What counts as passing: __________ (a check a third party can execute)
-  What counts as losing: __________ (locked in before you start; no answer, no start)
 
 Question two, delegation (Chapter 3)
   Level AI sits on for this step: [ ] tool   [ ] assistant   [ ] collaborator   [ ] autonomous (local, see Chapter 7)
-  Who drafts: ____   Who reviews: ____   Who decides: ____   Who answers when it's wrong: ____
-  (The "who answers when it's wrong" field has to be a person's name. If you cannot write a name, drop a level and ask again.)
-  (The four answers combined are your title in the human-side role table of Chapter 14, the artisan, the lead writer, the editor-in-chief, or the principal.)
+  Who drafts: ____   Who reviews: ____   Who decides: ____
+  (Together with "who answers when it's wrong," the four answers combined are your title in the human-side role table of Chapter 14, the artisan, the lead writer, the editor-in-chief, or the principal.)
 
 Question three, verification (Chapters 11 and 12)
-  Which class is this process step most likely to break in (open your failure-mode census sheet): __________
   Signature (the specific signal in your project, not copied from the book): __________
-  Which layer it passes before it leaves: L____   Which independent channel executes it: __________
+  Which independent channel executes it: __________
 ```
 
 **Retirement cadence (carried with the card).** Hold a retrospective once a month. Every line either produces a recent catch record or gives an explicit reason to stay. A line with neither gets deleted. The health metric is the catch record, not the length of the checklist.

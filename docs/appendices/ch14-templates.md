@@ -37,7 +37,7 @@
 **Self-check**:
 
 - [ ] Every step is specific down to "verb + object"; anything written at the grain of "did research" or "read the literature" gets split again;
-- [ ] Time shares filled in against a calendar or a time log, not from impression, self-perception is not trustworthy (row 3 of the transfer map);
+- [ ] Time shares filled in against a calendar or a time log, not from impression, self-perception is not trustworthy;
 - [ ] The "judgment" label has to pass a test. If you cannot say what counts as wrong for this step, do not label it judgment yet, it may be transcription you have not thought through;
 - [ ] Any step labeled "mixed" must be split in two and refilled; "mixed" is the usual escape from sorting;
 - [ ] Depreciating does not mean stop doing it. A depreciating step goes from "you do it by hand" to "you dispatch and accept," what disappears is the hand, not the responsibility;
@@ -117,4 +117,5 @@ Rework conditions. A claim with no source, or any citation that cannot be found.
 - [ ] The context pack has been updated to the current version (the rework lesson from this book's own case, a writing agent read an old version of the facts doc and three passages came back for redoing);
 - [ ] The acceptance criteria can be run by a third party, with no criteria of the "write it better" or "go a bit deeper" kind;
 - [ ] For a verification task, the brief leaks no expected answer and gives only the claim to be checked (the channel discipline in Chapter 12);
+- [ ] Every prohibition has a way to check it and a person who checks, and a prohibition without them is only a sentence (the second example in 14.5);
 - [ ] The boundaries column carries "come back with a list when facts are missing," giving the executor a way out other than imagination, the cheapest gate there is against hallucination.

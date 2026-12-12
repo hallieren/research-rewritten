@@ -42,8 +42,8 @@
 
 **Two ruling disciplines (before everything else).**
 
-1. **A demo is not production evidence** (row 2 of the transfer map). Demo videos, case write-ups, and vendor material only qualify to trigger an investigation, never to decide a status.
-2. **Self-report is not measurement** (row 3 of the transfer map). "Everyone who used it says it's great" does not go into the evidence column. Controlled measurements do.
+1. **A demo is not production evidence.** Demo videos, case write-ups, and vendor material only qualify to trigger an investigation, never to decide a status.
+2. **Self-report is not measurement.** "Everyone who used it says it's great" does not go into the evidence column. Controlled measurements do.
 
 **Three operational definitions.**
 
@@ -60,6 +60,7 @@
   ② a reproducible counterexample punched through the claim as stated.
   Note, punching through the unconditional form is not punching through the weakened form. After falsification, give the surviving weak form a row of its own.
   Falsified rows **stay, never deleted**, with the falsification date and evidence noted (tombstones are part of a map's credit).
+- **Parentheses and split statuses.** A status word may carry a parenthesis stating the direction of the evidence or the scope of the claim (such as "verified (as a phenomenon)"). The parenthesis does not change the status. A "still exploring" with no grade is reviewed on the "evidence accumulating" cadence. When a claim gets different verdicts on different scopes, mark them separately (such as "falsified (coding side); still exploring on the research side").
 
 **Evidence-level quick table.**
 
@@ -87,8 +88,8 @@
 
 **Review action list.**
 
-1. Run only the fifth column, row by row. It is the ready-made search instruction. Do not reread all the literature.
+1. Run only the fourth column, row by row. It is the ready-made search instruction. Do not reread all the literature.
 2. Only three moves allowed: change the status (the evidence arrived) / change the evidence (a harder source replaced it) / change the date (checked, nothing moved).
 3. **Even when only the date changes, it must change.** A map whose review dates do not move is a dead map.
 4. Log one line per review: date, which rows moved, why.
-5. AI runs only the fifth column's searches. Status changes must pass through a human. Let AI change the status directly and you get a map where every row is fluent and confident, and fluency is exactly what you are guarding against.
+5. AI runs only the fourth column's searches. Status changes must pass through a human. Let AI change the status directly and you get a map where every row is fluent and confident, and fluency is exactly what you are guarding against.
