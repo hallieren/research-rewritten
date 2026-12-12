@@ -91,7 +91,7 @@ Change log (append only):
 
 - [ ] Have you listed at least three cheap explanations that "explain the same result without your hypothesis"?
 - [ ] Does every cheap explanation point at an arm or a step in the plan built to rule it out?
-- [ ] Does the cheapest explanation of all have an arm of its own? (The lesson of the spine case, the two-arm design of army vs frontier cannot tell "teaming works" from "spending works," until the same-budget self-consistency arm is added)
+- [ ] Does the cheapest explanation of all have an arm of its own? (The lesson of the spine case, the two-arm design of army vs frontier cannot tell "teaming works" from "spending works," and it takes the same-budget self-consistency arm to do that. The "same budget" label was later withdrawn, see Chapter 10, section 10.7)
 
 **D Data contamination**
 
@@ -140,7 +140,7 @@ Output each one in three parts, "the problem → who it favors → how to fix it
 **Self-check** (run through when you use the red-team output):
 
 - [ ] Did you adopt only the lines that were easy to hear? The ones that deserve the closest look are exactly the ones that irritate you.
-- [ ] AI reported no serious problem? Do not take that as evidence the plan is solid. In the words of the Chapter 3 snapshot, the most expensive flaws in a plan (unfair baseline, basis drift, a criteria backdoor) are exactly the kind it does not flag itself. When the red-team output is empty, the confounder checklist (Template 2) still gets run.
+- [ ] AI reported no serious problem? Do not take that as evidence the plan is solid. In the words of the living page ["The Honest Map in Full, and the Snapshot"](../honest-map.md), the most expensive flaws in a plan (unfair baseline, basis drift, a criteria backdoor) are exactly the kind it does not flag itself. When the red-team output is empty, the confounder checklist (Template 2) still gets run.
 - [ ] Planning to reject a "new arm" it proposed? Write the reason for rejecting before you reject. What you cannot write out, you should probably adopt.
 - [ ] Changed the criteria after the red team? Legitimate, and changing them at this moment is exactly the point. But the change still goes into the change log. Want to change them after sign-off and a different rule applies (see item 7 of Template 1).
 - [ ] Only ran one round? Fix it and feed it another round, until a new round returns only old lines you have deliberately rejected.

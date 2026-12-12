@@ -19,7 +19,7 @@
 
 - [ ] Does every result written to disk carry a unique key (the minimal tuple that fully rebuilds this call, such as task × configuration × seed)?
 - [ ] Have you run the crash drill, kill the process midway, restart, and results come back **neither duplicated nor missing** (verified by counting lines and reconciling the ledger)?
-- [ ] Are the tasks flattened into small independent pieces rather than one long serial chain? (a long chain's mid-state cannot be expressed as a key, the root of the crashes in Chapter 7, 7.1)
+- [ ] Are the tasks flattened into small independent pieces rather than one long serial chain? (a long chain's mid-state cannot be expressed as a key, the root of the crashes in Chapter 7, 7.5)
 - [ ] Does a single task's failure go onto the failed list only, leaving the run alive, with resume retrying it naturally? (verified with your own eyes by planting a "poison pill" task)
 
 **C The ledger (append-only + hard cap)**
@@ -106,7 +106,7 @@ generation and scoring are orthogonal. The same original answer text gets review
 
 ## Template 3 · "Have AI Audit the Harness" Prompt
 
-**How to use.** Hand the harness's core code to an AI session that **did not help write it** for audit. The session that wrote the harness is blind to its own assumptions, and changing the session changes the viewpoint. This is the executable version of Chapter 2's principle that generation and verification are orthogonal. The output is a list of leads, not a verdict. Every finding comes with a minimal verification experiment, and you rule only after running them one by one. Use it before the pilot, so the most expensive bugs die before the money is spent.
+**How to use.** Hand the harness's core code to an AI session that **did not help write it** for audit. The session that wrote the harness is blind to its own assumptions, and changing the session changes the viewpoint. The output is a list of leads, not a verdict. Every finding comes with a minimal verification experiment, and you rule only after running them one by one. Use it before the pilot, so the most expensive bugs die before the money is spent.
 
 ```text
 This is the core code of my experiment harness:

@@ -42,6 +42,10 @@ My stake in it (does it benefit me if it holds): ____________________
 - The control arm's performance on the same handful (an anomaly in the same direction = a data problem signal): ______
 - With that handful removed, how much effect is left, and did the direction change: ____________
 
+## Beyond the three questions, two more
+- Change one assumption, does the conclusion move (which assumptions the conclusion depends on / which one you changed / whether the conclusion changed): ____________
+- Did you check against the raw records (tool returns, logs, raw data, not the agent's own summary): ______
+
 ## 4 Ruling (signed by a human, AI may not sign on their behalf)
 Fate of the announcement sentence: alive as is / alive after narrowing (new wording: ______) / dead
 Post-hoc breakdowns entered in the report side by side per Template 2: ______
